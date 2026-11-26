@@ -39,13 +39,12 @@ body::before {
 header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;     /* name and record both hug their top corners */
+  align-items: flex-start;     /* name and nav both hug their top corners */
   gap: 16px;
   padding: 20px 28px 0;
   color: var(--logo);
 }
-/* top right: the page links, with the Spotify record under them */
-.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; }
+/* top right: the page links */
 .nav { display: flex; gap: 22px; font-size: var(--text); line-height: var(--text-lh); }
 .nav a { color: inherit; text-decoration: none; transition: color 0.2s; }
 .nav a:hover { color: var(--logo-hover); }
@@ -75,6 +74,7 @@ header {
 .intro a:hover, .burrito:hover i { color: var(--logo-hover); text-decoration-color: currentColor; }
 main {
   flex: 1;                     /* fills the space between the header and footer */
+  min-height: 150vh;           /* room for content: the page scrolls, with the footer at the very end */
   padding: 48px 28px;          /* same side margin as the header and footer */
 }
 
@@ -154,15 +154,13 @@ footer {
 }
 /* phones */
 @media (max-width: 640px) {
-  /* top: smaller name + intro, Spotify record lined up with the top */
+  /* top: smaller name + intro, nav lined up with the top */
   header { padding: 16px 16px 0; }
   .hello img { width: 140px; }
   :root { --text: 15px; --text-lh: 19px; }
   .intro { max-width: 190px; }
   .intro-lead { white-space: normal; }  /* phones: let it wrap */
   .intro-wrap { flex: none; }
-  .now-playing { min-width: 0; }
-  .header-right { gap: 12px; }
   .nav { gap: 14px; }
   main { padding: 32px 16px; }
 
