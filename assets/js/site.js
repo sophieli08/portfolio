@@ -72,20 +72,14 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     let goal;
     text = null;
     if (target) {
-      // the Spotify vinyl snaps as a circle; everything else gets a rounded box
-      const vinyl = target.classList.contains('vinyl');
-      let b = target.getBoundingClientRect();
+      const b = target.getBoundingClientRect();
       const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-      if (vinyl) {  // the disc spins, which inflates its bounding box; use its real size around the same center
-        const size = target.offsetWidth;
-        b = { left: cx - size / 2, top: cy - size / 2, width: size, height: size };
-      }
       goal = {
         cx: cx + (mouseX - cx) * PULL,
         cy: cy + (mouseY - cy) * PULL,
         w: b.width + PAD * 2,
         h: b.height + PAD * 2,
-        r: vinyl ? (b.height + PAD * 2) / 2 : Math.min(14, (b.height + PAD * 2) / 2),
+        r: Math.min(14, (b.height + PAD * 2) / 2),
       };
     } else if ((text = textLineAt(mouseX, mouseY))) {
       // text: a slim bar that follows the pointer sideways but sits centered on the line
