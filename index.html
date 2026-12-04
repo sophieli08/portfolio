@@ -41,6 +41,26 @@
       font-family: var(--serif);
       font-variant-numeric: lining-nums;  /* Garamond's old-style figures bounce around; keep digits even */
     }
+    /* soft glows in the top-right and bottom-left corners: radial washes of the logo colors
+       that fade into the page. Plain gradients, no blur filter, because Safari clips large
+       blurred shapes at the screen edge. The layer is fixed and as tall as the screen gets
+       with the toolbars hidden (lvh), so it also reaches behind the iPhone toolbar */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 52vw 46vh at 100% 0%,
+          rgba(147, 171, 227, 0.40), rgba(204, 208, 248, 0.32) 40%, rgba(240, 221, 242, 0.18) 68%, rgba(240, 221, 242, 0) 100%),
+        radial-gradient(ellipse 52vw 46vh at 0% 100%,
+          rgba(147, 171, 227, 0.40), rgba(204, 208, 248, 0.32) 40%, rgba(240, 221, 242, 0.18) 68%, rgba(240, 221, 242, 0) 100%);
+    }
     /* highlighted text: a soft wash of the logo color, with the text going a deeper blue */
     ::selection { background: rgba(147, 171, 227, 0.28); color: var(--logo-hover); }
     /* the header and footer float over the page so the lettering centers on the whole window */
