@@ -52,6 +52,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   let last = performance.now();
 
   addEventListener('mousemove', e => {
+    pressed = (e.buttons & 1) !== 0;
     mouseX = e.clientX;
     mouseY = e.clientY;
     target = e.target.closest('a, button, .burrito');
@@ -61,8 +62,9 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     }
   });
   document.addEventListener('mouseleave', () => dot.classList.remove('visible'));
-  addEventListener('mousedown', () => { pressed = true; });
-  addEventListener('mouseup', () => { pressed = false; });
+  addEventListener('mousedown', e => { pressed = (e.buttons & 1) !== 0; });
+  addEventListener('mouseup', e => { pressed = (e.buttons & 1) !== 0; });
+  addEventListener('blur', () => { pressed = false; });
 
   (function frame(now = performance.now()) {
     // per-frame easing scaled by elapsed time, so it feels the same at 60Hz and 120Hz
@@ -87,9 +89,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     } else {
       goal = { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT / 2 };
     }
-    if (pressed && !text) {  // squeeze slightly on click (not the text bar, which you hold while selecting)
-      const k = 0.92;
-      goal.w *= k; goal.h *= k;
+    if (pressed) {
+      const scale = 2 / 3;
+      goal.w *= scale;
+      goal.h *= scale;
+      goal.r *= scale;
     }
     const move = step(target ? SNAP : FOLLOW), morph = step(SNAP);
     cur.cx += (goal.cx - cur.cx) * move;
