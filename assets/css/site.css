@@ -196,10 +196,10 @@ footer a:hover .logo.cosign, footer a:hover .logo.linkedin { fill: var(--logo-ho
 }
 
 /* ---------- home: selected work ---------- */
-main.home { min-height: 0; padding-top: 28px; padding-bottom: 120px; }
-/* home: the intro sits above the projects, lined up with them */
-.home .intro-wrap { max-width: 1080px; margin: 0 auto 44px; color: var(--logo); }
-.selected { max-width: 1080px; margin: 0 auto; color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
+main.home { min-height: 0; padding-top: 18px; padding-bottom: 120px; }
+/* home: the intro and the projects share the header's left edge, under the name */
+.home .intro-wrap { margin-bottom: 44px; color: var(--logo); }
+.selected { color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
 .section-title {
   font-weight: normal;
   font-size: var(--text);
@@ -243,7 +243,7 @@ main.home { min-height: 0; padding-top: 28px; padding-bottom: 120px; }
 .project-line { grid-column: 1; }
 .project-meta { grid-column: 2; grid-row: 1; align-self: end; font-style: italic; }
 @media (max-width: 640px) {
-  main.home { padding-top: 20px; }
+  main.home { padding-top: 8px; }
   .projects { grid-template-columns: 1fr; gap: 36px; }
   .project-title { font-size: 19px; line-height: 24px; }
 }
