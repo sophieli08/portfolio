@@ -171,25 +171,13 @@ footer {
   .socials { gap: 10px; margin-bottom: 3px; }  /* icon bottoms sit on the text baseline */
 }
 :root { --logo: #93abe3; --logo-hover: #6f8fd6; }
+/* one outline icon set: same 24-unit grid (art sits in 3-21), same line weight, round ends.
+   negative margins trim the empty 3-unit border so the gaps measure between the drawings */
 .logo {
   display: block;
-  width: 28px;
-  height: 28px;
-  fill: var(--logo);
-  transition: fill 0.2s;
-}
-footer a { display: block; }
-footer a:hover .logo { fill: var(--logo-hover); }
-/* optical sizing: circles look smaller and solid shapes look bigger than outlines */
-.logo.github { width: 30px; height: 30px; }
-.logo.linkedin { width: 28px; height: 28px; }
-/* optical sizing: the wide envelope is sized to the same visual area as the square
-   icons (so it's a bit shorter than them), with the same line weight as Instagram;
-   negative margins trim its empty box so the spacing stays even */
-.logo.mail {
-  width: 39px;
-  height: 39px;
-  margin: -5.4px -3.6px;
+  width: calc(36px * var(--s, 1));
+  height: calc(36px * var(--s, 1));
+  margin: calc(-4.5px * var(--s, 1));
   fill: none;
   stroke: var(--logo);
   stroke-width: 1.5;
@@ -197,11 +185,17 @@ footer a:hover .logo { fill: var(--logo-hover); }
   stroke-linejoin: round;
   transition: stroke 0.2s;
 }
-footer a:hover .logo.mail { fill: none; stroke: var(--logo-hover); }
+footer a { display: block; }
+footer a:hover .logo { stroke: var(--logo-hover); }
+/* cosign's mark is made of dots, and the "in" reads better filled, so both stay solid instead of outlined */
+.logo.cosign, .logo.linkedin { fill: var(--logo); stroke: none; transition: fill 0.2s; }
+footer a:hover .logo.cosign, footer a:hover .logo.linkedin { fill: var(--logo-hover); stroke: none; }  /* no outline on hover, which would thicken them */
+/* optical sizing: --s scales an icon so they all look about the same size (the big github cat and the
+   wide envelope come down a bit); the gaps between drawings stay even because the margins scale too */
+.logo.github { --s: 0.9; }
+.logo.mail { --s: 0.88; }
+.logo.x { --s: 0.95; }
 /* phones: smaller icons so they fit on the same row as the clock */
 @media (max-width: 640px) {
-  .logo, .logo.linkedin { width: 18px; height: 18px; }
-  .logo.github { width: 19px; height: 19px; }
-  .logo.mail { width: 25.5px; height: 25.5px; margin: -3.7px -2.3px -6.9px; }  /* trims the envelope's empty box so its bottom edge lines up too */
+  .logo { width: calc(24px * var(--s, 1)); height: calc(24px * var(--s, 1)); margin: calc(-3px * var(--s, 1)); }
 }
-.cutout { fill: #fff; }

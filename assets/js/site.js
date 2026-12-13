@@ -49,45 +49,66 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     return null;
   }
   const cur = { cx: 0, cy: 0, w: DOT, h: DOT, r: DOT / 2 };  // tracked by center, so it morphs around the pointer
-  let last = performance.now();
+  const shown = {};       // what was last written to the page, so unchanged styles aren't rewritten
+  let last = 0, running = false;
+  let textStale = true;   // the text lookup forces a layout, so it only reruns after the pointer or page moves
+
+  // The loop only runs while the dot has somewhere to go and stops once it settles, so an idle
+  // page does no work (it used to run, and force a layout, on every frame forever).
+  function wake() {
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
 
   addEventListener('mousemove', e => {
     pressed = (e.buttons & 1) !== 0;
     mouseX = e.clientX;
     mouseY = e.clientY;
     target = e.target.closest('a, button, .burrito');
+    textStale = true;
     if (!dot.classList.contains('visible')) {
       cur.cx = mouseX; cur.cy = mouseY;
       dot.classList.add('visible');
     }
-  });
+    wake();
+  }, { passive: true });
+  const moved = () => { textStale = true; wake(); };  // the page moved under a still pointer
+  addEventListener('scroll', moved, { passive: true, capture: true });
+  addEventListener('resize', moved);
   document.addEventListener('mouseleave', () => dot.classList.remove('visible'));
-  addEventListener('mousedown', e => { pressed = (e.buttons & 1) !== 0; });
-  addEventListener('mouseup', e => { pressed = (e.buttons & 1) !== 0; });
-  addEventListener('blur', () => { pressed = false; });
+  addEventListener('mousedown', e => { pressed = (e.buttons & 1) !== 0; wake(); });
+  addEventListener('mouseup', e => { pressed = (e.buttons & 1) !== 0; wake(); });
+  addEventListener('blur', () => { pressed = false; wake(); });
 
-  (function frame(now = performance.now()) {
+  function frame(now) {
     // per-frame easing scaled by elapsed time, so it feels the same at 60Hz and 120Hz
     const dt = Math.min(now - last, 100) / (1000 / 60);
     last = now;
     const step = base => 1 - Math.pow(1 - base, dt);
     let goal;
-    text = null;
     if (target) {
-      const b = target.getBoundingClientRect();
+      // the Spotify vinyl snaps as a circle; everything else gets a rounded box
+      const vinyl = target.classList.contains('vinyl');
+      let b = target.getBoundingClientRect();
       const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      if (vinyl) {  // the disc spins, which inflates its bounding box; use its real size around the same center
+        const size = target.offsetWidth;
+        b = { left: cx - size / 2, top: cy - size / 2, width: size, height: size };
+      }
       goal = {
         cx: cx + (mouseX - cx) * PULL,
         cy: cy + (mouseY - cy) * PULL,
         w: b.width + PAD * 2,
         h: b.height + PAD * 2,
-        r: Math.min(14, (b.height + PAD * 2) / 2),
+        r: vinyl ? (b.height + PAD * 2) / 2 : Math.min(14, (b.height + PAD * 2) / 2),
       };
-    } else if ((text = textLineAt(mouseX, mouseY))) {
-      // text: a slim bar that follows the pointer sideways but sits centered on the line
-      goal = { cx: mouseX, cy: text.cy, w: 2.5, h: text.h, r: 1.25 };
     } else {
-      goal = { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT / 2 };
+      if (textStale) { text = textLineAt(mouseX, mouseY); textStale = false; }
+      // text: a slim bar that follows the pointer sideways but sits centered on the line
+      goal = text ? { cx: mouseX, cy: text.cy, w: 2.5, h: text.h, r: 1.25 }
+                  : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT / 2 };
     }
     if (pressed) {
       const scale = 2 / 3;
@@ -96,15 +117,24 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       goal.r *= scale;
     }
     const move = step(target ? SNAP : FOLLOW), morph = step(SNAP);
-    cur.cx += (goal.cx - cur.cx) * move;
-    cur.cy += (goal.cy - cur.cy) * move;
-    for (const key of ['w', 'h', 'r']) cur[key] += (goal[key] - cur[key]) * morph;
-    dot.style.transform = `translate(${cur.cx - cur.w / 2}px, ${cur.cy - cur.h / 2}px)`;
-    dot.style.width = cur.w + 'px';
-    dot.style.height = cur.h + 'px';
-    dot.style.borderRadius = cur.r + 'px';
-    dot.classList.toggle('snapped', !!target);
-    dot.classList.toggle('text', !target && !!text);
-    requestAnimationFrame(frame);
-  })();
+    let settled = true;
+    for (const key of ['cx', 'cy', 'w', 'h', 'r']) {
+      const k = key === 'cx' || key === 'cy' ? move : morph;
+      cur[key] += (goal[key] - cur[key]) * k;
+      if (Math.abs(goal[key] - cur[key]) < 0.05) cur[key] = goal[key];  // close enough: land exactly
+      else settled = false;
+    }
+    const x = cur.cx - cur.w / 2, y = cur.cy - cur.h / 2;
+    if (x !== shown.x || y !== shown.y) dot.style.transform = `translate(${x}px, ${y}px)`;
+    // size changes cost a layout, so they're only written while the shape is morphing
+    if (cur.w !== shown.w) dot.style.width = cur.w + 'px';
+    if (cur.h !== shown.h) dot.style.height = cur.h + 'px';
+    if (cur.r !== shown.r) dot.style.borderRadius = cur.r + 'px';
+    const snapped = !!target, onText = !target && !!text;
+    if (snapped !== shown.snapped) dot.classList.toggle('snapped', snapped);
+    if (onText !== shown.onText) dot.classList.toggle('text', onText);
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText });
+    if (settled) running = false;
+    else requestAnimationFrame(frame);
+  }
 }
