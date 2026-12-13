@@ -4,6 +4,7 @@
 const clock = document.getElementById('clock');
 const clockFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit' });
 function tick() {
+  if (!clock) return;  // pages without the footer (the playground)
   clock.textContent = clockFormat.format(new Date()).toLowerCase();
   setTimeout(tick, 1000 - Date.now() % 1000);  // update right on the second
 }
@@ -16,6 +17,9 @@ tick();
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const dot = document.createElement('div');
   dot.className = 'cursor';
+  const labelEl = document.createElement('span');  // the text when it turns into a label pill
+  labelEl.className = 'cursor-label';
+  dot.appendChild(labelEl);
   document.body.appendChild(dot);
   document.body.classList.add('has-cursor');
 
@@ -51,7 +55,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const cur = { cx: 0, cy: 0, w: DOT, h: DOT, r: DOT / 2 };  // tracked by center, so it morphs around the pointer
   const shown = {};       // what was last written to the page, so unchanged styles aren't rewritten
   let last = 0, running = false;
-  let textStale = true;   // the text lookup forces a layout, so it only reruns after the pointer or page moves
+  let textStale = true;
+  let labelWidth = 0;   // the text lookup forces a layout, so it only reruns after the pointer or page moves
 
   // The loop only runs while the dot has somewhere to go and stops once it settles, so an idle
   // page does no work (it used to run, and force a layout, on every frame forever).
@@ -66,7 +71,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     pressed = (e.buttons & 1) !== 0;
     mouseX = e.clientX;
     mouseY = e.clientY;
-    target = e.target.closest('a, button, .burrito');
+    // anything with data-cursor="..." turns the dot into a pill with that text (e.g. project cards);
+    // while dragging the playground it stays a plain dot
+    target = document.body.classList.contains('dragging') ? null : e.target.closest('a, button, .burrito, [data-cursor]');
+    if (target && target.closest('.hello')) target = null;  // the lettered name links home, but stays a plain dot
     textStale = true;
     if (!dot.classList.contains('visible')) {
       cur.cx = mouseX; cur.cy = mouseY;
@@ -88,7 +96,15 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     last = now;
     const step = base => 1 - Math.pow(1 - base, dt);
     let goal;
-    if (target) {
+    const label = target && target.dataset.cursor;
+    if (label) {
+      // a pill with the label, following the pointer like the free dot
+      if (label !== shown.label) {
+        labelEl.textContent = label;
+        labelWidth = labelEl.offsetWidth + 24;  // measured once per new label
+      }
+      goal = { cx: mouseX, cy: mouseY, w: labelWidth, h: 28, r: 14 };
+    } else if (target) {
       // the Spotify vinyl snaps as a circle; everything else gets a rounded box
       const vinyl = target.classList.contains('vinyl');
       let b = target.getBoundingClientRect();
@@ -116,7 +132,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       goal.h *= scale;
       goal.r *= scale;
     }
-    const move = step(target ? SNAP : FOLLOW), morph = step(SNAP);
+    const move = step(target && !label ? SNAP : FOLLOW), morph = step(SNAP);
     let settled = true;
     for (const key of ['cx', 'cy', 'w', 'h', 'r']) {
       const k = key === 'cx' || key === 'cy' ? move : morph;
@@ -130,10 +146,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (cur.w !== shown.w) dot.style.width = cur.w + 'px';
     if (cur.h !== shown.h) dot.style.height = cur.h + 'px';
     if (cur.r !== shown.r) dot.style.borderRadius = cur.r + 'px';
-    const snapped = !!target, onText = !target && !!text;
+    const snapped = !!target && !label, onText = !target && !!text, labeled = !!label;
     if (snapped !== shown.snapped) dot.classList.toggle('snapped', snapped);
     if (onText !== shown.onText) dot.classList.toggle('text', onText);
-    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText });
+    if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, labeled, label: label || shown.label });
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }

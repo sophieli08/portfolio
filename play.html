@@ -13,22 +13,29 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&display=swap">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body>
+<body class="play-page">
   <header>
-    <div class="intro-wrap">
-      <h1 class="hello"><a href="/" aria-label="sophie li, home"><img src="/assets/name.png" alt="sophie li"></a></h1>
-      <p class="intro intro-lead">i'm sophie, a freshman @ <a href="https://www.engineering.upenn.edu/" target="_blank" rel="noopener"><em>penn</em></a> studying <em>cs&nbsp;+&nbsp;design</em>&nbsp;✎</p>
-      <p class="intro"><em>interested in:</em> all things creative&nbsp;✦, &lt;dev&gt;, sunsets&nbsp;☀︎, stargazing&nbsp;<span class="star">★</span>, <a href="https://beliapp.co/app/sophielii" target="_blank" rel="noopener"><em>beli</em></a>&nbsp;☕︎, and calligraphy&nbsp;ᝰ</p>
-    </div>
+    <a class="pg-home" href="/">&larr; <em>home</em></a>
     <nav class="nav" aria-label="pages">
       <a href="/work">work</a>
       <a href="/play" aria-current="page">play</a>
       <a href="/about">about</a>
     </nav>
   </header>
-  <main>
-    <!-- play goes here -->
+  <!-- the playground: a collage of images you drag around, built by assets/js/play.js
+       (add or swap images in the list at the top of that file) -->
+  <main class="playground" id="playground" aria-label="play: a collage of experiments and projects. drag to move around">
+    <div class="pg-world" id="pg-world" aria-hidden="true"></div>
+    <ul class="visually-hidden">
+      <li>csa shirt design</li>
+      <li>spark marketing: branding, applications and posts</li>
+      <li>rsf summer camp instagram posts</li>
+      <li>signal: website design</li>
+      <li>website redesign</li>
+    </ul>
   </main>
+  <!-- outside the canvas so its faded edge doesn't fade the hint too -->
+  <p class="pg-hint" aria-hidden="true"><em>drag to move</em></p>
   <footer>
     <div class="corner">
       <div class="clock">
@@ -56,6 +63,7 @@
     </div>
   </footer>
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/play.js" defer></script>
   <script src="/assets/js/updated.js" defer></script>
 </body>
 </html>

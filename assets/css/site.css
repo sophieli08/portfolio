@@ -56,6 +56,7 @@ header {
   text-underline-offset: 3px;
 }
 .hello a { display: block; }   /* the name links home */
+.hello img { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }  /* the lettering is art, not text to select or drag */
 .intro-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .hello img { display: block; width: 210px; height: auto; margin-left: -4px; }  /* hand-lettered name */
 .intro { max-width: 360px; font-size: var(--text); line-height: var(--text-lh); }
@@ -199,3 +200,106 @@ footer a:hover .logo.cosign, footer a:hover .logo.linkedin { fill: var(--logo-ho
 @media (max-width: 640px) {
   .logo { width: calc(24px * var(--s, 1)); height: calc(24px * var(--s, 1)); margin: calc(-3px * var(--s, 1)); }
 }
+
+/* ---------- home: selected work ---------- */
+main.home { min-height: 0; padding-top: 96px; padding-bottom: 120px; }
+.selected { max-width: 1080px; margin: 0 auto; color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
+.section-title {
+  font-weight: normal;
+  font-size: var(--text);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-title::after { content: ""; flex: 1; height: 1px; background: var(--cursor-snap); }  /* a faint rule out to the edge */
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 28px; }
+.project { display: flex; flex-direction: column; gap: 14px; }
+.cover {
+  position: relative;
+  border-radius: 14px;          /* same corners as the cursor highlight and the burrito photo */
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, rgba(204, 208, 248, 0.55), rgba(240, 221, 242, 0.55));
+  box-shadow: 0 0 0 1px var(--cursor-snap);
+  transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 0.3s ease;
+}
+.cover video, .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.project:hover .cover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--cursor-snap), 0 18px 40px rgba(60, 80, 150, 0.16); }
+/* the demo placeholder: a soft shimmer, so it already feels alive */
+.demo-placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%) 0 0 / 250% 100%;
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .demo-placeholder { animation: none; } }
+.play-mark {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 1px var(--cursor-snap);
+}
+.play-mark svg { width: 22px; height: 22px; fill: var(--logo); margin-left: 3px; }
+.project-info { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
+.project-title { font-weight: normal; font-size: 20px; line-height: 26px; color: var(--logo-hover); }
+.project-line { grid-column: 1; }
+.project-meta { grid-column: 2; grid-row: 1; align-self: end; font-style: italic; }
+@media (max-width: 640px) {
+  main.home { padding-top: 48px; }
+  .projects { grid-template-columns: 1fr; gap: 36px; }
+  .project-title { font-size: 19px; line-height: 24px; }
+}
+
+/* ---------- play: the infinite playground ---------- */
+/* the canvas is one screen tall with the nav floating over it; scroll past it to reach the
+   footer at the very bottom (the same footer as every other page) */
+body.play-page header { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; align-items: baseline; }
+body.play-page header > * { pointer-events: auto; }
+/* no name or intro here, just a small way home across from the nav */
+.pg-home { color: var(--logo); font-size: var(--text); line-height: var(--text-lh); text-decoration: none; transition: color 0.2s; }
+.pg-home:hover { color: var(--logo-hover); }
+.playground {
+  position: relative;
+  flex: none;
+  height: 100vh; height: 100svh;
+  min-height: 0; padding: 0;
+  overflow: hidden;
+  touch-action: pan-y;          /* phones: vertical swipes scroll the page, sideways drags pan the canvas */
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (hover: hover) and (pointer: fine) { .playground { touch-action: none; } }
+.pg-world { position: absolute; inset: 0; }
+/* the canvas edges fade out softly instead of cutting pictures off */
+.playground { -webkit-mask-image: linear-gradient(transparent, #000 72px, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(transparent, #000 72px, #000 calc(100% - 72px), transparent); }
+.pg-item { position: absolute; top: 0; left: 0; will-change: transform; }
+.pg-item .pic {
+  width: 100%; height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--tone);
+  transition: transform 0.35s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+.pg-item .pic img, .pg-item .pic video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.pg-item:hover .pic { transform: scale(1.025); }
+body.dragging .pg-item:hover .pic { transform: none; }
+body.dragging { cursor: grabbing; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pg-hint {
+  position: absolute; left: 50%; top: calc(100svh - 44px); transform: translateX(-50%);
+  z-index: 3; pointer-events: none;
+  color: var(--logo); font-size: var(--text);
+  transition: opacity 0.6s ease;
+}
+.pg-hint.gone { opacity: 0; }
+
+/* cursor label: over a project the dot becomes a little pill that says what clicking does */
+.cursor { display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; }
+.cursor-label {
+  font-family: var(--serif); font-style: italic; font-size: 14px; color: #fff;
+  opacity: 0; transition: opacity 0.15s ease;
+}
+.cursor.labeled { background: rgba(111, 143, 214, 0.9); }
+.cursor.labeled .cursor-label { opacity: 1; transition-delay: 0.08s; }
