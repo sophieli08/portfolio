@@ -255,11 +255,8 @@ main.home { min-height: 0; padding-top: 96px; padding-bottom: 120px; }
 /* ---------- play: the infinite playground ---------- */
 /* the canvas is one screen tall with the nav floating over it; scroll past it to reach the
    footer at the very bottom (the same footer as every other page) */
-body.play-page header { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; align-items: baseline; }
+body.play-page header { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; }
 body.play-page header > * { pointer-events: auto; }
-/* no name or intro here, just a small way home across from the nav */
-.pg-home { color: var(--logo); font-size: var(--text); line-height: var(--text-lh); text-decoration: none; transition: color 0.2s; }
-.pg-home:hover { color: var(--logo-hover); }
 .playground {
   position: relative;
   flex: none;
@@ -272,8 +269,6 @@ body.play-page header > * { pointer-events: auto; }
 }
 @media (hover: hover) and (pointer: fine) { .playground { touch-action: none; } }
 .pg-world { position: absolute; inset: 0; }
-/* the canvas edges fade out softly instead of cutting pictures off */
-.playground { -webkit-mask-image: linear-gradient(transparent, #000 72px, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(transparent, #000 72px, #000 calc(100% - 72px), transparent); }
 .pg-item { position: absolute; top: 0; left: 0; will-change: transform; }
 .pg-item .pic {
   width: 100%; height: 100%;
