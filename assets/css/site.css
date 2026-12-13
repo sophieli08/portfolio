@@ -39,7 +39,7 @@ body::before {
 header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;     /* name and nav both hug their top corners */
+  align-items: center;         /* a header bar: the name and the nav on one line */
   gap: 16px;
   padding: 20px 28px 0;
   color: var(--logo);
@@ -52,7 +52,7 @@ header {
 .hello a { display: block; }   /* the name links to about */
 .hello img { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }  /* the lettering is art, not text to select or drag */
 .intro-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.hello img { display: block; width: 210px; height: auto; margin-left: -4px; }  /* hand-lettered name */
+.hello img { display: block; width: 112px; height: auto; margin-left: -2px; }  /* hand-lettered name, sized to sit with the nav */
 .intro { max-width: 360px; font-size: var(--text); line-height: var(--text-lh); }
 .intro-lead { white-space: nowrap; }  /* desktop: the first sentence stays on one line */
 .intro + .intro { margin-top: -6px; }  /* cancel the column gap so the intro lines are evenly spaced */
@@ -151,7 +151,7 @@ footer {
 @media (max-width: 640px) {
   /* top: smaller name + intro, nav lined up with the top */
   header { padding: 16px 16px 0; }
-  .hello img { width: 140px; }
+  .hello img { width: 92px; }
   :root { --text: 15px; --text-lh: 19px; }
   .intro { max-width: 190px; }
   .intro-lead { white-space: normal; }  /* phones: let it wrap */
@@ -196,7 +196,9 @@ footer a:hover .logo.cosign, footer a:hover .logo.linkedin { fill: var(--logo-ho
 }
 
 /* ---------- home: selected work ---------- */
-main.home { min-height: 0; padding-top: 96px; padding-bottom: 120px; }
+main.home { min-height: 0; padding-top: 28px; padding-bottom: 120px; }
+/* home: the intro sits above the projects, lined up with them */
+.home .intro-wrap { max-width: 1080px; margin: 0 auto 44px; color: var(--logo); }
 .selected { max-width: 1080px; margin: 0 auto; color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
 .section-title {
   font-weight: normal;
@@ -241,7 +243,7 @@ main.home { min-height: 0; padding-top: 96px; padding-bottom: 120px; }
 .project-line { grid-column: 1; }
 .project-meta { grid-column: 2; grid-row: 1; align-self: end; font-style: italic; }
 @media (max-width: 640px) {
-  main.home { padding-top: 48px; }
+  main.home { padding-top: 20px; }
   .projects { grid-template-columns: 1fr; gap: 36px; }
   .project-title { font-size: 19px; line-height: 24px; }
 }
