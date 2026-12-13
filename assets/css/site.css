@@ -48,13 +48,7 @@ header {
 .nav { display: flex; gap: 22px; font-size: var(--text); line-height: var(--text-lh); }
 .nav a { color: inherit; text-decoration: none; transition: color 0.2s; }
 .nav a:hover { color: var(--logo-hover); }
-.nav a[aria-current="page"] {  /* the page you're on: italic, with the same faint underline as the intro links */
-  font-style: italic;
-  text-decoration: underline;
-  text-decoration-color: var(--cursor);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
+.nav a[aria-current="page"] { font-style: italic; }  /* the page you're on: italic, no underline */
 .hello a { display: block; }   /* the name links to about */
 .hello img { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }  /* the lettering is art, not text to select or drag */
 .intro-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
