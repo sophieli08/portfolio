@@ -13,28 +13,26 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&display=swap">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body class="play-page">
+<body>
   <header>
-    <div class="hello"><a href="/" aria-label="sophie li, home"><img src="/assets/name.png" alt="sophie li" draggable="false"></a></div>
+    <div class="hello"><a href="/about" aria-label="sophie li, about"><img src="/assets/name.png" alt="sophie li" draggable="false"></a></div>
     <nav class="nav" aria-label="pages">
-      <a href="/work">work</a>
+      <a href="/">work</a>
       <a href="/play" aria-current="page">play</a>
+      <a href="/about">about</a>
     </nav>
   </header>
-  <!-- the playground: a collage of images you drag around, built by assets/js/play.js
-       (add or swap images in the list at the top of that file) -->
-  <main class="playground" id="playground" aria-label="play: a collage of experiments and projects. drag to move around">
-    <div class="pg-world" id="pg-world" aria-hidden="true"></div>
-    <ul class="visually-hidden">
-      <li>csa shirt design</li>
-      <li>spark marketing: branding, applications and posts</li>
-      <li>rsf summer camp instagram posts</li>
-      <li>signal: website design</li>
-      <li>website redesign</li>
-    </ul>
+  <main class="construction">
+    <picture>
+      <!-- phones: "under" stacked on "construction" so the words can be bigger (scripts/stack-lettering.py) -->
+      <source media="(max-width: 640px)" srcset="/assets/under-construction-stacked.png">
+      <img id="lettering" src="/assets/under-construction.png" alt="Under construction">
+    </picture>
+    <button class="replay waiting" type="button" id="replay">
+      replay!
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
   </main>
-  <!-- outside the canvas so its faded edge doesn't fade the hint too -->
-  <p class="pg-hint" aria-hidden="true"><em>drag to move</em></p>
   <footer>
     <div class="corner">
       <div class="clock">
@@ -62,7 +60,7 @@
     </div>
   </footer>
   <script src="/assets/js/site.js" defer></script>
-  <script src="/assets/js/play.js" defer></script>
+  <script src="/assets/js/construction.js" defer></script>
   <script src="/assets/js/updated.js" defer></script>
 </body>
 </html>

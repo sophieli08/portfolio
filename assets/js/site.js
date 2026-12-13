@@ -74,7 +74,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // anything with data-cursor="..." turns the dot into a pill with that text (e.g. project cards);
     // while dragging the playground it stays a plain dot
     target = document.body.classList.contains('dragging') ? null : e.target.closest('a, button, .burrito, [data-cursor]');
-    if (target && target.closest('.hello')) target = null;  // the lettered name links home, but stays a plain dot
+    if (target && target.closest('.hello')) target = null;  // the lettered name is a link, but stays a plain dot
     textStale = true;
     if (!dot.classList.contains('visible')) {
       cur.cx = mouseX; cur.cy = mouseY;

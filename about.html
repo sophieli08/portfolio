@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="only light">  <!-- light only; stops browsers from auto-darkening it -->
-  <title>Work · Sophie Li</title>
+  <title>About · Sophie Li</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -15,63 +15,23 @@
 </head>
 <body>
   <header>
-    <div class="hello"><a href="/" aria-label="sophie li, home"><img src="/assets/name.png" alt="sophie li" draggable="false"></a></div>
+    <div class="hello"><a href="/about" aria-label="sophie li, about"><img src="/assets/name.png" alt="sophie li" draggable="false"></a></div>
     <nav class="nav" aria-label="pages">
-      <a href="/work" aria-current="page">work</a>
+      <a href="/">work</a>
       <a href="/play">play</a>
+      <a href="/about" aria-current="page">about</a>
     </nav>
   </header>
-  <main class="home">
-    <!-- for now the same cards as the home page; this becomes the full list as projects are added -->
-    <section class="selected" aria-labelledby="selected-title">
-      <h2 class="section-title" id="selected-title"><em>work</em></h2>
-      <div class="projects">
-        <article class="project" data-cursor="case study soon">
-          <div class="cover">
-            <!-- swap for a short looping demo: <video src="..." autoplay muted loop playsinline></video> -->
-            <div class="demo-placeholder" aria-hidden="true">
-              <span class="play-mark"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-              <span class="demo-note"><em>quick demo goes here</em></span>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title"><em>dormant</em></h3>
-            <p class="project-line">[one line about it]</p>
-            <p class="project-meta">designer + developer / 2026</p>
-          </div>
-        </article>
-        <article class="project" data-cursor="coming soon">
-          <div class="cover">
-            <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title"><em>project two</em></h3>
-            <p class="project-line">[one line about it]</p>
-            <p class="project-meta">[role] / [year]</p>
-          </div>
-        </article>
-        <article class="project" data-cursor="coming soon">
-          <div class="cover">
-            <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title"><em>project three</em></h3>
-            <p class="project-line">[one line about it]</p>
-            <p class="project-meta">[role] / [year]</p>
-          </div>
-        </article>
-        <article class="project" data-cursor="coming soon">
-          <div class="cover">
-            <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title"><em>project four</em></h3>
-            <p class="project-line">[one line about it]</p>
-            <p class="project-meta">[role] / [year]</p>
-          </div>
-        </article>
-      </div>
-    </section>
+  <main class="construction">
+    <picture>
+      <!-- phones: "under" stacked on "construction" so the words can be bigger (scripts/stack-lettering.py) -->
+      <source media="(max-width: 640px)" srcset="/assets/under-construction-stacked.png">
+      <img id="lettering" src="/assets/under-construction.png" alt="Under construction">
+    </picture>
+    <button class="replay waiting" type="button" id="replay">
+      replay!
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
   </main>
   <footer>
     <div class="corner">
@@ -100,6 +60,7 @@
     </div>
   </footer>
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/construction.js" defer></script>
   <script src="/assets/js/updated.js" defer></script>
 </body>
 </html>
