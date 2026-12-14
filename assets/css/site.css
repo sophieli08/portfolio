@@ -42,7 +42,7 @@ header {
   justify-content: space-between;
   align-items: center;         /* a header bar: the name and the nav on one line */
   gap: 16px;
-  padding: 20px 28px 14px;
+  padding: 18px 28px 18px;     /* even above and below, so the bar is balanced */
   color: var(--logo);
   position: sticky;            /* stays at the top while the page scrolls under it */
   top: 0;
@@ -52,7 +52,7 @@ header {
   backdrop-filter: blur(18px) saturate(1.2);
 }
 /* top right: the page links */
-.nav { display: flex; gap: 26px; font-size: 20px; line-height: 26px; }  /* same size as the project titles */
+.nav { display: flex; gap: 26px; font-size: 20px; line-height: 26px; position: relative; top: -3px; }  /* nudged up: lowercase words read low against the tall lettering */  /* same size as the project titles */
 .nav a { color: inherit; text-decoration: none; transition: color 0.2s; }
 .nav a:hover { color: var(--logo-hover); }
 .nav a[aria-current="page"] { font-style: italic; color: var(--logo-hover); }  /* the page you're on: italic and darker */
@@ -205,7 +205,7 @@ footer a:hover .logo.cosign, footer a:hover .logo.linkedin { fill: var(--logo-ho
 /* ---------- home: selected work ---------- */
 /* header + work sit in a centered column instead of running edge to edge */
 header, main.home { padding-left: max(28px, calc((100% - 1080px) / 2)); padding-right: max(28px, calc((100% - 1080px) / 2)); }
-main.home { min-height: 0; padding-top: 4px; padding-bottom: 120px; }
+main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 /* home: the intro and the projects share the header's left edge, under the name */
 .home .intro-wrap { margin-bottom: 44px; color: var(--logo); }
 .selected { color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
