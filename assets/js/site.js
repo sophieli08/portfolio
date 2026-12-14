@@ -225,6 +225,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const f = btn.dataset.filter;
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     cards.forEach(c => { c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f); });
+    const bar = btn.closest('.masthead');
+    if (getComputedStyle(bar).position === 'sticky') {
+      const offset = document.querySelector('main.home').getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 16;
+      if (offset < 0) window.scrollBy(0, offset);
+    }
   }));
 })();
 
