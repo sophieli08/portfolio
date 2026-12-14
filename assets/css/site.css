@@ -523,7 +523,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 .cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: a bigger, softer dot */
 
-/* every preview is the same 4:3 shape (pennumbra's), so the wall is an even grid that reads left
+/* every preview is the same 4:3 shape, so the wall is an even grid that reads left
    to right, row by row, instead of a masonry of mixed shapes */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; columns: auto; }
 .project { margin-bottom: 0; }
