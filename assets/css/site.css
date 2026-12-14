@@ -127,7 +127,7 @@ footer {
   width: 176px;
   height: auto;
   border-radius: 14px;
-  box-shadow: 0 0 0 1px var(--cursor-snap), 0 14px 34px rgba(60, 80, 150, 0.22);
+  box-shadow: 0 0 0 1px var(--cursor-snap);
   opacity: 0;
   transform: translateX(-50%) translateY(10px) scale(0.9) rotate(-3deg);
   transform-origin: 50% 100%;
@@ -199,12 +199,12 @@ footer a:hover .logo.cosign, footer a:hover .logo.linkedin { fill: var(--logo-ho
 
 /* ---------- home: selected work ---------- */
 /* header + work sit in a centered column instead of running edge to edge */
-header, main.home { padding-left: max(28px, calc((100% - 920px) / 2)); padding-right: max(28px, calc((100% - 920px) / 2)); }
+header { padding-left: max(28px, calc((100% - 920px) / 2)); padding-right: max(28px, calc((100% - 920px) / 2)); }
 main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 /* home: the intro and the projects share the header's left edge, under the name */
 .home .intro-wrap { margin-bottom: 44px; color: var(--logo); }
 .selected { color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
-.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 28px; }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; }  /* two across, so each preview stays a sensible size */
 .project { display: flex; flex-direction: column; gap: 14px; }
 .cover {
   position: relative;
@@ -235,7 +235,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 .project-meta { grid-column: 2; grid-row: 1; align-self: end; font-style: italic; }
 @media (max-width: 640px) {
   main.home { padding-top: 0; }
-  header, main.home { padding-left: 16px; padding-right: 16px; }
+  header { padding-left: 16px; padding-right: 16px; }
   .projects { grid-template-columns: 1fr; gap: 36px; }
   .project-title { font-size: 18px; line-height: 23px; }
 }
@@ -281,7 +281,122 @@ main.construction {
 .cursor { display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; }
 .cursor-label {
   font-family: var(--serif); font-style: italic; font-size: var(--text); color: #fff;
-  opacity: 0; transition: opacity 0.15s ease;
+  opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease;
 }
+.cursor.labeled.pressed .cursor-label { transform: scale(0.9); }  /* the words press in with the pill */
 .cursor.labeled { background: rgba(111, 143, 214, 0.9); }
-.cursor.labeled .cursor-label { opacity: 1; transition-delay: 0.08s; }
+.cursor.labeled .cursor-label { opacity: 1; transition: opacity 0.25s ease 0.1s, transform 0.15s ease; }  /* the words fade in once the pill has room */
+
+/* work page: a sticky sidebar (name, bio, nav) on the left, projects scrolling on the right */
+.split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 56px;
+  width: 100%;              /* edge to edge, like the footer */
+  padding: 0 28px;
+}
+.side {
+  position: sticky; top: 0; align-self: start;
+  display: flex; flex-direction: column; gap: 22px;
+  padding-top: 28px;
+  color: var(--logo);
+}
+.side .hello img { width: 210px; }
+.side .intro-wrap { margin: 0; }
+.side .nav { top: 0; }
+.split main.home { padding: 36px 0 120px; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; gap: 28px; padding: 0 16px; }
+  .side { position: static; padding-top: 16px; }
+  .side .hello img { width: 160px; }
+  .split main.home { padding-top: 0; }
+  .projects { grid-template-columns: 1fr; }
+}
+
+.side .intro { max-width: none; }
+.side .intro-lead { white-space: normal; }  /* wrap inside the sidebar instead of spilling into the cards */
+.split main.construction { padding: 36px 0 0; min-height: 0; justify-content: flex-start; align-items: stretch; }  /* the lettering starts at the top, level with the cards on work */
+.split main.construction .replay { align-self: center; }
+.side .intro-wrap { display: flex; flex-direction: column; gap: 22px; }  /* same space between the two lines as above the nav */
+.side .intro + .intro { margin-top: 0; }
+
+/* filter list in the sidebar: one option per line with how many cards it shows;
+   the active one is italic, darker, with an arrow pointing at the work */
+.filters { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: var(--text); line-height: var(--text-lh); }
+.filters button {
+  all: unset; cursor: pointer;
+  font-family: var(--serif); color: var(--logo); transition: color 0.2s;
+}
+.filters button:hover { color: var(--logo-hover); }
+.filters button .count { opacity: 0.6; font-size: inherit; }
+.filters button[aria-pressed="true"] { font-style: italic; color: var(--logo-hover); }
+.filters button[aria-pressed="true"]::after { content: " →"; font-style: normal; }
+.filters button:focus-visible { outline: 1px solid var(--logo); outline-offset: 4px; border-radius: 4px; }
+.project[hidden] { display: none; }
+
+/* ---------- work, redesigned: a masonry wall (cards keep their own shapes) with soft
+   tinted placeholders, captions underneath, and a sidebar filter with a marker ---------- */
+.projects { display: block; columns: 3; column-gap: 20px; }
+.project { break-inside: avoid; gap: 10px; margin-bottom: 32px; animation: card-in 0.35s ease both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .project { animation: none; } }
+.cover { border-radius: 10px; box-shadow: none; background: var(--tint, #eeeefb); }
+.cover.tall { aspect-ratio: 4 / 5; }
+.cover.square { aspect-ratio: 1 / 1; }
+.cover.wide { aspect-ratio: 4 / 3; }
+.project:hover .cover { transform: translateY(-3px); }
+/* hovering a card: a small square slides in on the left and the title steps right to make room */
+.project-title { position: relative; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
+.project-title::before {
+  content: ""; position: absolute; left: -14px; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
+  background: var(--logo-hover);
+  opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.project:hover .project-title { transform: translateX(14px); }
+.project:hover .project-title::before { opacity: 1; transform: none; }
+.demo-note { opacity: 0.8; }
+/* caption: title, then the one-liner, then role / year, all left-aligned */
+.project-info { display: flex; flex-direction: column; }
+.project-meta { font-style: normal; opacity: 0.7; align-self: flex-start; }
+@media (max-width: 1180px) { .projects { columns: 2; } }
+@media (max-width: 760px) { .projects { columns: 1; } }
+
+/* sidebar filter: a small square marks the active one (and the words go darker + italic) */
+.filters { gap: 6px; padding-left: 14px; margin-left: -14px; }
+.filters button { position: relative; }
+.filters button[aria-pressed="true"]::after { content: none; }
+/* same square as the cards: it slides in on hover and stays on the active one, and the words step right */
+.filters { padding-left: 0; margin-left: 0; }
+.filters button { transition: color 0.2s, transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
+.filters button::before {
+  content: ""; position: absolute; left: -14px; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
+  background: var(--logo-hover);
+  opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.filters button:hover, .filters button[aria-pressed="true"] { transform: translateX(14px); }
+.filters button:hover::before, .filters button[aria-pressed="true"]::before { opacity: 1; transform: none; }
+/* the label pill gets the same little square, in white, before its words */
+.cursor-label::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 6px; height: 6px; border-radius: 1.5px; margin: -2px 8px 0 0;
+  background: #fff;
+}
+
+/* the name writes itself on: each mask path draws from start to end (pathLength 1 via dasharray),
+   timed one after another like a pen; the full image fades in at the end to fill any edges */
+.hello .name { display: block; width: 210px; height: auto; overflow: visible; margin-left: -2px; user-select: none; -webkit-user-select: none; }
+#pen path { stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: write; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes write { to { stroke-dashoffset: 0; } }
+.name-settle { opacity: 0; animation: settle 0.4s ease forwards; }
+@keyframes settle { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  #pen path { animation: none; stroke-dashoffset: 0; }
+  .name-settle { animation: none; opacity: 1; }
+}
+@media (max-width: 760px) { .hello .name { width: 160px; } }
+
+/* every italic on the page is also semibold, so the italics read as one consistent emphasis */
+em, i, .clock-place, .cursor-label, .filters button[aria-pressed="true"], .nav a[aria-current="page"], .replay { font-weight: 600; }

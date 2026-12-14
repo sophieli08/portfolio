@@ -31,6 +31,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   // keeps up with the pointer almost exactly, snapping on/off a button glides a little
   const FOLLOW = reduceMotion ? 1 : 0.75;  // position while free
   const SNAP = reduceMotion ? 1 : 0.3;     // position while snapped, and all shape changes
+  const PILL = reduceMotion ? 1 : 0.2;     // the label pill unrolling: a touch slower
 
   let mouseX = 0, mouseY = 0, target = null, pressed = false;
   let text = null;  // { cy, h } of the line of text under the pointer, if any
@@ -56,7 +57,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const shown = {};       // what was last written to the page, so unchanged styles aren't rewritten
   let last = 0, running = false;
   let textStale = true;
-  let labelWidth = 0;   // the text lookup forces a layout, so it only reruns after the pointer or page moves
+  let labelWidth = 0, pillWidth = 0, pillOut = false;   // the text lookup forces a layout, so it only reruns after the pointer or page moves
 
   // The loop only runs while the dot has somewhere to go and stops once it settles, so an idle
   // page does no work (it used to run, and force a layout, on every frame forever).
@@ -103,7 +104,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         labelEl.textContent = label;
         labelWidth = labelEl.offsetWidth + 24;  // measured once per new label
       }
-      goal = { cx: mouseX, cy: mouseY, w: labelWidth, h: 32, r: 16 };
+      goal = { cx: mouseX - 15 + labelWidth / 2, cy: mouseY, w: labelWidth, h: 32, r: 16 };  // grows rightward from the pointer, which sits on the little square
     } else if (target) {
       // the Spotify vinyl snaps as a circle; everything else gets a rounded box
       const vinyl = target.classList.contains('vinyl');
@@ -127,18 +128,29 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
                   : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT / 2 };
     }
     if (pressed) {
-      const scale = 2 / 3;
+      const scale = label ? 0.9 : 2 / 3;  // a label pill only dips a little, so its text still fits
       goal.w *= scale;
       goal.h *= scale;
       goal.r *= scale;
     }
-    const move = step(target && !label ? SNAP : FOLLOW), morph = step(SNAP);
+    // the label pill grows and shrinks a little slower, so the words unfold instead of popping
+    const growing = label || pillOut;
+    const move = step(target && !label ? SNAP : FOLLOW), morph = step(growing ? PILL : SNAP);
     let settled = true;
     for (const key of ['cx', 'cy', 'w', 'h', 'r']) {
       const k = key === 'cx' || key === 'cy' ? move : morph;
       cur[key] += (goal[key] - cur[key]) * k;
       if (Math.abs(goal[key] - cur[key]) < 0.05) cur[key] = goal[key];  // close enough: land exactly
       else settled = false;
+    }
+    // while it is (or was just) a pill, pin its left edge to the pointer instead of easing the
+    // center, so it unrolls to the right from the dot and rolls back into it, never sliding
+    if (label) pillWidth = labelWidth;
+    pillOut = !label && cur.w > DOT + 0.5 && pillWidth > DOT;
+    if (label || pillOut) {
+      const t = Math.max(0, Math.min(1, (cur.w - DOT) / (pillWidth - DOT)));
+      cur.cx = mouseX - (DOT / 2 + 9 * t) + cur.w / 2;  // the dot's own left edge, easing out to the little square
+      cur.cy = mouseY;
     }
     const x = cur.cx - cur.w / 2, y = cur.cy - cur.h / 2;
     if (x !== shown.x || y !== shown.y) dot.style.transform = `translate(${x}px, ${y}px)`;
@@ -150,8 +162,27 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (snapped !== shown.snapped) dot.classList.toggle('snapped', snapped);
     if (onText !== shown.onText) dot.classList.toggle('text', onText);
     if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
-    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, labeled, label: label || shown.label });
+    if (pressed !== shown.pressed) dot.classList.toggle('pressed', pressed);
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, labeled, pressed, label: label || shown.label });
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }
 }
+
+// Work filter: show only the cards tagged with the chosen category ("all" shows everything)
+(() => {
+  const buttons = document.querySelectorAll('.filters button');
+  if (!buttons.length) return;
+  const cards = document.querySelectorAll('.project[data-tags]');
+  buttons.forEach(btn => {  // how many cards each option shows, e.g. "design (4)"
+    const f = btn.dataset.filter;
+    const n = [...cards].filter(c => f === 'all' || c.dataset.tags.split(' ').includes(f)).length;
+    const count = btn.querySelector('.count');
+    if (count) count.textContent = '(' + n + ')';
+  });
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    cards.forEach(c => { c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f); });
+  }));
+})();
