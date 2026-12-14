@@ -75,7 +75,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // anything with data-cursor="..." turns the dot into a pill with that text (e.g. project cards);
     // while dragging the playground it stays a plain dot
     target = document.body.classList.contains('dragging') ? null : e.target.closest('a, button, .burrito, [data-cursor]');
-    if (target && target.closest('.hello')) target = null;  // the lettered name is a link, but stays a plain dot
+    if (target && target.closest('.hello a')) target = null;  // the lettered name is a link, but stays a plain dot
     if (target && target.closest('.filters')) target = null;  // filters have their own square + slide, so no snap box
     if (target && target.matches('a.project')) target = null;  // a card's caption: its title already steps over, so no box around the whole card
     info = !!(target && target.closest('.project.static'));  // nothing to open: the pill is a pale caption
@@ -205,12 +205,24 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const slugOf = path => (path.match(/^\/project\/([\w-]+)\/?$/) || [])[1];
   let openSlug = null, opener = null, pushed = false, hideTimer;
 
+  // An animated PNG only plays from the start when it loads under a new address, so each opening
+  // swaps in a fresh blob URL of the already-downloaded file (no re-download)
+  let ucBlob = null, ucUrl = null;
+  fetch('/assets/under-construction-stacked.png').then(r => r.blob()).then(b => { ucBlob = b; }).catch(() => {});
+  function restartLettering() {
+    const img = body.querySelector('img.uc');
+    if (!img || !ucBlob) return;
+    if (ucUrl) URL.revokeObjectURL(ucUrl);
+    img.src = ucUrl = URL.createObjectURL(ucBlob);
+  }
+
   function show(slug, animate = true) {
     const tpl = document.querySelector(`template[data-project="${slug}"]`);
     if (!tpl) return false;
     clearTimeout(hideTimer);
     body.replaceChildren(tpl.content.cloneNode(true));
     body.scrollTop = 0;
+    restartLettering();
     document.title = tpl.content.querySelector('h2').textContent.trim() + ' · ' + baseTitle;
     sheet.hidden = backdrop.hidden = false;
     document.body.classList.add('sheet-open');
@@ -254,4 +266,22 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
   const start = slugOf(location.pathname);  // arrived at /project/... directly
   if (start && !show(start, false)) history.replaceState(null, '', '/');
+})();
+
+// Replay for the name: shows up once the first writing has finished, then restarts it
+(() => {
+  const btn = document.querySelector('.name-replay');
+  const svg = document.querySelector('.hello .name');
+  if (!btn || !svg || !svg.getAnimations) return;
+  // the full lettering fading in is the last step of the writing
+  const settle = svg.querySelector('.name-settle');
+  const cs = settle && getComputedStyle(settle);
+  const ms = cs ? (parseFloat(cs.animationDelay) + parseFloat(cs.animationDuration)) * 1000 : 0;
+  setTimeout(() => btn.classList.remove('waiting'), ms || 0);
+  btn.addEventListener('click', () => {
+    btn.classList.remove('spin');
+    void btn.offsetWidth;  // restart the icon spin
+    btn.classList.add('spin');
+    svg.getAnimations({ subtree: true }).forEach(a => { a.currentTime = 0; a.play(); });
+  });
 })();

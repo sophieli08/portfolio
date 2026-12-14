@@ -453,8 +453,16 @@ body.sheet-open { overflow: hidden; }
   background: linear-gradient(135deg, rgba(204, 208, 248, 0.9), rgba(240, 221, 242, 0.9));
 }
 .sheet-body h2 { font-weight: normal; font-size: 40px; line-height: 46px; color: var(--logo-hover); margin: 0 0 40px; }
-.sheet-body h2:has(+ .sheet-lede) { margin-bottom: 8px; }
+.sheet-body h2:has(+ .sheet-lede), .sheet-body h2:has(+ .sheet-link) { margin-bottom: 8px; }
 .sheet-lede { margin: 0 0 40px; opacity: 0.8; }
+.sheet-lede:has(+ .sheet-link) { margin-bottom: 4px; }
+/* the live site, under the title: underlined like the links in the bio */
+.sheet-link {
+  display: inline-block; margin: 0 0 40px; color: inherit;
+  text-decoration: underline; text-decoration-color: var(--cursor); text-decoration-thickness: 1px; text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.sheet-link:hover { color: var(--logo-hover); text-decoration-color: currentColor; }
 .sheet-facts {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 32px;
   margin: 0 0 48px;
@@ -479,3 +487,22 @@ body.sheet-open { overflow: hidden; }
 .sheet { border-radius: var(--radius) var(--radius) 0 0; }
 .filters button:focus-visible, .sheet-close:focus-visible { border-radius: var(--radius); }
 img.sheet-icon { display: block; object-fit: cover; background: none; }
+
+/* project pages: the animated "under construction" lettering (an APNG) plays in the preview area
+   each time a page opens; "coming soon" stays on the home page cards */
+.sheet-media.construction { display: grid; place-items: center; }
+.sheet-media .uc { position: static; width: 70%; height: auto; object-fit: contain; }
+
+/* replay for the name: just the circular arrow, next to the lettering, once the first play is done */
+.hello { display: flex; align-items: flex-end; gap: 4px; }
+.name-replay {
+  display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 6px;
+  border: 0; padding: 0; background: none; color: var(--logo); cursor: pointer;
+  transition: color 0.2s, opacity 0.3s ease, visibility 0.3s;
+}
+.name-replay:hover { color: var(--logo-hover); }
+.name-replay.waiting { opacity: 0; visibility: hidden; }
+.name-replay svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.name-replay.spin svg { animation: spin 0.5s ease; }
+.name-replay:focus-visible { outline: 1px solid var(--logo); outline-offset: 2px; border-radius: var(--radius); }
+@media (prefers-reduced-motion: reduce) { .name-replay { display: none; } }
