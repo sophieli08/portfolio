@@ -103,7 +103,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         labelEl.textContent = label;
         labelWidth = labelEl.offsetWidth + 24;  // measured once per new label
       }
-      goal = { cx: mouseX, cy: mouseY, w: labelWidth, h: 28, r: 14 };
+      goal = { cx: mouseX, cy: mouseY, w: labelWidth, h: 32, r: 16 };
     } else if (target) {
       // the Spotify vinyl snaps as a circle; everything else gets a rounded box
       const vinyl = target.classList.contains('vinyl');
