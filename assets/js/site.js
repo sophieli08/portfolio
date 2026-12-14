@@ -149,7 +149,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // while it is (or was just) a pill, pin its left edge to the pointer instead of easing the
     // center, so it unrolls to the right from the dot and rolls back into it, never sliding
     if (label) pillWidth = labelWidth;
-    pillOut = !label && cur.w > DOT + 0.5 && pillWidth > DOT;
+    if (target && !label) pillWidth = 0;  // snapped onto a button: no pill to roll back, so the box centers on it
+    pillOut = !label && !target && cur.w > DOT + 0.5 && pillWidth > DOT;
     if (label || pillOut) {
       const t = Math.max(0, Math.min(1, (cur.w - DOT) / (pillWidth - DOT)));
       cur.cx = mouseX - (DOT / 2 + 9 * t) + cur.w / 2;  // the dot's own left edge, easing out to the little square

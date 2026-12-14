@@ -424,7 +424,6 @@ body.sheet-open { overflow: hidden; }
 .sheet-backdrop {
   position: fixed; inset: 0; z-index: 900;
   background: rgba(238, 238, 251, 0.45);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   opacity: 0; transition: opacity 0.35s ease;
 }
 .sheet {
@@ -494,9 +493,9 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .sheet-media .uc { position: static; width: 70%; height: auto; object-fit: contain; }
 
 /* replay for the name: just the circular arrow, next to the lettering, once the first play is done */
-.hello { display: flex; align-items: flex-end; gap: 4px; }
+.hello { display: flex; align-items: center; gap: 14px; }
 .name-replay {
-  display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 6px;
+  display: grid; place-items: center; width: 28px; height: 28px; margin-top: 6px;  /* the lettering's ink sits a little low in its box */
   border: 0; padding: 0; background: none; color: var(--logo); cursor: pointer;
   transition: color 0.2s, opacity 0.3s ease, visibility 0.3s;
 }
@@ -506,3 +505,12 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .name-replay.spin svg { animation: spin 0.5s ease; }
 .name-replay:focus-visible { outline: 1px solid var(--logo); outline-offset: 2px; border-radius: var(--radius); }
 @media (prefers-reduced-motion: reduce) { .name-replay { display: none; } }
+
+/* skills on a project page: one per line, each with the little rounded square */
+.skills { list-style: none; margin: 0; padding: 0; }
+.skills li { position: relative; padding-left: 14px; }
+.skills li::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
+  background: var(--logo-hover);
+}
