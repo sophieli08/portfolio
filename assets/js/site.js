@@ -31,7 +31,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   // keeps up with the pointer almost exactly, snapping on/off a button glides a little
   const FOLLOW = reduceMotion ? 1 : 0.75;  // position while free
   const SNAP = reduceMotion ? 1 : 0.3;     // position while snapped, and all shape changes
-  const PILL = reduceMotion ? 1 : 0.2;     // the label pill unrolling: a touch slower
+  const PILL = reduceMotion ? 1 : 0.28;    // the label pill unrolling
 
   let mouseX = 0, mouseY = 0, target = null, pressed = false;
   let text = null;  // { cy, h } of the line of text under the pointer, if any

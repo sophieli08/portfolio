@@ -285,7 +285,7 @@ main.construction {
 }
 .cursor.labeled.pressed .cursor-label { transform: scale(0.9); }  /* the words press in with the pill */
 .cursor.labeled { background: rgba(111, 143, 214, 0.9); }
-.cursor.labeled .cursor-label { opacity: 1; transition: opacity 0.25s ease 0.1s, transform 0.15s ease; }  /* the words fade in once the pill has room */
+.cursor.labeled .cursor-label { opacity: 1; transition: opacity 0.2s ease 0.06s, transform 0.15s ease; }  /* the words fade in once the pill has room */
 
 /* work page: a sticky sidebar (name, bio, nav) on the left, projects scrolling on the right */
 .split {
