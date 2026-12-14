@@ -402,3 +402,18 @@ main.construction {
   .name-settle { animation: none; opacity: 1; }
 }
 @media (max-width: 760px) { .hello .name { width: 160px; } }
+
+/* every cover: the original preview look, a soft lavender-to-pink wash with a faint outline and a
+   slow shimmer across the placeholder; dormant (featured) keeps the wide 16:10 shape */
+.cover {
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(204, 208, 248, 0.55), rgba(240, 221, 242, 0.55));
+  box-shadow: 0 0 0 1px var(--cursor-snap);
+}
+.cover.featured { aspect-ratio: 16 / 10; }
+.cover .demo-placeholder {
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%) 0 0 / 250% 100%;
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .cover .demo-placeholder { animation: none; } }

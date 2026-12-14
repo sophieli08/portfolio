@@ -76,6 +76,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // while dragging the playground it stays a plain dot
     target = document.body.classList.contains('dragging') ? null : e.target.closest('a, button, .burrito, [data-cursor]');
     if (target && target.closest('.hello')) target = null;  // the lettered name is a link, but stays a plain dot
+    if (target && target.closest('.filters')) target = null;  // filters have their own square + slide, so no snap box
     textStale = true;
     if (!dot.classList.contains('visible')) {
       cur.cx = mouseX; cur.cy = mouseY;
