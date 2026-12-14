@@ -511,6 +511,15 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .skills li { position: relative; padding-left: 14px; }
 .skills li::before {
   content: ""; position: absolute; left: 0; top: 50%;
-  width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
+  width: 6px; height: 6px; margin-top: -1px;  /* centered on the lowercase letters, which sit low in the line */ border-radius: 1.5px;
   background: var(--logo-hover);
 }
+.cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: a bigger, softer dot */
+
+/* every preview is the same 4:3 shape (pennumbra's), so the wall is an even grid that reads left
+   to right, row by row, instead of a masonry of mixed shapes */
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; columns: auto; }
+.project { margin-bottom: 0; }
+.projects .cover, .projects .cover.tall, .projects .cover.square, .projects .cover.wide, .projects .cover.featured { aspect-ratio: 4 / 3; }
+@media (max-width: 1180px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .projects { grid-template-columns: minmax(0, 1fr); } }

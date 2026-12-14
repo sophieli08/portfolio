@@ -24,6 +24,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.body.classList.add('has-cursor');
 
   const DOT = 12;         // dot size
+  const LINK = 22;        // dot size over a link or button
   const PAD = 8;          // space around a snapped element
   const PULL = 0.12;      // how much the highlight leans toward the pointer
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,7 +34,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const SNAP = reduceMotion ? 1 : 0.3;     // position while snapped, and all shape changes
   const PILL = reduceMotion ? 1 : 0.28;    // the label pill unrolling
 
-  let mouseX = 0, mouseY = 0, target = null, pressed = false, info = false;
+  let mouseX = 0, mouseY = 0, target = null, pressed = false, info = false, link = false;
   let text = null;  // { cy, h } of the line of text under the pointer, if any
 
   // the line of text right under the pointer: only over actual letters, not the empty space
@@ -72,12 +73,13 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     pressed = (e.buttons & 1) !== 0;
     mouseX = e.clientX;
     mouseY = e.clientY;
-    // anything with data-cursor="..." turns the dot into a pill with that text (e.g. project cards);
-    // while dragging the playground it stays a plain dot
-    target = document.body.classList.contains('dragging') ? null : e.target.closest('a, button, .burrito, [data-cursor]');
-    if (target && target.closest('.hello a')) target = null;  // the lettered name is a link, but stays a plain dot
-    if (target && target.closest('.filters')) target = null;  // filters have their own square + slide, so no snap box
-    if (target && target.matches('a.project')) target = null;  // a card's caption: its title already steps over, so no box around the whole card
+    // only things with data-cursor="..." change the dot: it turns into a pill with that text
+    // (the project cards). Links and buttons no longer snap a box around themselves; the dot just
+    // keeps following the pointer like a regular cursor
+    target = document.body.classList.contains('dragging') ? null : e.target.closest('[data-cursor]');
+    // over something clickable the dot grows a little instead of turning into the text bar, so a
+    // link reads as "click" rather than "select"
+    link = !target && !!e.target.closest('a, button, .burrito');
     info = !!(target && target.closest('.project.static'));  // nothing to open: the pill is a pale caption
     textStale = true;
     if (!dot.classList.contains('visible')) {
@@ -125,9 +127,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         r: vinyl ? (b.height + PAD * 2) / 2 : Math.min(14, (b.height + PAD * 2) / 2),
       };
     } else {
-      if (textStale) { text = textLineAt(mouseX, mouseY); textStale = false; }
+      if (textStale) { text = link ? null : textLineAt(mouseX, mouseY); textStale = false; }
       // text: a slim bar that follows the pointer sideways but sits centered on the line
       goal = text ? { cx: mouseX, cy: text.cy, w: 2.5, h: text.h, r: 1.25 }
+                  : link ? { cx: mouseX, cy: mouseY, w: LINK, h: LINK, r: LINK / 2 }
                   : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT / 2 };
     }
     if (pressed && !info) {
@@ -165,11 +168,13 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const snapped = !!target && !label, onText = !target && !!text, labeled = !!label;
     if (snapped !== shown.snapped) dot.classList.toggle('snapped', snapped);
     if (onText !== shown.onText) dot.classList.toggle('text', onText);
+    const onLink = !target && link;
+    if (onLink !== shown.onLink) dot.classList.toggle('link', onLink);
     if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
     const press = pressed && !info;
     if (press !== shown.pressed) dot.classList.toggle('pressed', press);
     if (info !== shown.info) dot.classList.toggle('info', info);
-    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, labeled, pressed: press, info, label: label || shown.label });
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, onLink, labeled, pressed: press, info, label: label || shown.label });
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }
