@@ -522,9 +522,68 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 @media (max-width: 1180px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .projects { grid-template-columns: minmax(0, 1fr); } }
 
-/* Design galleries use the same sheet, type and corners as project write-ups. */
+/* Gallery covers. Keep the extra artwork off touch-only and reduced-motion pages. */
+.cover.csa { background: #f5f6f6; }
+.cover.csa img { object-fit: contain; }
 .cover.rsf { background: #edf0ff; }
 .cover.rsf img { object-fit: contain; mix-blend-mode: multiply; }
+.cover .preview { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cover .preview {
+    display: block; position: absolute; inset: 0; pointer-events: none;
+    opacity: 0; transform: translateY(24%) scale(.94);
+  }
+  .cover .preview, .cover:has(.preview) > img {
+    transition: opacity .3s ease, transform .55s cubic-bezier(.22,.75,.25,1);
+  }
+  /* A restored keyboard focus after closing a gallery should yield to the pointer. */
+  body:not(.sheet-open) .project:hover,
+  body:not(.sheet-open) .projects:not(:has(.project:hover)) .project:focus-visible {
+    & .preview { opacity: 1; transform: none; }
+    & .cover:has(.preview) > img { opacity: 0; transform: translateY(-18%) scale(.86); }
+    & .shirt-roll { display: block; }
+    & .camp-roll { animation-play-state: running; }
+  }
+
+  .shirt-roll {
+    display: none; transition: display .3s allow-discrete;
+    height: 100%; background: url(/assets/csa/print-preview.webp) center / cover no-repeat;
+    animation: shirt-roll 5.6s cubic-bezier(.65,0,.25,1) infinite;
+  }
+  .shirt-roll::after {
+    content: ""; display: block; height: 100%; transform: translateY(100%);
+    background: url(/assets/csa/shirt.webp) center / contain no-repeat;
+  }
+  @keyframes shirt-roll {
+    0%, 40%, 100% { transform: translateY(0); }
+    52%, 88% { transform: translateY(-100%); }
+  }
+
+  /* A single frame is 54% of the cover. Center the first post between its neighbors. */
+  .camp-roll {
+    position: absolute; top: 8%; left: -31%; height: 84%; width: 54%;
+    display: flex; align-items: center;
+    animation: camp-roll 19s linear infinite paused;
+  }
+  .camp-roll span {
+    flex: 0 0 94%; margin-inline: 3%; aspect-ratio: 4 / 5;
+    background-size: cover; border-radius: var(--radius);
+    box-shadow: 0 5px 14px #35488120;
+  }
+  .camp-1 { background-image: url(/assets/rising-star-fund/previews/camp-1.webp); }
+  .camp-2 { background-image: url(/assets/rising-star-fund/previews/camp-2.webp); }
+  .camp-3 { background-image: url(/assets/rising-star-fund/previews/camp-3.webp); }
+  .camp-4 { background-image: url(/assets/rising-star-fund/previews/camp-4.webp); }
+  .camp-5 { background-image: url(/assets/rising-star-fund/previews/camp-5.webp); }
+  .camp-6 { background-image: url(/assets/rising-star-fund/previews/camp-6.webp); }
+  .camp-7 { background-image: url(/assets/rising-star-fund/previews/camp-7.webp); }
+  @keyframes camp-roll { to { transform: translateX(-700%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project:hover .cover:has(.preview) { transform: none; }
+}
+
+/* Design galleries use the same sheet, type and corners as project write-ups. */
 .sheet-body:has(.gallery) { padding-top: 0; overflow-x: hidden; }
 .gallery {
   display: grid; grid-template-columns: 1fr auto; align-items: center;

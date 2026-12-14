@@ -73,6 +73,28 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     requestAnimationFrame(frame);
   }
 
+  // Let the usual project label introduce the preview, then uncover the artwork.
+  let previewing = null;
+  document.querySelectorAll('.cover:has(.preview)').forEach(cover => {
+    let timer;
+    cover.addEventListener('mouseenter', () => {
+      if (reduceMotion) return;
+      timer = setTimeout(() => {
+        previewing = cover;
+        if (target === cover) {
+          target = null;
+          link = true;
+          textStale = true;
+          wake();
+        }
+      }, 900);
+    });
+    cover.addEventListener('mouseleave', () => {
+      clearTimeout(timer);
+      previewing = null;
+    });
+  });
+
   addEventListener('mousemove', e => {
     pressed = (e.buttons & 1) !== 0;
     mouseX = e.clientX;
@@ -81,6 +103,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // (the project cards). Links and buttons no longer snap a box around themselves; the dot just
     // keeps following the pointer like a regular cursor
     target = document.body.classList.contains('dragging') ? null : e.target.closest('[data-cursor]');
+    if (target === previewing) target = null;
     // over something clickable the dot grows a little instead of turning into the text bar, so a
     // link reads as "click" rather than "select"
     link = !target && !!e.target.closest('a, button, .burrito');
