@@ -353,8 +353,8 @@ main.construction {
   background: var(--logo-hover);
   opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
-.project:hover .project-title { transform: translateX(14px); }
-.project:hover .project-title::before { opacity: 1; transform: none; }
+.project:is(:hover, :focus-visible) .project-title { transform: translateX(14px); }
+.project:is(:hover, :focus-visible) .project-title::before { opacity: 1; transform: none; }
 .demo-note { opacity: 0.8; }
 /* caption: title, then the one-liner, then role / year, all left-aligned */
 .project-info { display: flex; flex-direction: column; }
@@ -419,9 +419,6 @@ main.construction {
 /* project links */
 a.project { color: inherit; text-decoration: none; }
 a.project:focus { outline: none; }
-a.project:focus-visible .project-title {
-  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
-}
 /* ---------- project sheet: slides up over the page, which blurs and dims behind it ---------- */
 body.sheet-open { overflow: hidden; }
 .sheet-backdrop {
@@ -544,18 +541,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     & .preview { opacity: 1; transform: none; }
     & .cover:has(.preview) > :is(img, .spark-marks) { opacity: 0; transform: translateY(-18%) scale(.86); }
     & .shirt-roll { display: block; }
-    & .camp-roll, & .spark-roll { animation-play-state: running; }
-  }
-
-  /* Pan the original four-phone layout, pausing at each end. */
-  .spark-roll {
-    position: absolute; top: -10%; height: 120%; aspect-ratio: 16 / 9;
-    background: url(/assets/penn-spark/posts.jpg) center / contain no-repeat;
-    animation: spark-roll 5s ease-in-out infinite alternate paused;
-  }
-  @keyframes spark-roll {
-    0%, 10% { transform: translateX(0); }
-    90%, 100% { transform: translateX(-37.5%); }
+    & .preview-strip { animation-play-state: running; }
   }
 
   .shirt-roll {
@@ -573,16 +559,21 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   }
 
   /* A single frame is 54% of the cover. Center the first post between its neighbors. */
-  .camp-roll {
+  .preview-strip {
     position: absolute; top: 8%; left: -31%; height: 84%; width: 54%;
     display: flex; align-items: center;
-    animation: camp-roll 19s linear infinite paused;
+    animation: scroll-posts calc(var(--slides) * 2.7s) linear infinite paused;
   }
-  .camp-roll span {
+  .preview-strip span {
     flex: 0 0 94%; margin-inline: 3%; aspect-ratio: 4 / 5;
     background-size: cover; border-radius: var(--radius);
     box-shadow: 0 5px 14px #35488120;
   }
+  .spark .preview-strip { --slides: 3; }
+  .spark-board { background-image: url(/assets/penn-spark/previews/board.webp); }
+  .spark-nishat { background-image: url(/assets/penn-spark/previews/nishat.webp); }
+  .spark-sophie { background-image: url(/assets/penn-spark/previews/sophie.webp); }
+  .rsf .preview-strip { --slides: 7; }
   .camp-1 { background-image: url(/assets/rising-star-fund/previews/camp-1.webp); }
   .camp-2 { background-image: url(/assets/rising-star-fund/previews/camp-2.webp); }
   .camp-3 { background-image: url(/assets/rising-star-fund/previews/camp-3.webp); }
@@ -590,7 +581,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .camp-5 { background-image: url(/assets/rising-star-fund/previews/camp-5.webp); }
   .camp-6 { background-image: url(/assets/rising-star-fund/previews/camp-6.webp); }
   .camp-7 { background-image: url(/assets/rising-star-fund/previews/camp-7.webp); }
-  @keyframes camp-roll { to { transform: translateX(-700%); } }
+  @keyframes scroll-posts { to { transform: translateX(calc(-100% * var(--slides))); } }
 }
 @media (prefers-reduced-motion: reduce) {
   .project:hover .cover:has(.preview) { transform: none; }
@@ -672,11 +663,12 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 .landscape[data-view="index"] .artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 691px) {
-  /* A portrait and a square share the first row, then three wide boards. */
-  .spark-boards[data-view="index"] .artworks { grid-template-columns: repeat(9, minmax(0, 1fr)); }
-  .spark-boards[data-view="index"] .artworks button { grid-column: span 3; }
-  .spark-boards[data-view="index"] .artworks button:first-child { grid-column: span 4; }
-  .spark-boards[data-view="index"] .artworks button:nth-child(2) { grid-column: span 5; }
+  /* Two event designs, three board introductions, then two branding boards. */
+  .spark-boards[data-view="index"] .artworks { grid-template-columns: repeat(18, minmax(0, 1fr)); }
+  .spark-boards[data-view="index"] .artworks button { grid-column: span 6; }
+  .spark-boards[data-view="index"] .artworks button:first-child { grid-column: span 8; }
+  .spark-boards[data-view="index"] .artworks button:nth-child(2) { grid-column: span 10; }
+  .spark-boards[data-view="index"] .artworks button:not(:has(.poster)) { grid-column: span 9; }
 }
 [data-view="index"] .artworks button { text-align: left; animation: card-in 280ms ease both; }
 [data-view="index"] .artworks img { margin-bottom: 10px; transition: transform 220ms; }
