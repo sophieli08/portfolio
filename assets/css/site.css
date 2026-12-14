@@ -273,11 +273,12 @@ main.construction {
   display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
   overflow: hidden; border-radius: inherit; white-space: nowrap;
 }
-.cursor.page-link::after {
-  content: "↗"; position: absolute; top: -5px; right: -5px;
-  color: var(--logo-hover); font: 18px/1 sans-serif;
+.cursor-label.page-link::after {
+  content: "↗"; display: inline-block; margin-left: 7px;
+  font: 13px/1 sans-serif;
 }
 .cursor-label {
+  flex: none;
   font-family: var(--serif); font-style: italic; font-size: var(--text); color: #fff;
   opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease;
 }

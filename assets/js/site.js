@@ -111,8 +111,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const rightEdge = arrow ? document.documentElement.clientWidth - 12 : Infinity;
     if (label) {
       // a pill with the label, following the pointer like the free dot
-      if (label !== shown.label) {
+      if (label !== shown.label || arrow !== shown.arrow) {
         labelEl.textContent = label;
+        labelEl.classList.toggle('page-link', arrow);
+        shown.arrow = arrow;
         labelWidth = labelEl.offsetWidth + 24;  // measured once per new label
       }
       goal = { cx: mouseX - 15 + labelWidth / 2, cy: mouseY, w: labelWidth, h: 32, r: 16 };  // grows rightward from the pointer, which sits on the little square
@@ -179,11 +181,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const onLink = !target && link;
     if (onLink !== shown.onLink) dot.classList.toggle('link', onLink);
     if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
-    if (arrow !== shown.arrow) dot.classList.toggle('page-link', arrow);
     const press = pressed && !info;
     if (press !== shown.pressed) dot.classList.toggle('pressed', press);
     if (info !== shown.info) dot.classList.toggle('info', info);
-    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, onLink, labeled, arrow, pressed: press, info, label: label || shown.label });
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, onLink, labeled, pressed: press, info, label: label || shown.label });
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }
