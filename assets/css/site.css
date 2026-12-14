@@ -523,6 +523,8 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 @media (max-width: 760px) { .projects { grid-template-columns: minmax(0, 1fr); } }
 
 /* Gallery covers. Keep the extra artwork off touch-only and reduced-motion pages. */
+.cover.spark { background: #fefaef; }
+.spark-marks { display: block; width: 100%; height: 100%; }
 .cover.csa { background: #f5f6f6; }
 .cover.csa img { object-fit: contain; }
 .cover.rsf { background: #edf0ff; }
@@ -533,16 +535,27 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     display: block; position: absolute; inset: 0; pointer-events: none;
     opacity: 0; transform: translateY(24%) scale(.94);
   }
-  .cover .preview, .cover:has(.preview) > img {
+  .cover .preview, .cover:has(.preview) > :is(img, .spark-marks) {
     transition: opacity .3s ease, transform .55s cubic-bezier(.22,.75,.25,1);
   }
   /* A restored keyboard focus after closing a gallery should yield to the pointer. */
   body:not(.sheet-open) .project:hover,
   body:not(.sheet-open) .projects:not(:has(.project:hover)) .project:focus-visible {
     & .preview { opacity: 1; transform: none; }
-    & .cover:has(.preview) > img { opacity: 0; transform: translateY(-18%) scale(.86); }
+    & .cover:has(.preview) > :is(img, .spark-marks) { opacity: 0; transform: translateY(-18%) scale(.86); }
     & .shirt-roll { display: block; }
-    & .camp-roll { animation-play-state: running; }
+    & .camp-roll, & .spark-roll { animation-play-state: running; }
+  }
+
+  /* Pan the original four-phone layout, pausing at each end. */
+  .spark-roll {
+    position: absolute; top: -10%; height: 120%; aspect-ratio: 16 / 9;
+    background: url(/assets/penn-spark/posts.jpg) center / contain no-repeat;
+    animation: spark-roll 5s ease-in-out infinite alternate paused;
+  }
+  @keyframes spark-roll {
+    0%, 10% { transform: translateX(0); }
+    90%, 100% { transform: translateX(-37.5%); }
   }
 
   .shirt-roll {
@@ -622,6 +635,11 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .gallery.landscape[data-view="layered"] .artworks {
   height: min(54vw, clamp(210px, 100svh - 360px, 465px)); width: 88%;
 }
+.gallery.landscape.spark-boards[data-view="layered"] .artworks {
+  height: auto; min-width: 0; aspect-ratio: 16 / 9; max-height: max(200px, 100svh - 380px);
+}
+.gallery .sheet-link { grid-column: 1 / -1; justify-self: center; margin: 10px 0 0; }
+.gallery[data-view="index"] .sheet-link { display: none; }
 [data-view="layered"] .artworks button {
   grid-area: 1 / 1; height: 100%; width: 100%;
   min-height: 0; min-width: 0; display: grid; grid-template: 100% / 100%; place-items: center;
@@ -633,7 +651,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 [data-view="layered"] .artworks [data-depth="0"] { z-index: 3; }
 [data-view="layered"] .artworks [data-depth="1"] { z-index: 2; transform: translate(6%, -1%) rotate(5deg) scale(.96); }
 [data-view="layered"] .artworks [data-depth="2"] { z-index: 1; transform: translate(-7%, 1%) rotate(-6deg) scale(.94); }
-.landscape[data-view="layered"] .artworks [data-depth="1"]:first-child { transform: translate(-6%, -1%) rotate(-5deg) scale(.96); }
+.landscape[data-view="layered"] .artworks:not(:has([data-depth="2"])) [data-depth="1"]:first-child { transform: translate(-6%, -1%) rotate(-5deg) scale(.96); }
 [data-view="layered"] .artworks button.dragging { transition: none; }
 [data-view="layered"] .artworks button.outgoing { z-index: 4; pointer-events: none; }
 

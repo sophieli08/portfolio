@@ -95,8 +95,19 @@
           </div>
         </a>
         <a class="project" href="/project/penn-spark" data-tags="play">
-          <div class="cover square" data-cursor="branding / social media">
-            <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
+          <div class="cover spark" data-cursor="branding / social media">
+            <!-- Frame individual marks from the original 1920 x 1080 design board. -->
+            <svg class="spark-marks" viewBox="0 0 480 360" aria-hidden="true">
+              <defs><image id="spark-elements" href="/assets/penn-spark/elements.jpg" width="1920" height="1080"/></defs>
+              <svg x="176" y="94" width="128" height="172" viewBox="1550 100 200 268"><use href="#spark-elements"/></svg>
+              <svg x="45" y="33" width="95" height="95" viewBox="595 98 270 270"><use href="#spark-elements"/></svg>
+              <svg x="331" y="28" width="208" height="95" viewBox="980 137 420 192"><use href="#spark-elements"/></svg>
+              <svg x="-44" y="263" width="225" height="119" viewBox="980 430 420 222"><use href="#spark-elements"/></svg>
+              <svg x="320" y="247" width="195" height="61" viewBox="520 474 420 132"><use href="#spark-elements"/></svg>
+            </svg>
+            <div class="preview" aria-hidden="true">
+              <div class="spark-roll"></div>
+            </div>
           </div>
           <div class="project-info">
             <h3 class="project-title"><em>penn spark</em></h3>
@@ -208,14 +219,20 @@
     <img class="uc" src="/assets/under-construction-stacked.png" alt="under construction" width="1431" height="414">
   </template>
   <template data-project="penn-spark">
-    <div class="sheet-icon" aria-hidden="true"></div>
-    <h2 id="sheet-title"><em>penn spark</em></h2>
+    <section class="gallery landscape spark-boards" aria-labelledby="sheet-title">
+      <h2 id="sheet-title"><em>penn spark</em></h2>
+      <div class="artworks">
+        <img src="/assets/penn-spark/posts.jpg" data-title="posts &amp; stories" alt="Four Instagram mockups showing Penn Spark's board introductions and a guest speaker story">
+        <img src="/assets/penn-spark/palette.jpg" data-title="type &amp; color" alt="Helvetica Now Bold and Italic with IBM Plex Mono and overlapping swatches of periwinkle, pink, coral, yellow and mauve">
+        <img src="/assets/penn-spark/elements.jpg" data-title="design elements" alt="Spark's flame lightbulb logo, gradient stars, arches, waves and geometric shapes on cream">
+      </div>
+      <a class="sheet-link" target="_blank" rel="noopener">view full size ↗</a>
+    </section>
     <dl class="sheet-facts">
       <div><dt>timeline</dt><dd>sep-dec 2026</dd></div>
       <div><dt>role</dt><dd>designer</dd></div>
       <div><dt>skills</dt><dd><ul class="skills"><li>branding</li><li>social media</li></ul></dd></div>
     </dl>
-    <img class="uc" src="/assets/under-construction-stacked.png" alt="under construction" width="1431" height="414">
   </template>
   <template id="gallery-controls">
     <div class="gallery-modes" role="group" aria-label="gallery view">
