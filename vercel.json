@@ -23,8 +23,12 @@
       "destination": "https://piano-six-omega.vercel.app/piano/"
     },
     {
-      "source": "/piano/:path*",
-      "destination": "https://piano-six-omega.vercel.app/piano/:path*"
+      "source": "/piano/",
+      "destination": "https://piano-six-omega.vercel.app/piano/"
+    },
+    {
+      "source": "/piano/:path+",
+      "destination": "https://piano-six-omega.vercel.app/piano/:path+"
     },
     {
       "source": "/project/:slug",
