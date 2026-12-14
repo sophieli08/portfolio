@@ -107,7 +107,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const step = base => 1 - Math.pow(1 - base, dt);
     let goal;
     const label = target && target.dataset.cursor;
-    const arrow = !!target?.hasAttribute('data-cursor-arrow');
+    const arrow = !!label && !!target.closest('a[target="_blank"]');
     const rightEdge = arrow ? document.documentElement.clientWidth - 12 : Infinity;
     if (label) {
       // a pill with the label, following the pointer like the free dot
@@ -219,7 +219,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const closeBtn = sheet.querySelector('.sheet-close');
   const baseTitle = document.title;
   const slugOf = path => (path.match(/^\/project\/([\w-]+)\/?$/) || [])[1];
-  let openSlug = null, opener = null, pushed = false, hideTimer;
+  let openSlug = null, hideTimer;
 
   // An animated PNG only plays from the start when it loads under a new address, so each opening
   // swaps in a fresh blob URL of the already-downloaded file (no re-download)
@@ -257,24 +257,15 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.body.classList.remove('sheet-open');
     document.title = baseTitle;
     hideTimer = setTimeout(() => { sheet.hidden = backdrop.hidden = true; body.replaceChildren(); }, 500);
-    if (opener) { opener.focus({ preventScroll: true }); opener = null; }
   }
   function close() {
     if (!openSlug) return;
-    if (pushed) { pushed = false; history.back(); }       // back to the page it came from (popstate hides it)
-    else { history.replaceState(null, '', '/'); hide(); }  // opened straight from a link: go home
+    history.replaceState(null, '', '/');
+    hide();
   }
-
-  document.querySelectorAll('a.project[href^="/project/"]').forEach(card => card.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;  // new tab etc. still work
-    const slug = slugOf(card.getAttribute('href'));
-    e.preventDefault();
-    opener = card;
-    if (show(slug)) { history.pushState({ sheet: slug }, '', card.getAttribute('href')); pushed = true; }
-  }));
   addEventListener('popstate', () => {
     const slug = slugOf(location.pathname);
-    if (slug) show(slug); else { pushed = false; hide(); }
+    if (slug) show(slug); else hide();
   });
   closeBtn.addEventListener('click', close);
   backdrop.addEventListener('click', close);
