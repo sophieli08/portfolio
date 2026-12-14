@@ -603,6 +603,8 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   margin: 0 0 48px; user-select: none; -webkit-user-select: none;
 }
 .gallery h2 { margin: 0; }
+.spark-boards h2 { display: flex; align-items: center; gap: 12px; }
+.spark-boards h2 img { width: .7em; height: auto; }
 .gallery button {
   font: inherit; color: inherit; border: none; background: transparent;
   border-radius: var(--radius); cursor: pointer;
@@ -635,8 +637,16 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .gallery.landscape[data-view="layered"] .artworks {
   height: min(54vw, clamp(210px, 100svh - 360px, 465px)); width: 88%;
 }
+/* Keep navigation still as the stack switches between posters and wide boards. */
 .gallery.landscape.spark-boards[data-view="layered"] .artworks {
-  height: auto; min-width: 0; aspect-ratio: 16 / 9; max-height: max(200px, 100svh - 380px);
+  height: min(100vw - 88px, clamp(225px, 100svh - 380px, 500px));
+  container-type: size;
+}
+.spark-boards[data-view="layered"] .artworks:has([aria-current="true"]:not(.outgoing) > .poster) button:not(.outgoing) {
+  max-width: 100cqh;
+}
+.spark-boards[data-view="layered"] .artworks:has([aria-current="true"]:not(.outgoing) > img:not(.poster)) button:not(.outgoing) {
+  max-height: 56.25cqw;
 }
 .gallery .sheet-link { grid-column: 1 / -1; justify-self: center; margin: 10px 0 0; }
 .gallery[data-view="index"] .sheet-link { display: none; }
@@ -661,6 +671,13 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   align-items: start; margin-top: 32px;
 }
 .landscape[data-view="index"] .artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 691px) {
+  /* A portrait and a square share the first row, then three wide boards. */
+  .spark-boards[data-view="index"] .artworks { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .spark-boards[data-view="index"] .artworks button { grid-column: span 3; }
+  .spark-boards[data-view="index"] .artworks button:first-child { grid-column: span 4; }
+  .spark-boards[data-view="index"] .artworks button:nth-child(2) { grid-column: span 5; }
+}
 [data-view="index"] .artworks button { text-align: left; animation: card-in 280ms ease both; }
 [data-view="index"] .artworks img { margin-bottom: 10px; transition: transform 220ms; }
 [data-view="index"] .artworks button:hover img { transform: translateY(-3px); }
@@ -671,6 +688,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 @media (max-width: 690px) {
   .gallery { grid-template-columns: 1fr; text-align: center; row-gap: 6px; }
+  .spark-boards h2 { justify-content: center; }
   .gallery[data-view="layered"] .artworks { height: min(100vw, 52svh); margin: 28px 0; width: 94%; }
   .gallery.landscape[data-view="layered"] .artworks { height: 56vw; width: 94%; }
   .gallery-nav { gap: 6px; }
