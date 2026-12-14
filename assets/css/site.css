@@ -418,6 +418,10 @@ main.construction {
 
 /* cards are links now (all but the t-shirt) */
 a.project { color: inherit; text-decoration: none; }
+a.project:focus { outline: none; }
+a.project:focus-visible .project-title {
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
 /* the t-shirt has nothing to open: it doesn't lift, its title doesn't step over, and the cursor
    pill turns pale (just a caption) instead of the solid "click me" blue */
 .project.static .cover { transform: none !important; }
