@@ -103,18 +103,18 @@
             <p class="project-meta">designer / 2026</p>
           </div>
         </a>
-        <article class="project static" data-tags="play">
+        <a class="project" href="/project/csa-cultural-show-t-shirt" data-tags="play">
           <div class="cover tall" data-cursor="t-shirt design">
-            <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
+            <img src="/assets/csa/shirt.webp" alt="">
           </div>
           <div class="project-info">
             <h3 class="project-title"><em>csa cultural show t-shirt</em></h3>
             <p class="project-meta">designer / 2026</p>
           </div>
-        </article>
+        </a>
         <a class="project" href="/project/rising-star-fund" data-tags="play">
-          <div class="cover square" data-cursor="logo + branding / social media">
-            <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
+          <div class="cover square rsf" data-cursor="logo + branding / social media">
+            <img src="/assets/rising-star-fund/star.webp" alt="">
           </div>
           <div class="project-info">
             <h3 class="project-title"><em>rising star fund</em></h3>
@@ -199,15 +199,59 @@
     </dl>
     <img class="uc" src="/assets/under-construction-stacked.png" alt="under construction" width="1431" height="414">
   </template>
+  <template id="gallery-controls">
+    <div class="gallery-modes" role="group" aria-label="gallery view">
+      <button type="button" aria-pressed="true" data-view="layered">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="6" width="11" height="11" rx="2"/><path d="M6 3h9a2 2 0 0 1 2 2v9"/></svg>
+        layered
+      </button>
+      <button type="button" aria-pressed="false" data-view="index">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>
+        index
+      </button>
+    </div>
+    <div class="gallery-nav">
+      <button type="button" aria-label="previous design"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M25 10H3m7-7-7 7 7 7"/></svg></button>
+      <p aria-live="polite" aria-atomic="true"><em></em> <span></span></p>
+      <button type="button" aria-label="next design"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M3 10h22m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </template>
+  <template data-project="csa-cultural-show-t-shirt">
+    <section class="gallery landscape" aria-labelledby="sheet-title">
+      <h2 id="sheet-title"><em>csa cultural show t-shirt</em></h2>
+      <div class="artworks">
+        <img src="/assets/csa/shirt.webp" data-title="front &amp; back" alt="Shirt mockup with a 2026 poker chip on the chest and red and gold playing cards on the back">
+        <img src="/assets/csa/print.webp" data-title="print details" alt="CSA Cultural Show tassel and Crazy Rich Asians playing cards with a lotus and knotted cord">
+      </div>
+    </section>
+    <dl class="sheet-facts">
+      <div><dt>timeline</dt><dd>2026</dd></div>
+      <div><dt>role</dt><dd>designer</dd></div>
+      <div><dt>skills</dt><dd><ul class="skills"><li>t-shirt design</li></ul></dd></div>
+    </dl>
+  </template>
   <template data-project="rising-star-fund">
-    <div class="sheet-icon" aria-hidden="true"></div>
-    <h2 id="sheet-title"><em>rising star fund</em></h2>
+    <section class="gallery" aria-labelledby="sheet-title">
+      <h2 id="sheet-title"><em>rising star fund</em></h2>
+      <div class="artworks">
+        <img src="/assets/rising-star-fund/camp-1.webp" data-title="summer camp, day 1" alt="Garfield summer camp opening collage with the eagle mascot, games and outdoor activities">
+        <img src="/assets/rising-star-fund/camp-2.webp" data-title="science experiments" alt="Film strips and snapshots of campers making foam">
+        <img src="/assets/rising-star-fund/camp-3.webp" data-title="summer camp, days 2 &amp; 3" alt="Summer camp scrapbook cover with classroom photos and star stickers">
+        <img src="/assets/rising-star-fund/camp-4.webp" data-title="dance &amp; games" alt="Campers dancing, playing games and high-fiving">
+        <img src="/assets/rising-star-fund/camp-5.webp" data-title="tie-dye day" alt="Camp volunteers and kids decorating shirts with dye">
+        <img src="/assets/rising-star-fund/camp-6.webp" data-title="arts &amp; crafts" alt="Campers making a birthday poster and dyeing shirts">
+        <img src="/assets/rising-star-fund/camp-7.webp" data-title="camp vlog" alt="Vlog cover with group photos and watercolor flowers">
+        <img src="/assets/rising-star-fund/star.webp" data-title="rising star logo" alt="Blue shooting star with a looping trail">
+        <img src="/assets/rising-star-fund/halloween.webp" data-title="halloween" alt="Orange shooting star with a black cat, pumpkins and a spider">
+        <img src="/assets/rising-star-fund/thanksgiving.webp" data-title="thanksgiving" alt="Red shooting star with a turkey, pie and maple leaf">
+        <img src="/assets/rising-star-fund/christmas.webp" data-title="christmas" alt="Red shooting star with Santa, holly and an ornament">
+      </div>
+    </section>
     <dl class="sheet-facts">
       <div><dt>timeline</dt><dd>dec 2023-aug 2025</dd></div>
       <div><dt>role</dt><dd>designer</dd></div>
       <div><dt>skills</dt><dd><ul class="skills"><li>logo design</li><li>branding</li><li>social media</li></ul></dd></div>
     </dl>
-    <img class="uc" src="/assets/under-construction-stacked.png" alt="under construction" width="1431" height="414">
   </template>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/updated.js" defer></script>

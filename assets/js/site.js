@@ -38,7 +38,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const SNAP = reduceMotion ? 1 : 0.3;     // position while snapped, and all shape changes
   const PILL = reduceMotion ? 1 : 0.28;    // the label pill unrolling
 
-  let mouseX = 0, mouseY = 0, target = null, pressed = false, info = false, link = false;
+  let mouseX = 0, mouseY = 0, target = null, pressed = false, link = false;
   let text = null;  // { cy, h } of the line of text under the pointer, if any
 
   // the line of text right under the pointer: only over actual letters, not the empty space
@@ -84,7 +84,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // over something clickable the dot grows a little instead of turning into the text bar, so a
     // link reads as "click" rather than "select"
     link = !target && !!e.target.closest('a, button, .burrito');
-    info = !!(target && target.closest('.project.static'));  // nothing to open: the pill is a pale caption
     textStale = true;
     if (!dot.classList.contains('visible')) {
       cur.cx = mouseX; cur.cy = mouseY;
@@ -141,7 +140,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
                   : link ? { cx: mouseX, cy: mouseY, w: LINK, h: LINK, r: LINK / 2 }
                   : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT / 2 };
     }
-    if (pressed && !info) {
+    if (pressed) {
       const scale = label ? 0.9 : 2 / 3;  // a label pill only dips a little, so its text still fits
       goal.w *= scale;
       goal.h *= scale;
@@ -181,10 +180,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const onLink = !target && link;
     if (onLink !== shown.onLink) dot.classList.toggle('link', onLink);
     if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
-    const press = pressed && !info;
-    if (press !== shown.pressed) dot.classList.toggle('pressed', press);
-    if (info !== shown.info) dot.classList.toggle('info', info);
-    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, onLink, labeled, pressed: press, info, label: label || shown.label });
+    if (pressed !== shown.pressed) dot.classList.toggle('pressed', pressed);
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, onLink, labeled, pressed, label: label || shown.label });
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }
@@ -232,6 +229,149 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     img.src = ucUrl = URL.createObjectURL(ucBlob);
   }
 
+  function setupGallery(gallery) {
+    const deck = gallery.querySelector('.artworks');
+    const controls = document.querySelector('#gallery-controls').content.cloneNode(true);
+    const modes = controls.querySelector('.gallery-modes');
+    const nav = controls.querySelector('.gallery-nav');
+    const [prev, next] = nav.querySelectorAll('button');
+    deck.before(modes);
+    deck.after(nav);
+
+    let current = 0, direction = -1, indexed = false, drag = null;
+    let wasDragged = false;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const cards = [...deck.querySelectorAll('img')].map((img, i) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      img.draggable = false;
+      img.replaceWith(card);
+      const label = document.createElement('span');
+      label.textContent = String(i + 1).padStart(2, '0') + ' / ' + img.dataset.title;
+      card.append(img, label);
+      card.onclick = e => {
+        // A pointer release can also generate a click, even after a short drag.
+        if (e.detail && wasDragged && !indexed) return;
+        if (indexed) {
+          current = i;
+          setView('layered');
+          card.focus({ preventScroll: true });
+        } else if (i === current) {
+          advance(1, direction);
+        }
+      };
+      return card;
+    });
+
+    function render() {
+      cards.forEach((card, i) => {
+        const depth = (i - current + cards.length) % cards.length;
+        card.dataset.depth = depth;
+        card.hidden = !indexed && depth > 2;
+        card.inert = !indexed && depth !== 0;
+        card.setAttribute('aria-current', String(depth === 0));
+        if (indexed) card.removeAttribute('aria-label');
+        else card.setAttribute('aria-label', card.firstChild.alt + '. Show next design');
+      });
+      nav.querySelector('em').textContent = cards[current].firstChild.dataset.title;
+      nav.querySelector('span').textContent = (current + 1) + ' / ' + cards.length;
+    }
+
+    function setView(view) {
+      indexed = view === 'index';
+      gallery.dataset.view = view;
+      for (const button of modes.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.view === view));
+      }
+      render();
+      body.scrollTop = 0;
+    }
+
+    function advance(step, side) {
+      if (indexed || drag) return;
+      const top = cards[current];
+      const focused = document.activeElement === top;
+      // Animate a copy so the original can immediately rejoin even a two-card stack.
+      if (!reduced.matches) {
+        const outgoing = top.cloneNode(true);
+        outgoing.inert = true;
+        outgoing.className = 'outgoing';
+        deck.append(outgoing);
+        const end = 'translateX(' + side * 94 + '%) rotate(' + side * 14 + 'deg)';
+        const slide = outgoing.animate([
+          { transform: getComputedStyle(top).transform, opacity: 1 },
+          { transform: end, opacity: 0 }
+        ], { duration: 420, easing: 'cubic-bezier(.22,.65,.3,1)' });
+        slide.onfinish = () => outgoing.remove();
+      }
+      top.style.transform = '';
+      direction = -side;
+      current = (current + step + cards.length) % cards.length;
+      render();
+      if (focused) cards[current].focus({ preventScroll: true });
+    }
+
+    modes.onclick = e => {
+      const button = e.target.closest('button');
+      if (button) setView(button.dataset.view);
+    };
+    prev.onclick = () => advance(-1, 1);
+    next.onclick = () => advance(1, -1);
+
+    // Count a trackpad swipe once, including the momentum events after release.
+    let lastWheel = -Infinity, travel = 0, turned = false;
+    deck.addEventListener('wheel', e => {
+      if (indexed || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (e.timeStamp - lastWheel > 180) {
+        travel = 0;
+        turned = false;
+      }
+      lastWheel = e.timeStamp;
+      travel += e.deltaX;
+      if (!turned && Math.abs(travel) > 48) {
+        advance(Math.sign(travel), -Math.sign(travel));
+        turned = true;
+      }
+    }, { passive: false });
+
+    deck.onpointerdown = e => {
+      const top = cards[current];
+      if (indexed || !e.isPrimary || e.button !== 0 || !top.contains(e.target)) return;
+      wasDragged = false;
+      drag = { id: e.pointerId, start: e.clientX, width: top.firstChild.offsetWidth };
+      top.setPointerCapture(e.pointerId);
+      top.classList.add('dragging');
+    };
+    deck.onpointermove = e => {
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.start;
+      if (Math.abs(dx) > 7) wasDragged = true;
+      if (reduced.matches) return;
+      cards[current].style.transform = 'translateX(' + dx + 'px) rotate(' + dx / drag.width * 12 + 'deg)';
+    };
+    deck.onlostpointercapture = deck.onpointerup = e => {
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.start;
+      const swipe = e.type === 'pointerup' && Math.abs(dx) > Math.min(60, drag.width * 0.14);
+      const top = cards[current];
+      drag = null;
+      if (swipe) advance(dx < 0 ? 1 : -1, Math.sign(dx));
+      top.classList.remove('dragging');
+      top.style.transform = '';
+    };
+    setView('layered');
+    return e => {
+      if (indexed || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const step = e.key === 'ArrowLeft' ? -1 : 1;
+        advance(step, -step);
+      }
+    };
+  }
+
+  let handleGalleryKey;
   function show(slug, animate = true) {
     const tpl = document.querySelector(`template[data-project="${slug}"]`);
     if (!tpl) return false;
@@ -239,6 +379,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     body.replaceChildren(tpl.content.cloneNode(true));
     body.scrollTop = 0;
     restartLettering();
+    const gallery = body.querySelector('.gallery');
+    handleGalleryKey = gallery ? setupGallery(gallery) : null;
     document.title = tpl.content.querySelector('h2').textContent.trim() + ' · ' + baseTitle;
     sheet.hidden = backdrop.hidden = false;
     document.body.classList.add('sheet-open');
@@ -254,6 +396,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (!openSlug) return;
     const opener = document.querySelector(`a.project[href="/project/${openSlug}"]`);
     openSlug = null;
+    handleGalleryKey = null;
     sheet.classList.remove('open'); backdrop.classList.remove('open');
     document.body.classList.remove('sheet-open');
     document.title = baseTitle;
@@ -280,7 +423,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
   closeBtn.addEventListener('click', close);
   backdrop.addEventListener('click', close);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && openSlug) close(); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && openSlug) close();
+    else handleGalleryKey?.(e);
+  });
 
   const start = slugOf(location.pathname);  // arrived at /project/... directly
   if (start && !show(start, false)) history.replaceState(null, '', '/');

@@ -416,21 +416,12 @@ main.construction {
 @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 @media (prefers-reduced-motion: reduce) { .cover .demo-placeholder { animation: none; } }
 
-/* cards are links now (all but the t-shirt) */
+/* project links */
 a.project { color: inherit; text-decoration: none; }
 a.project:focus { outline: none; }
 a.project:focus-visible .project-title {
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
-/* the t-shirt has nothing to open: it doesn't lift, its title doesn't step over, and the cursor
-   pill turns pale (just a caption) instead of the solid "click me" blue */
-.project.static .cover { transform: none !important; }
-.project.static .project-title { transform: none !important; }
-.project.static .project-title::before { display: none; }
-.cursor.labeled.info { background: rgba(147, 171, 227, 0.22); }
-.cursor.labeled.info .cursor-label { color: var(--logo-hover); }
-.cursor.labeled.info .cursor-label::before { background: var(--logo-hover); }
-
 /* ---------- project sheet: slides up over the page, which blurs and dims behind it ---------- */
 body.sheet-open { overflow: hidden; }
 .sheet-backdrop {
@@ -530,3 +521,89 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .projects .cover, .projects .cover.tall, .projects .cover.square, .projects .cover.wide, .projects .cover.featured { aspect-ratio: 4 / 3; }
 @media (max-width: 1180px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .projects { grid-template-columns: minmax(0, 1fr); } }
+
+/* Design galleries use the same sheet, type and corners as project write-ups. */
+.cover.rsf { background: #edf0ff; }
+.cover.rsf img { object-fit: contain; mix-blend-mode: multiply; }
+.sheet-body:has(.gallery) { padding-top: 0; overflow-x: hidden; }
+.gallery {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  margin: 0 0 48px; user-select: none; -webkit-user-select: none;
+}
+.gallery h2 { margin: 0; }
+.gallery button {
+  font: inherit; color: inherit; border: none; background: transparent;
+  border-radius: var(--radius); cursor: pointer;
+}
+.gallery button:focus-visible { outline: 2px solid var(--logo); outline-offset: 4px; }
+.gallery svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.gallery-modes, .gallery-nav { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.gallery-modes button, .gallery-nav button {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
+  transition: color 180ms;
+}
+.gallery-modes svg { width: 18px; height: 18px; }
+.gallery button:hover, .gallery button[aria-pressed="true"] { color: var(--logo-hover); }
+.gallery button[aria-pressed="true"] { font-style: italic; }
+.gallery-nav { grid-column: 1 / -1; }
+.gallery-nav button { width: 44px; }
+.gallery-nav svg { width: 26px; height: 20px; }
+.gallery-nav p { display: grid; text-align: center; min-width: 180px; }
+.gallery-nav em { color: var(--logo-hover); font-size: 20px; line-height: 26px; }
+.artworks { grid-column: 1 / -1; display: grid; }
+.artworks img {
+  display: block; border-radius: var(--radius); width: 100%;
+  box-shadow: 0 2px 6px #3548810a, 0 10px 28px #35488115;
+}
+.gallery[data-view="layered"] .artworks {
+  grid-template: 100% / 100%; place-items: center; isolation: isolate; margin: 48px 0 42px;
+  height: clamp(240px, 100svh - 360px, 620px);
+  width: 82%; justify-self: center;
+}
+.gallery.landscape[data-view="layered"] .artworks {
+  height: min(54vw, clamp(210px, 100svh - 360px, 465px)); width: 88%;
+}
+[data-view="layered"] .artworks button {
+  grid-area: 1 / 1; height: 100%; width: 100%;
+  min-height: 0; min-width: 0; display: grid; grid-template: 100% / 100%; place-items: center;
+  transition: transform 420ms cubic-bezier(.22,.75,.26,1);
+  touch-action: pan-y pinch-zoom;
+}
+[data-view="layered"] .artworks button[hidden], [data-view="layered"] .artworks span { display: none; }
+[data-view="layered"] .artworks img { width: auto; max-width: 100%; max-height: 100%; pointer-events: none; }
+[data-view="layered"] .artworks [data-depth="0"] { z-index: 3; }
+[data-view="layered"] .artworks [data-depth="1"] { z-index: 2; transform: translate(6%, -1%) rotate(5deg) scale(.96); }
+[data-view="layered"] .artworks [data-depth="2"] { z-index: 1; transform: translate(-7%, 1%) rotate(-6deg) scale(.94); }
+.landscape[data-view="layered"] .artworks [data-depth="1"]:first-child { transform: translate(-6%, -1%) rotate(-5deg) scale(.96); }
+[data-view="layered"] .artworks button.dragging { transition: none; }
+[data-view="layered"] .artworks button.outgoing { z-index: 4; pointer-events: none; }
+
+[data-view="index"] .gallery-nav, [data-view="index"] .outgoing { display: none; }
+[data-view="index"] .artworks {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px;
+  align-items: start; margin-top: 32px;
+}
+.landscape[data-view="index"] .artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-view="index"] .artworks button { text-align: left; animation: card-in 280ms ease both; }
+[data-view="index"] .artworks img { margin-bottom: 10px; transition: transform 220ms; }
+[data-view="index"] .artworks button:hover img { transform: translateY(-3px); }
+[data-view="index"] button[aria-current="true"] span { font-style: italic; color: var(--logo-hover); }
+[data-view="index"] button[aria-current="true"] span::before {
+  content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0;
+  width: 6px; height: 6px; border-radius: 1.5px; background: currentColor;
+}
+@media (max-width: 690px) {
+  .gallery { grid-template-columns: 1fr; text-align: center; row-gap: 6px; }
+  .gallery[data-view="layered"] .artworks { height: min(100vw, 52svh); margin: 28px 0; width: 94%; }
+  .gallery.landscape[data-view="layered"] .artworks { height: 56vw; width: 94%; }
+  .gallery-nav { gap: 6px; }
+  .gallery + .sheet-facts { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .gallery + .sheet-facts > :last-child { grid-column: 1 / -1; }
+  .gallery-nav p { min-width: 0; width: 168px; }
+  .gallery-nav em { font-size: 18px; }
+  [data-view="index"] .artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin-top: 18px; }
+  .landscape[data-view="index"] .artworks { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery[data-view] .artworks button, .gallery .artworks img { transition: none; animation: none; }
+}
