@@ -1,0 +1,38 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/work",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/play",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/piano",
+      "destination": "https://piano-six-omega.vercel.app/piano/"
+    },
+    {
+      "source": "/piano/",
+      "destination": "https://piano-six-omega.vercel.app/piano/"
+    },
+    {
+      "source": "/piano/:path+",
+      "destination": "https://piano-six-omega.vercel.app/piano/:path+"
+    },
+    {
+      "source": "/project/:slug",
+      "destination": "/"
+    }
+  ]
+}

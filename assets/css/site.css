@@ -1,0 +1,525 @@
+/* Shared styles for every page */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* typography: the hand-lettered calligraphy plus EB Garamond for everything else. The
+   script already slants, so the Garamond is mostly upright, with italics (never bold) for
+   emphasis, to contrast with the lettering instead of echoing it */
+:root { --serif: "EB Garamond", Garamond, "Times New Roman", serif; }
+/* one text size used everywhere (smaller on phones, see the phone section) */
+:root { --text: 17px; --text-lh: 22px; }
+html, body { overscroll-behavior-y: none; }  /* no rubber-band pull past the top or bottom, which tore the pinned header away */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums;  /* Garamond's old-style figures bounce around; keep digits even */
+}
+/* highlighted text: a soft wash of the logo color, with the text going a deeper blue */
+::selection { background: rgba(147, 171, 227, 0.28); color: var(--logo-hover); }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;         /* a header bar: the name and the nav on one line */
+  gap: 16px;
+  padding: 18px 28px 18px;     /* even above and below, so the bar is balanced */
+  color: var(--logo);
+  position: sticky;            /* stays at the top while the page scrolls under it */
+  top: 0;
+  z-index: 50;                 /* above the page, below the cursor */
+}
+/* progressive blur behind the header: no bar or edge, things just get softer toward the top.
+   Two layers, a light blur reaching further down and a strong one near the top */
+header::before, header::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1; pointer-events: none;
+}
+header::before {
+  bottom: -24px;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+header::after {
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+/* top right: the page links */
+.nav { display: flex; gap: 22px; font-size: var(--text); line-height: var(--text-lh); position: relative; top: -2px; }  /* same size as the bio; nudged up because lowercase reads low against the tall lettering */
+.nav a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.nav a:hover { color: var(--logo-hover); }
+.nav a[aria-current="page"] { font-style: italic; color: var(--logo-hover); }  /* the page you're on: italic and darker */
+.hello a { display: block; }   /* the name links to about */
+.hello img { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }  /* the lettering is art, not text to select or drag */
+.intro-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.hello img { display: block; width: 134px; height: auto; margin-left: -2px; }  /* hand-lettered name, sized to sit with the nav */
+.intro { max-width: 360px; font-size: var(--text); line-height: var(--text-lh); }
+.intro-lead { white-space: nowrap; }  /* desktop: the first sentence stays on one line */
+.intro + .intro { margin-top: -6px; }  /* cancel the column gap so the intro lines are evenly spaced */
+.intro em { font-style: italic; }
+.intro .star { font-size: 0.8em; }  /* the solid star reads heavy at full size */
+.intro a, .burrito i {  /* links in the intro (and the burrito blanket): same color, with a faint underline that darkens on hover */
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--cursor);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.intro a:hover, .burrito:hover i { color: var(--logo-hover); text-decoration-color: currentColor; }
+main {
+  flex: 1;                     /* fills the space between the header and footer */
+  min-height: 150vh;           /* room for content: the page scrolls, with the footer at the very end */
+  padding: 48px 28px;          /* same side margin as the header and footer */
+}
+
+/* custom cursor: a translucent dot in the logo color that snaps into a rounded highlight
+   around buttons and links, like the iPad pointer */
+:root { --cursor: rgba(147, 171, 227, 0.45); --cursor-snap: rgba(147, 171, 227, 0.16);  /* --logo #93abe3 */ }
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: var(--cursor);
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+  will-change: transform;      /* keep it on its own layer so moving it is cheap */
+}
+.cursor.visible { opacity: 1; }
+.cursor.snapped { background: var(--cursor-snap); }
+.cursor.text { background: rgba(147, 171, 227, 0.85); }  /* the thin text bar needs to be stronger to show */
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor, body.has-cursor * { cursor: none; }
+}
+footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;            /* everything sits on one shared bottom line */
+  gap: 16px;
+  padding: 24px 28px;          /* same side margin as the header, so the edges line up */
+  font-size: var(--text);
+  line-height: var(--text-lh);
+  color: var(--logo);
+}
+.corner { justify-self: start; display: flex; align-items: flex-end; gap: 12px; }
+.clock { display: flex; flex-direction: column; }
+.clock-time { font-variant-numeric: lining-nums tabular-nums; }
+.clock-place { font-style: italic; }
+/* the credit, with "last updated ..." under it (filled by assets/js/updated.js) */
+.credit { justify-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.credit i { font-style: italic; }
+.updated { display: block; min-height: var(--text-lh); opacity: 0; transition: opacity 0.6s ease; }  /* holds its row even before it loads */
+.updated.loaded { opacity: 1; }
+.updated a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.updated a:hover { color: var(--logo-hover); }
+/* hovering "burrito blanket" pops up the photo: a rounded card (same corners as the cursor
+   highlight) that springs up out of the words. Desktop only; phones hide the credit */
+.burrito { position: relative; }
+.burrito-pic {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 16px);
+  width: 176px;
+  height: auto;
+  border-radius: 14px;
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px) scale(0.9) rotate(-3deg);
+  transform-origin: 50% 100%;
+  transition: opacity 0.22s ease, transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
+  pointer-events: none;
+}
+.burrito:hover .burrito-pic {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1) rotate(-2deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .burrito-pic { transition: opacity 0.2s ease; transform: translateX(-50%) rotate(-2deg); }
+}
+.credit .sun { padding-left: 0.6em; }  /* the little mark hangs left over the space, so add room */
+.socials {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 4px;          /* icons rest on the text baseline, not below it */
+}
+/* phones */
+@media (max-width: 640px) {
+  /* top: smaller name + intro, nav lined up with the top */
+  header { padding: 16px 16px 12px; }
+  .hello img { width: 108px; }
+  :root { --text: 15px; --text-lh: 19px; }
+  .intro { max-width: 190px; }
+  .intro-lead { white-space: normal; }  /* phones: let it wrap */
+  .intro-wrap { flex: none; }
+  .nav { gap: 16px; }
+  main { padding: 32px 16px; }
+
+  /* bottom: one compact row hugging the bottom edge - clock on the left, icons on the right */
+  footer { grid-template-columns: 1fr auto; align-items: end; padding: 0 16px 10px; }
+  .credit { display: none; }  /* no room for the credit on a phone */
+  .clock-place { opacity: 0.8; }
+  .socials { gap: 10px; margin-bottom: 3px; }  /* icon bottoms sit on the text baseline */
+}
+:root { --logo: #93abe3; --logo-hover: #6f8fd6; }
+/* one outline icon set: same 24-unit grid (art sits in 3-21), same line weight, round ends.
+   negative margins trim the empty 3-unit border so the gaps measure between the drawings */
+.logo {
+  display: block;
+  width: calc(36px * var(--s, 1));
+  height: calc(36px * var(--s, 1));
+  margin: calc(-4.5px * var(--s, 1));
+  fill: none;
+  stroke: var(--logo);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s;
+}
+footer a { display: block; }
+footer a:hover .logo { stroke: var(--logo-hover); }
+/* cosign's mark is made of dots, and the "in" reads better filled, so both stay solid instead of outlined */
+.logo.cosign, .logo.linkedin { fill: var(--logo); stroke: none; transition: fill 0.2s; }
+footer a:hover .logo.cosign, footer a:hover .logo.linkedin { fill: var(--logo-hover); stroke: none; }  /* no outline on hover, which would thicken them */
+/* optical sizing: --s scales an icon so they all look about the same size (the big github cat and the
+   wide envelope come down a bit); the gaps between drawings stay even because the margins scale too */
+.logo.github { --s: 0.9; }
+.logo.mail { --s: 0.88; }
+.logo.x { --s: 0.95; }
+/* phones: smaller icons so they fit on the same row as the clock */
+@media (max-width: 640px) {
+  .logo { width: calc(24px * var(--s, 1)); height: calc(24px * var(--s, 1)); margin: calc(-3px * var(--s, 1)); }
+}
+
+/* ---------- home: selected work ---------- */
+/* header + work sit in a centered column instead of running edge to edge */
+header { padding-left: max(28px, calc((100% - 920px) / 2)); padding-right: max(28px, calc((100% - 920px) / 2)); }
+main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
+/* home: the intro and the projects share the header's left edge, under the name */
+.home .intro-wrap { margin-bottom: 44px; color: var(--logo); }
+.selected { color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; }  /* two across, so each preview stays a sensible size */
+.project { display: flex; flex-direction: column; gap: 14px; }
+.cover {
+  position: relative;
+  border-radius: 14px;          /* same corners as the cursor highlight and the burrito photo */
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #eeeefb;           /* flat soft lavender */
+  transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+.cover video, .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.project:hover .cover { transform: translateY(-4px); }
+/* the demo placeholder */
+.demo-placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+.project-info { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
+.project-title { font-weight: normal; font-size: 20px; line-height: 26px; color: var(--logo-hover); }
+.project-line { grid-column: 1; }
+.project-meta { grid-column: 2; grid-row: 1; align-self: end; font-style: italic; }
+@media (max-width: 640px) {
+  main.home { padding-top: 0; }
+  header { padding-left: 16px; padding-right: 16px; }
+  .projects { grid-template-columns: 1fr; gap: 36px; }
+  .project-title { font-size: 18px; line-height: 23px; }
+}
+
+/* ---------- play: under construction for now ---------- */
+/* the animated lettering, centered between the header and footer */
+main.construction {
+  min-height: 0;
+  padding: 40px 0;             /* no side margin: the flourish runs off the left edge */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+/* a fixed px width (not just 100%) so browser zoom scales the lettering like everything else;
+   capped at the window width so it still fits on smaller screens */
+.construction picture { display: block; width: min(100%, 1440px); }
+.construction img { width: 100%; height: auto; display: block; }
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;        /* buttons don't pick up the page font on their own */
+  font-size: var(--text);
+  font-style: italic;
+  text-transform: lowercase;
+  color: var(--logo);
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: color 0.2s, opacity 0.2s ease, visibility 0.2s;
+}
+.replay:hover { color: var(--logo-hover); }
+/* hidden (but keeping its space) until the first play of the lettering finishes */
+.replay.waiting { opacity: 0; visibility: hidden; }
+.replay svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.replay.spin svg { animation: spin 0.5s ease; }
+@keyframes spin { to { transform: rotate(-360deg); } }
+
+/* cursor label: over a project the dot becomes a little pill that says what clicking does */
+.cursor { display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; }
+.cursor-label {
+  font-family: var(--serif); font-style: italic; font-size: var(--text); color: #fff;
+  opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.cursor.labeled.pressed .cursor-label { transform: scale(0.9); }  /* the words press in with the pill */
+.cursor.labeled { background: rgba(111, 143, 214, 0.9); }
+.cursor.labeled .cursor-label { opacity: 1; transition: opacity 0.2s ease 0.06s, transform 0.15s ease; }  /* the words fade in once the pill has room */
+
+/* work page: a sticky sidebar (name, bio, nav) on the left, projects scrolling on the right */
+.split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 56px;
+  width: 100%;              /* edge to edge, like the footer */
+  padding: 0 28px;
+}
+.side {
+  position: sticky; top: 0; align-self: start;
+  display: flex; flex-direction: column; gap: 22px;
+  padding-top: 28px;
+  color: var(--logo);
+}
+.side .hello img { width: 210px; }
+.side .intro-wrap { margin: 0; }
+.side .nav { top: 0; }
+.split main.home { padding: 36px 0 120px; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; gap: 28px; padding: 0 16px; }
+  .side { position: static; padding-top: 16px; }
+  .side .hello img { width: 160px; }
+  .split main.home { padding-top: 0; }
+  .projects { grid-template-columns: 1fr; }
+}
+
+.side .intro { max-width: none; }
+.side .intro-lead { white-space: normal; }  /* wrap inside the sidebar instead of spilling into the cards */
+.split main.construction { padding: 36px 0 0; min-height: 0; justify-content: flex-start; align-items: stretch; }  /* the lettering starts at the top, level with the cards on work */
+.split main.construction .replay { align-self: center; }
+.side .intro-wrap { display: flex; flex-direction: column; gap: 22px; }  /* same space between the two lines as above the nav */
+.side .intro + .intro { margin-top: 0; }
+
+/* filter list in the sidebar: one option per line with how many cards it shows;
+   the active one is italic, darker, with an arrow pointing at the work */
+.filters { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: var(--text); line-height: var(--text-lh); }
+.filters button {
+  all: unset; cursor: pointer;
+  font-family: var(--serif); color: var(--logo); transition: color 0.2s;
+}
+.filters button:hover { color: var(--logo-hover); }
+.filters button .count { opacity: 0.6; font-size: inherit; }
+.filters button[aria-pressed="true"] { font-style: italic; color: var(--logo-hover); }
+.filters button[aria-pressed="true"]::after { content: " →"; font-style: normal; }
+.filters button:focus-visible { outline: 1px solid var(--logo); outline-offset: 4px; border-radius: 4px; }
+.project[hidden] { display: none; }
+
+/* ---------- work, redesigned: a masonry wall (cards keep their own shapes) with soft
+   tinted placeholders, captions underneath, and a sidebar filter with a marker ---------- */
+.projects { display: block; columns: 3; column-gap: 20px; }
+.project { break-inside: avoid; gap: 10px; margin-bottom: 32px; animation: card-in 0.35s ease both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .project { animation: none; } }
+.cover { border-radius: 10px; box-shadow: none; background: var(--tint, #eeeefb); }
+.cover.tall { aspect-ratio: 4 / 5; }
+.cover.square { aspect-ratio: 1 / 1; }
+.cover.wide { aspect-ratio: 4 / 3; }
+.project:hover .cover { transform: translateY(-3px); }
+/* hovering a card: a small square slides in on the left and the title steps right to make room */
+.project-title { position: relative; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
+.project-title::before {
+  content: ""; position: absolute; left: -14px; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
+  background: var(--logo-hover);
+  opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.project:hover .project-title { transform: translateX(14px); }
+.project:hover .project-title::before { opacity: 1; transform: none; }
+.demo-note { opacity: 0.8; }
+/* caption: title, then the one-liner, then role / year, all left-aligned */
+.project-info { display: flex; flex-direction: column; }
+.project-meta { font-style: normal; opacity: 0.7; align-self: flex-start; }
+@media (max-width: 1180px) { .projects { columns: 2; } }
+@media (max-width: 760px) { .projects { columns: 1; } }
+
+/* sidebar filter: a small square marks the active one (and the words go darker + italic) */
+.filters { gap: 6px; padding-left: 14px; margin-left: -14px; }
+.filters button { position: relative; }
+.filters button[aria-pressed="true"]::after { content: none; }
+/* same square as the cards: it slides in on hover and stays on the active one, and the words step
+   right. The button itself never moves (its box already includes the square's spot), so the hover
+   highlight covers the square and the pointer can't slip off the edge mid-slide */
+.filters { padding-left: 0; margin-left: 0; }
+.filters button { padding-left: 0; transition: color 0.2s; }
+.filters button .f { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
+.filters button::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
+  background: var(--logo-hover);
+  opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.filters button:hover .f, .filters button[aria-pressed="true"] .f { transform: translateX(14px); }
+.filters button:hover::before, .filters button[aria-pressed="true"]::before { opacity: 1; transform: none; }
+.filters button { padding-right: 14px; }  /* room for the words after they step right */
+.filters button:focus-visible { outline: 1px solid var(--logo); outline-offset: 4px; border-radius: 4px; }
+/* the label pill gets the same little square, in white, before its words */
+.cursor-label::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 6px; height: 6px; border-radius: 1.5px; margin: -2px 8px 0 0;
+  background: #fff;
+}
+
+/* the name writes itself on: each mask path draws from start to end (pathLength 1 via dasharray),
+   timed one after another like a pen; the full image fades in at the end to fill any edges */
+.hello .name { display: block; width: 210px; height: auto; overflow: visible; margin-left: -2px; user-select: none; -webkit-user-select: none; }
+#pen path { stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: write; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); animation-fill-mode: forwards; }  /* each stroke eases in and out like a hand */
+@keyframes write { to { stroke-dashoffset: 0; } }
+.name-settle { opacity: 0; animation: settle 0.5s ease forwards; }
+@keyframes settle { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  #pen path { animation: none; stroke-dashoffset: 0; }
+  .name-settle { animation: none; opacity: 1; }
+}
+@media (max-width: 760px) { .hello .name { width: 160px; } }
+
+/* every cover: the original preview look, a soft lavender-to-pink wash with a faint outline and a
+   slow shimmer across the placeholder; dormant (featured) keeps the wide 16:10 shape */
+.cover {
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(204, 208, 248, 0.55), rgba(240, 221, 242, 0.55));
+}
+.cover.featured { aspect-ratio: 16 / 10; }
+.cover .demo-placeholder {
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%) 0 0 / 250% 100%;
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .cover .demo-placeholder { animation: none; } }
+
+/* cards are links now (all but the t-shirt) */
+a.project { color: inherit; text-decoration: none; }
+/* the t-shirt has nothing to open: it doesn't lift, its title doesn't step over, and the cursor
+   pill turns pale (just a caption) instead of the solid "click me" blue */
+.project.static .cover { transform: none !important; }
+.project.static .project-title { transform: none !important; }
+.project.static .project-title::before { display: none; }
+.cursor.labeled.info { background: rgba(147, 171, 227, 0.22); }
+.cursor.labeled.info .cursor-label { color: var(--logo-hover); }
+.cursor.labeled.info .cursor-label::before { background: var(--logo-hover); }
+
+/* ---------- project sheet: slides up over the page, which blurs and dims behind it ---------- */
+body.sheet-open { overflow: hidden; }
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 900;
+  background: rgba(238, 238, 251, 0.45);
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.sheet {
+  position: fixed; z-index: 901;
+  top: 48px; bottom: 0; left: 50%;
+  width: min(1100px, calc(100% - 56px));
+  background: #fff; border-radius: 24px 24px 0 0;
+  display: flex; flex-direction: column;
+  opacity: 0; transform: translate(-50%, 40px);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sheet-backdrop.open { opacity: 1; }
+.sheet.open { opacity: 1; transform: translate(-50%, 0); }
+.sheet-bar { flex: none; padding: 18px 22px; }
+.sheet-close { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: var(--logo); }
+.sheet-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.sheet-close:hover { color: var(--logo-hover); }
+.sheet-close:focus-visible { outline: 1px solid var(--logo); outline-offset: 2px; }
+.sheet-body {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 64px max(28px, calc((100% - 760px) / 2)) 96px;
+  color: var(--logo); font-size: var(--text); line-height: var(--text-lh);
+}
+.sheet-icon {
+  width: 64px; height: 64px; border-radius: 16px; margin-bottom: 28px;
+  background: linear-gradient(135deg, rgba(204, 208, 248, 0.9), rgba(240, 221, 242, 0.9));
+}
+.sheet-body h2 { font-weight: normal; font-size: 40px; line-height: 46px; color: var(--logo-hover); margin: 0 0 40px; }
+.sheet-body h2:has(+ .sheet-lede), .sheet-body h2:has(+ .sheet-link) { margin-bottom: 8px; }
+.sheet-lede { margin: 0 0 40px; opacity: 0.8; }
+.sheet-lede:has(+ .sheet-link) { margin-bottom: 4px; }
+/* the live site, under the title: underlined like the links in the bio */
+.sheet-link {
+  display: inline-block; margin: 0 0 40px; color: inherit;
+  text-decoration: underline; text-decoration-color: var(--cursor); text-decoration-thickness: 1px; text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.sheet-link:hover { color: var(--logo-hover); text-decoration-color: currentColor; }
+.sheet-facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 32px;
+  margin: 0 0 48px;
+}
+.sheet-facts dt { opacity: 0.7; margin-bottom: 8px; }
+.sheet-facts dd { margin: 0; color: var(--logo-hover); }
+.sheet-media { aspect-ratio: 16 / 10; box-shadow: none; }
+@media (max-width: 640px) {
+  .sheet { top: 24px; width: 100%; }
+  .sheet-body { padding-top: 40px; }
+  .sheet-body h2 { font-size: 30px; line-height: 36px; margin-bottom: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet { transform: translate(-50%, 0); transition: opacity 0.2s ease; }
+}
+.sheet[hidden], .sheet-backdrop[hidden] { display: none; }
+
+/* one corner radius everywhere: cards, the burrito photo, the project sheet, its icon and media,
+   and the cursor's snap highlight (14px in site.js) all share it; no faint outlines on anything */
+:root { --radius: 14px; }
+.cover, .burrito-pic, .sheet-icon, .sheet-close { border-radius: var(--radius); box-shadow: none; }
+.sheet { border-radius: var(--radius) var(--radius) 0 0; }
+.filters button:focus-visible, .sheet-close:focus-visible { border-radius: var(--radius); }
+img.sheet-icon { display: block; object-fit: cover; background: none; }
+
+/* project pages: the animated "under construction" lettering (an APNG) plays in the preview area
+   each time a page opens; "coming soon" stays on the home page cards */
+.sheet-media.construction { display: grid; place-items: center; }
+.sheet-media .uc { position: static; width: 70%; height: auto; object-fit: contain; }
+
+/* replay for the name: just the circular arrow, next to the lettering, once the first play is done */
+.hello { display: flex; align-items: center; gap: 14px; }
+.name-replay {
+  display: grid; place-items: center; width: 28px; height: 28px; margin-top: 6px;  /* the lettering's ink sits a little low in its box */
+  border: 0; padding: 0; background: none; color: var(--logo); cursor: pointer;
+  transition: color 0.2s, opacity 0.3s ease, visibility 0.3s;
+}
+.name-replay:hover { color: var(--logo-hover); }
+.name-replay.waiting { opacity: 0; visibility: hidden; }
+.name-replay svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.name-replay.spin svg { animation: spin 0.5s ease; }
+.name-replay:focus-visible { outline: 1px solid var(--logo); outline-offset: 2px; border-radius: var(--radius); }
+@media (prefers-reduced-motion: reduce) { .name-replay { display: none; } }
+
+/* skills on a project page: one per line, each with the little rounded square */
+.skills { list-style: none; margin: 0; padding: 0; }
+.skills li { position: relative; padding-left: 14px; }
+.skills li::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 6px; height: 6px; margin-top: -1px;  /* centered on the lowercase letters, which sit low in the line */ border-radius: 1.5px;
+  background: var(--logo-hover);
+}
+.cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: a bigger, softer dot */
+
+/* every preview is the same 4:3 shape (pennumbra's), so the wall is an even grid that reads left
+   to right, row by row, instead of a masonry of mixed shapes */
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; columns: auto; }
+.project { margin-bottom: 0; }
+.projects .cover, .projects .cover.tall, .projects .cover.square, .projects .cover.wide, .projects .cover.featured { aspect-ratio: 4 / 3; }
+@media (max-width: 1180px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .projects { grid-template-columns: minmax(0, 1fr); } }
