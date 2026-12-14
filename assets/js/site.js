@@ -33,7 +33,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const SNAP = reduceMotion ? 1 : 0.3;     // position while snapped, and all shape changes
   const PILL = reduceMotion ? 1 : 0.28;    // the label pill unrolling
 
-  let mouseX = 0, mouseY = 0, target = null, pressed = false;
+  let mouseX = 0, mouseY = 0, target = null, pressed = false, info = false;
   let text = null;  // { cy, h } of the line of text under the pointer, if any
 
   // the line of text right under the pointer: only over actual letters, not the empty space
@@ -77,6 +77,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     target = document.body.classList.contains('dragging') ? null : e.target.closest('a, button, .burrito, [data-cursor]');
     if (target && target.closest('.hello')) target = null;  // the lettered name is a link, but stays a plain dot
     if (target && target.closest('.filters')) target = null;  // filters have their own square + slide, so no snap box
+    if (target && target.matches('a.project')) target = null;  // a card's caption: its title already steps over, so no box around the whole card
+    info = !!(target && target.closest('.project.static'));  // nothing to open: the pill is a pale caption
     textStale = true;
     if (!dot.classList.contains('visible')) {
       cur.cx = mouseX; cur.cy = mouseY;
@@ -128,7 +130,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       goal = text ? { cx: mouseX, cy: text.cy, w: 2.5, h: text.h, r: 1.25 }
                   : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT / 2 };
     }
-    if (pressed) {
+    if (pressed && !info) {
       const scale = label ? 0.9 : 2 / 3;  // a label pill only dips a little, so its text still fits
       goal.w *= scale;
       goal.h *= scale;
@@ -163,8 +165,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (snapped !== shown.snapped) dot.classList.toggle('snapped', snapped);
     if (onText !== shown.onText) dot.classList.toggle('text', onText);
     if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
-    if (pressed !== shown.pressed) dot.classList.toggle('pressed', pressed);
-    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, labeled, pressed, label: label || shown.label });
+    const press = pressed && !info;
+    if (press !== shown.pressed) dot.classList.toggle('pressed', press);
+    if (info !== shown.info) dot.classList.toggle('info', info);
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, labeled, pressed: press, info, label: label || shown.label });
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }
@@ -188,3 +192,66 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   }));
 })();
 
+
+// Project sheet: clicking a card opens its write-up over the page at its own address
+// (/project/dormant), so it can be linked to directly; back, esc, the x, or clicking outside close it
+(() => {
+  const sheet = document.querySelector('.sheet');
+  if (!sheet) return;
+  const backdrop = document.querySelector('.sheet-backdrop');
+  const body = sheet.querySelector('.sheet-body');
+  const closeBtn = sheet.querySelector('.sheet-close');
+  const baseTitle = document.title;
+  const slugOf = path => (path.match(/^\/project\/([\w-]+)\/?$/) || [])[1];
+  let openSlug = null, opener = null, pushed = false, hideTimer;
+
+  function show(slug, animate = true) {
+    const tpl = document.querySelector(`template[data-project="${slug}"]`);
+    if (!tpl) return false;
+    clearTimeout(hideTimer);
+    body.replaceChildren(tpl.content.cloneNode(true));
+    body.scrollTop = 0;
+    document.title = tpl.content.querySelector('h2').textContent.trim() + ' · ' + baseTitle;
+    sheet.hidden = backdrop.hidden = false;
+    document.body.classList.add('sheet-open');
+    if (!animate) sheet.style.transition = backdrop.style.transition = 'none';
+    sheet.offsetWidth;  // start from the closed state so it slides in
+    sheet.classList.add('open'); backdrop.classList.add('open');
+    if (!animate) requestAnimationFrame(() => { sheet.style.transition = backdrop.style.transition = ''; });
+    openSlug = slug;
+    if (animate) closeBtn.focus({ preventScroll: true });  // not on a direct visit, where it would just show a focus ring
+    return true;
+  }
+  function hide() {
+    if (!openSlug) return;
+    openSlug = null;
+    sheet.classList.remove('open'); backdrop.classList.remove('open');
+    document.body.classList.remove('sheet-open');
+    document.title = baseTitle;
+    hideTimer = setTimeout(() => { sheet.hidden = backdrop.hidden = true; body.replaceChildren(); }, 500);
+    if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+  }
+  function close() {
+    if (!openSlug) return;
+    if (pushed) { pushed = false; history.back(); }       // back to the page it came from (popstate hides it)
+    else { history.replaceState(null, '', '/'); hide(); }  // opened straight from a link: go home
+  }
+
+  document.querySelectorAll('a.project[href^="/project/"]').forEach(card => card.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;  // new tab etc. still work
+    const slug = slugOf(card.getAttribute('href'));
+    e.preventDefault();
+    opener = card;
+    if (show(slug)) { history.pushState({ sheet: slug }, '', card.getAttribute('href')); pushed = true; }
+  }));
+  addEventListener('popstate', () => {
+    const slug = slugOf(location.pathname);
+    if (slug) show(slug); else { pushed = false; hide(); }
+  });
+  closeBtn.addEventListener('click', close);
+  backdrop.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && openSlug) close(); });
+
+  const start = slugOf(location.pathname);  // arrived at /project/... directly
+  if (start && !show(start, false)) history.replaceState(null, '', '/');
+})();

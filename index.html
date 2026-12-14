@@ -62,8 +62,8 @@
     <main class="home">
     <section class="selected" aria-label="work">
       <div class="projects">
-        <article class="project" data-tags="projects">
-          <div class="cover featured" data-cursor="study app for college students">
+        <a class="project" href="/project/dormant" data-tags="projects">
+          <div class="cover featured" data-cursor="product design / app development">
             <!-- swap for a short looping demo: <video src="..." autoplay muted loop playsinline></video> -->
             <div class="demo-placeholder" aria-hidden="true">
               <span class="demo-note"><em>coming soon</em></span>
@@ -73,8 +73,8 @@
             <h3 class="project-title"><em>dormant</em></h3>
             <p class="project-meta">designer + developer / 2026</p>
           </div>
-        </article>
-        <article class="project" data-tags="projects design">
+        </a>
+        <a class="project" href="/project/the-signal-society" data-tags="projects design">
           <div class="cover wide" data-cursor="web design">
             <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
           </div>
@@ -82,8 +82,8 @@
             <h3 class="project-title"><em>the signal society</em></h3>
             <p class="project-meta">developer / 2026</p>
           </div>
-        </article>
-        <article class="project" data-tags="design">
+        </a>
+        <a class="project" href="/project/penn-spark" data-tags="design">
           <div class="cover square" data-cursor="branding / social media">
             <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
           </div>
@@ -91,8 +91,8 @@
             <h3 class="project-title"><em>penn spark</em></h3>
             <p class="project-meta">designer / 2026</p>
           </div>
-        </article>
-        <article class="project" data-tags="design">
+        </a>
+        <article class="project static" data-tags="design">
           <div class="cover tall" data-cursor="t-shirt design">
             <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
           </div>
@@ -101,7 +101,7 @@
             <p class="project-meta">designer / 2026</p>
           </div>
         </article>
-        <article class="project" data-tags="design">
+        <a class="project" href="/project/rising-star-fund" data-tags="design">
           <div class="cover square" data-cursor="logo + branding / social media">
             <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
           </div>
@@ -109,7 +109,7 @@
             <h3 class="project-title"><em>rising star fund</em></h3>
             <p class="project-meta">designer / 2023-2025</p>
           </div>
-        </article>
+        </a>
       </div>
     </section>
     </main>
@@ -140,6 +140,62 @@
     </a>
     </div>
   </footer>
+
+  <!-- project sheet: clicking a card opens its write-up over the page at /project/<name>.
+       Each <template data-project="..."> below is one project's content. -->
+  <div class="sheet-backdrop" hidden></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-bar">
+      <button type="button" class="sheet-close" aria-label="close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body"></div>
+  </div>
+
+  <template data-project="dormant">
+    <img class="sheet-icon" src="/assets/dormant-icon.png" alt="" width="219" height="219">
+    <h2 id="sheet-title"><em>dormant</em></h2>
+    <p class="sheet-lede">a study app for college students</p>
+    <dl class="sheet-facts">
+      <div><dt>timeline</dt><dd>nov-dec 2026</dd></div>
+      <div><dt>role</dt><dd>designer + developer</dd></div>
+      <div><dt>what</dt><dd>product design / app development</dd></div>
+      <div><dt>with</dt><dd>ryan saito<br>kevin chen</dd></div>
+    </dl>
+    <div class="cover sheet-media"><div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div></div>
+  </template>
+  <template data-project="the-signal-society">
+    <div class="sheet-icon" aria-hidden="true"></div>
+    <h2 id="sheet-title"><em>the signal society</em></h2>
+    <dl class="sheet-facts">
+      <div><dt>timeline</dt><dd>dec 2026</dd></div>
+      <div><dt>role</dt><dd>developer</dd></div>
+      <div><dt>what</dt><dd>web design</dd></div>
+      <div><dt>with</dt><dd>dhruv gupta</dd></div>
+    </dl>
+    <div class="cover sheet-media"><div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div></div>
+  </template>
+  <template data-project="penn-spark">
+    <div class="sheet-icon" aria-hidden="true"></div>
+    <h2 id="sheet-title"><em>penn spark</em></h2>
+    <dl class="sheet-facts">
+      <div><dt>timeline</dt><dd>sep-dec 2026</dd></div>
+      <div><dt>role</dt><dd>designer</dd></div>
+      <div><dt>what</dt><dd>branding / social media</dd></div>
+    </dl>
+    <div class="cover sheet-media"><div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div></div>
+  </template>
+  <template data-project="rising-star-fund">
+    <div class="sheet-icon" aria-hidden="true"></div>
+    <h2 id="sheet-title"><em>rising star fund</em></h2>
+    <dl class="sheet-facts">
+      <div><dt>timeline</dt><dd>dec 2023-aug 2025</dd></div>
+      <div><dt>role</dt><dd>designer</dd></div>
+      <div><dt>what</dt><dd>logo + branding / social media</dd></div>
+    </dl>
+    <div class="cover sheet-media"><div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div></div>
+  </template>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/updated.js" defer></script>
 </body>
