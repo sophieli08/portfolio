@@ -186,3 +186,45 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     cards.forEach(c => { c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f); });
   }));
 })();
+
+// The name writes itself on: every pixel of the lettering fades in when the pen reaches it.
+// assets/name-time.png holds, per pixel, when that is (0-254 across the whole writing time;
+// made by scripts/name-strokes.py from the pen paths, so loops and crossings come in stroke order)
+(() => {
+  const root = document.documentElement;
+  const img = document.querySelector('.hello img.name');
+  const done = () => root.classList.remove('writing');
+  if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+  const duration = parseFloat(img.dataset.duration) * 1000, TIP = 70;  // ms for one pixel to fade in
+  const load = src => new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
+  const pixels = i => {
+    const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;
+    const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height);
+  };
+  Promise.all([img.decode ? img.decode().then(() => img) : load(img.src), load(img.dataset.times)]).then(([ink, times]) => {
+    const src = pixels(ink), tm = pixels(times), w = src.width, h = src.height;
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h; canvas.className = 'name'; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', img.alt);
+    const g = canvas.getContext('2d'), out = g.createImageData(w, h);
+    // only the inked pixels, with their reveal moments in ms
+    const idx = [], when = [];
+    for (let i = 0; i < w * h; i++) if (src.data[i * 4 + 3]) { idx.push(i); when.push(tm.data[i * 4] / 254 * duration); }
+    for (const i of idx) { const o = i * 4; out.data[o] = src.data[o]; out.data[o + 1] = src.data[o + 1]; out.data[o + 2] = src.data[o + 2]; }
+    img.replaceWith(canvas); done();
+    let start;
+    const frozen = parseFloat(new URLSearchParams(location.search).get('name-t'));  // ?name-t=1.2 shows that moment (for checking frames)
+    const frame = now => {
+      start ??= now;
+      const t = isNaN(frozen) ? now - start : frozen * 1000;
+      for (let k = 0; k < idx.length; k++) {
+        const f = (t - when[k]) / TIP, o = idx[k] * 4 + 3;
+        out.data[o] = f <= 0 ? 0 : f >= 1 ? src.data[o] : src.data[o] * f;
+      }
+      g.putImageData(out, 0, 0);
+      if (!isNaN(frozen)) return;
+      if (t < duration + TIP) requestAnimationFrame(frame);
+      else canvas.replaceWith(img);  // finished: the plain image again (crisp, draggable-proof, no canvas left running)
+    };
+    requestAnimationFrame(frame);
+  }).catch(done);
+})();

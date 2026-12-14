@@ -367,17 +367,22 @@ main.construction {
 .filters { gap: 6px; padding-left: 14px; margin-left: -14px; }
 .filters button { position: relative; }
 .filters button[aria-pressed="true"]::after { content: none; }
-/* same square as the cards: it slides in on hover and stays on the active one, and the words step right */
-.filters { padding-left: 0; margin-left: 0; }
-.filters button { transition: color 0.2s, transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
+/* same square as the cards: it slides in on hover and stays on the active one, and the words step
+   right. The button itself never moves (its box already includes the square's spot), so the hover
+   highlight covers the square and the pointer can't slip off the edge mid-slide */
+.filters { padding-left: 0; margin-left: -14px; }
+.filters button { padding-left: 14px; transition: color 0.2s; }
+.filters button .f { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
 .filters button::before {
-  content: ""; position: absolute; left: -14px; top: 50%;
+  content: ""; position: absolute; left: 14px; top: 50%;
   width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
   background: var(--logo-hover);
   opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
-.filters button:hover, .filters button[aria-pressed="true"] { transform: translateX(14px); }
+.filters button:hover .f, .filters button[aria-pressed="true"] .f { transform: translateX(14px); }
 .filters button:hover::before, .filters button[aria-pressed="true"]::before { opacity: 1; transform: none; }
+.filters button { padding-right: 14px; }  /* room for the words after they step right */
+.filters button:focus-visible { outline: 1px solid var(--logo); outline-offset: 4px; border-radius: 4px; }
 /* the label pill gets the same little square, in white, before its words */
 .cursor-label::before {
   content: ""; display: inline-block; vertical-align: middle;
@@ -385,18 +390,9 @@ main.construction {
   background: #fff;
 }
 
-/* the name writes itself on: each mask path draws from start to end (pathLength 1 via dasharray),
-   timed one after another like a pen; the full image fades in at the end to fill any edges */
-.hello .name { display: block; width: 210px; height: auto; overflow: visible; margin-left: -2px; user-select: none; -webkit-user-select: none; }
-#pen path { stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: write; animation-timing-function: linear; animation-fill-mode: forwards; }
-@keyframes write { to { stroke-dashoffset: 0; } }
-.name-settle { opacity: 0; animation: settle 0.4s ease forwards; }
-@keyframes settle { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  #pen path { animation: none; stroke-dashoffset: 0; }
-  .name-settle { animation: none; opacity: 1; }
-}
+/* the name writes itself on (site.js): a canvas reveals each pixel of the lettering when the pen
+   reaches it, using a time map made by scripts/name-strokes.py. Until then the image is hidden */
+.hello .name { display: block; width: 210px; height: auto; margin-left: -2px; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+html.writing .hello img.name { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { html.writing .hello img.name { visibility: visible; } }
 @media (max-width: 760px) { .hello .name { width: 160px; } }
-
-/* every italic on the page is also semibold, so the italics read as one consistent emphasis */
-em, i, .clock-place, .cursor-label, .filters button[aria-pressed="true"], .nav a[aria-current="page"], .replay { font-weight: 600; }
