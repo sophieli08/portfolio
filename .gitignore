@@ -1,4 +1,4 @@
-# secrets pulled by `vercel env pull` — never commit these
+# secrets pulled by `vercel env pull` - never commit these
 .env
 .env*.local
 
