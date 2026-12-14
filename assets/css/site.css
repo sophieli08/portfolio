@@ -269,7 +269,14 @@ main.construction {
 @keyframes spin { to { transform: rotate(-360deg); } }
 
 /* cursor label: over a project the dot becomes a little pill that says what clicking does */
-.cursor { display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; }
+.cursor-label-clip {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  overflow: hidden; border-radius: inherit; white-space: nowrap;
+}
+.cursor.page-link::after {
+  content: "↗"; position: absolute; top: -5px; right: -5px;
+  color: var(--logo-hover); font: 18px/1 sans-serif;
+}
 .cursor-label {
   font-family: var(--serif); font-style: italic; font-size: var(--text); color: #fff;
   opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease;

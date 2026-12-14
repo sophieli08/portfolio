@@ -17,9 +17,13 @@ tick();
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const dot = document.createElement('div');
   dot.className = 'cursor';
+  dot.setAttribute('aria-hidden', 'true');
+  const labelClip = document.createElement('span');
+  labelClip.className = 'cursor-label-clip';
   const labelEl = document.createElement('span');  // the text when it turns into a label pill
   labelEl.className = 'cursor-label';
-  dot.appendChild(labelEl);
+  labelClip.appendChild(labelEl);
+  dot.appendChild(labelClip);
   document.body.appendChild(dot);
   document.body.classList.add('has-cursor');
 
@@ -103,6 +107,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const step = base => 1 - Math.pow(1 - base, dt);
     let goal;
     const label = target && target.dataset.cursor;
+    const arrow = !!target?.hasAttribute('data-cursor-arrow');
+    const rightEdge = arrow ? document.documentElement.clientWidth - 12 : Infinity;
     if (label) {
       // a pill with the label, following the pointer like the free dot
       if (label !== shown.label) {
@@ -139,6 +145,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       goal.h *= scale;
       goal.r *= scale;
     }
+    if (arrow) goal.cx = Math.min(goal.cx, rightEdge - goal.w / 2);
     // the label pill grows and shrinks a little slower, so the words unfold instead of popping
     const growing = label || pillOut;
     const move = step(target && !label ? SNAP : FOLLOW), morph = step(growing ? PILL : SNAP);
@@ -157,6 +164,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (label || pillOut) {
       const t = Math.max(0, Math.min(1, (cur.w - DOT) / (pillWidth - DOT)));
       cur.cx = mouseX - (DOT / 2 + 9 * t) + cur.w / 2;  // the dot's own left edge, easing out to the little square
+      if (arrow) cur.cx = Math.min(cur.cx, rightEdge - cur.w / 2);
       cur.cy = mouseY;
     }
     const x = cur.cx - cur.w / 2, y = cur.cy - cur.h / 2;
@@ -171,10 +179,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const onLink = !target && link;
     if (onLink !== shown.onLink) dot.classList.toggle('link', onLink);
     if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
+    if (arrow !== shown.arrow) dot.classList.toggle('page-link', arrow);
     const press = pressed && !info;
     if (press !== shown.pressed) dot.classList.toggle('pressed', press);
     if (info !== shown.info) dot.classList.toggle('info', info);
-    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, onLink, labeled, pressed: press, info, label: label || shown.label });
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, onLink, labeled, arrow, pressed: press, info, label: label || shown.label });
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }
