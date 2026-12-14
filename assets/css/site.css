@@ -45,14 +45,14 @@ header {
   color: var(--logo);
 }
 /* top right: the page links */
-.nav { display: flex; gap: 22px; font-size: var(--text); line-height: var(--text-lh); }
+.nav { display: flex; gap: 26px; font-size: 20px; line-height: 26px; }  /* same size as the project titles */
 .nav a { color: inherit; text-decoration: none; transition: color 0.2s; }
 .nav a:hover { color: var(--logo-hover); }
-.nav a[aria-current="page"] { font-style: italic; }  /* the page you're on: italic, no underline */
+.nav a[aria-current="page"] { font-style: italic; color: var(--logo-hover); }  /* the page you're on: italic and darker */
 .hello a { display: block; }   /* the name links to about */
 .hello img { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }  /* the lettering is art, not text to select or drag */
 .intro-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.hello img { display: block; width: 112px; height: auto; margin-left: -2px; }  /* hand-lettered name, sized to sit with the nav */
+.hello img { display: block; width: 134px; height: auto; margin-left: -2px; }  /* hand-lettered name, sized to sit with the nav */
 .intro { max-width: 360px; font-size: var(--text); line-height: var(--text-lh); }
 .intro-lead { white-space: nowrap; }  /* desktop: the first sentence stays on one line */
 .intro + .intro { margin-top: -6px; }  /* cancel the column gap so the intro lines are evenly spaced */
@@ -151,12 +151,12 @@ footer {
 @media (max-width: 640px) {
   /* top: smaller name + intro, nav lined up with the top */
   header { padding: 16px 16px 0; }
-  .hello img { width: 92px; }
+  .hello img { width: 108px; }
   :root { --text: 15px; --text-lh: 19px; }
   .intro { max-width: 190px; }
   .intro-lead { white-space: normal; }  /* phones: let it wrap */
   .intro-wrap { flex: none; }
-  .nav { gap: 14px; }
+  .nav { gap: 18px; font-size: 18px; line-height: 23px; }
   main { padding: 32px 16px; }
 
   /* bottom: one compact row hugging the bottom edge - clock on the left, icons on the right */
@@ -200,15 +200,6 @@ main.home { min-height: 0; padding-top: 18px; padding-bottom: 120px; }
 /* home: the intro and the projects share the header's left edge, under the name */
 .home .intro-wrap { margin-bottom: 44px; color: var(--logo); }
 .selected { color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
-.section-title {
-  font-weight: normal;
-  font-size: var(--text);
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.section-title::after { content: ""; flex: 1; height: 1px; background: var(--cursor-snap); }  /* a faint rule out to the edge */
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 28px; }
 .project { display: flex; flex-direction: column; gap: 14px; }
 .cover {
