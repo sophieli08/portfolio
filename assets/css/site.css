@@ -41,8 +41,14 @@ header {
   justify-content: space-between;
   align-items: center;         /* a header bar: the name and the nav on one line */
   gap: 16px;
-  padding: 20px 28px 0;
+  padding: 20px 28px 14px;
   color: var(--logo);
+  position: sticky;            /* stays at the top while the page scrolls under it */
+  top: 0;
+  z-index: 50;                 /* above the page, below the cursor */
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
 }
 /* top right: the page links */
 .nav { display: flex; gap: 26px; font-size: 20px; line-height: 26px; }  /* same size as the project titles */
@@ -150,7 +156,7 @@ footer {
 /* phones */
 @media (max-width: 640px) {
   /* top: smaller name + intro, nav lined up with the top */
-  header { padding: 16px 16px 0; }
+  header { padding: 16px 16px 12px; }
   .hello img { width: 108px; }
   :root { --text: 15px; --text-lh: 19px; }
   .intro { max-width: 190px; }
@@ -196,7 +202,9 @@ footer a:hover .logo.cosign, footer a:hover .logo.linkedin { fill: var(--logo-ho
 }
 
 /* ---------- home: selected work ---------- */
-main.home { min-height: 0; padding-top: 18px; padding-bottom: 120px; }
+/* header + work sit in a centered column instead of running edge to edge */
+header, main.home { padding-left: max(28px, calc((100% - 1080px) / 2)); padding-right: max(28px, calc((100% - 1080px) / 2)); }
+main.home { min-height: 0; padding-top: 4px; padding-bottom: 120px; }
 /* home: the intro and the projects share the header's left edge, under the name */
 .home .intro-wrap { margin-bottom: 44px; color: var(--logo); }
 .selected { color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
@@ -234,7 +242,8 @@ main.home { min-height: 0; padding-top: 18px; padding-bottom: 120px; }
 .project-line { grid-column: 1; }
 .project-meta { grid-column: 2; grid-row: 1; align-self: end; font-style: italic; }
 @media (max-width: 640px) {
-  main.home { padding-top: 8px; }
+  main.home { padding-top: 0; }
+  header, main.home { padding-left: 16px; padding-right: 16px; }
   .projects { grid-template-columns: 1fr; gap: 36px; }
   .project-title { font-size: 19px; line-height: 24px; }
 }
