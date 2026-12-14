@@ -252,17 +252,28 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   }
   function hide() {
     if (!openSlug) return;
+    const opener = document.querySelector(`a.project[href="/project/${openSlug}"]`);
     openSlug = null;
     sheet.classList.remove('open'); backdrop.classList.remove('open');
     document.body.classList.remove('sheet-open');
     document.title = baseTitle;
     hideTimer = setTimeout(() => { sheet.hidden = backdrop.hidden = true; body.replaceChildren(); }, 500);
+    opener?.focus({ preventScroll: true });
   }
   function close() {
     if (!openSlug) return;
+    if (history.state?.sheet === openSlug) return history.back();
+    // Direct visits have no portfolio entry to go back to.
     history.replaceState(null, '', '/');
     hide();
   }
+  document.querySelectorAll('a.project[href^="/project/"]').forEach(card => card.addEventListener('click', e => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const slug = slugOf(card.pathname);
+    if (!slug || !show(slug)) return;
+    e.preventDefault();
+    history.pushState({ sheet: slug }, '', card.href);
+  }));
   addEventListener('popstate', () => {
     const slug = slugOf(location.pathname);
     if (slug) show(slug); else hide();
