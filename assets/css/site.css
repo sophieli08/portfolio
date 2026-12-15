@@ -203,13 +203,13 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 /* home: the intro and the projects share the header's left edge, under the name */
 .home .intro-wrap { margin-bottom: 44px; color: var(--logo); }
 .selected { color: var(--logo); font-size: var(--text); line-height: var(--text-lh); }
-.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; }  /* two across, so each preview stays a sensible size */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 .project { display: flex; flex-direction: column; gap: 14px; }
 .cover {
   position: relative;
   border-radius: 14px;          /* same corners as the cursor highlight and the burrito photo */
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   background: #eeeefb;           /* flat soft lavender */
   transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
 }
@@ -223,7 +223,6 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 @media (max-width: 640px) {
   main.home { padding-top: 0; }
   header { padding-left: 16px; padding-right: 16px; }
-  .projects { grid-template-columns: 1fr; gap: 36px; }
   .project-title { font-size: 18px; line-height: 23px; }
 }
 
@@ -325,16 +324,10 @@ main.construction {
 .filters button:focus-visible { outline: 1px solid var(--logo); outline-offset: 4px; border-radius: 4px; }
 .project[hidden] { display: none; }
 
-/* ---------- work, redesigned: a masonry wall (cards keep their own shapes) with soft
-   tinted placeholders, captions underneath, and a sidebar filter with a marker ---------- */
-.projects { display: block; columns: 3; column-gap: 20px; }
-.project { break-inside: avoid; gap: 10px; margin-bottom: 32px; animation: card-in 0.35s ease both; }
+.project { gap: 10px; animation: card-in 0.35s ease both; }
 @keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .project { animation: none; } }
 .cover { border-radius: 10px; box-shadow: none; background: var(--tint, #eeeefb); }
-.cover.tall { aspect-ratio: 4 / 5; }
-.cover.square { aspect-ratio: 1 / 1; }
-.cover.wide { aspect-ratio: 4 / 3; }
 .project:hover .cover { transform: translateY(-3px); }
 /* hovering a card: a small square slides in on the left and the title steps right to make room */
 .project-title { position: relative; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
@@ -349,8 +342,6 @@ main.construction {
 /* caption: title, then the one-liner, then role / year, all left-aligned */
 .project-info { display: flex; flex-direction: column; }
 .project-meta { font-style: normal; opacity: 0.7; align-self: flex-start; }
-@media (max-width: 1180px) { .projects { columns: 2; } }
-@media (max-width: 760px) { .projects { columns: 1; } }
 
 /* sidebar filter: a small square marks the active one (and the words go darker + italic) */
 .filters { gap: 6px; padding-left: 14px; margin-left: -14px; }
@@ -448,7 +439,9 @@ body.sheet-open { overflow: hidden; }
 }
 .sheet-facts dt { opacity: 0.7; margin-bottom: 8px; }
 .sheet-facts dd { margin: 0; color: var(--logo-hover); }
-.sheet-body .uc { display: block; width: 70%; height: auto; margin-inline: auto; }
+.case-status { text-align: center; }
+.case-status figcaption { margin-top: 16px; }
+.case-status .uc { display: block; width: 70%; height: auto; margin-inline: auto; }
 @media (max-width: 640px) {
   .sheet { top: 24px; width: 100%; }
   .sheet-body { padding-top: 40px; }
@@ -491,14 +484,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 .cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: a bigger, softer dot */
 
-/* every preview is the same 4:3 shape, so the wall is an even grid that reads left
-   to right, row by row, instead of a masonry of mixed shapes */
-.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; columns: auto; }
-.project { margin-bottom: 0; }
-.projects .cover, .projects .cover.tall, .projects .cover.square, .projects .cover.wide { aspect-ratio: 4 / 3; }
-@media (max-width: 1180px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .projects { grid-template-columns: minmax(0, 1fr); } }
-
 /* Each cover has a still composition. Only animate the visible ones. */
 .cover.dormant { background: #e8ece3; }
 .doze { opacity: 0; }
@@ -514,12 +499,12 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   body:not(.sheet-open) .cover.in-view { --motion: running; }
 
   .doze { opacity: 1; }
-  .doze text {
+  .doze use {
     transform-box: fill-box; transform-origin: center;
     animation: drift-up 5s ease-in-out infinite both var(--motion);
   }
-  .doze text:nth-child(2) { animation-delay: .45s; }
-  .doze text:nth-child(3) { animation-delay: .9s; }
+  .doze use:nth-child(2) { animation-delay: .45s; }
+  .doze use:nth-child(3) { animation-delay: .9s; }
   @keyframes drift-up {
     0%, 72%, 100% { opacity: 0; transform: translate(-6px, 10px) scale(.65); }
     22% { opacity: .92; transform: none; }
@@ -754,7 +739,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .side .intro-wrap { padding: 22px var(--gutter) 26px; gap: 10px; }
   .side .intro { max-width: 32em; text-wrap: pretty; }
   .split main.home { flex: 1; padding: 0 var(--gutter) 44px; scroll-margin-top: 88px; }
-  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
+  .projects { gap: 26px 18px; }
   .project { gap: 10px; }
   .project-title { font-size: 21px; line-height: 26px; }
   .project-meta { font-size: 16px; opacity: 1; }

@@ -15,7 +15,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Sophie Li’s handwritten name and six portfolio previews, from Dormant to Rising Star Fund.">
+  <meta property="og:image:alt" content="Sophie Li’s handwritten name and portfolio previews for Dormant, The Signal Society, Piano and Penn Spark.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.sophieli.dev/assets/homepage.png">
   <script type="application/ld+json">
@@ -81,10 +81,14 @@
           <div class="cover dormant" data-cursor="product design / app development">
             <svg viewBox="0 0 480 360" aria-hidden="true">
               <image href="/assets/dormant-logo.png" x="63" y="102" width="379" height="166"/>
-              <g class="doze" fill="#577546" font-size="29" font-style="italic">
-                <text x="132" y="149">z</text>
-                <text x="150" y="128">z</text>
-                <text x="165" y="103">z</text>
+              <!-- Lowercase z from the Dormant wordmark's Figtree ExtraBold. -->
+              <defs>
+                <path id="dormant-z" transform="scale(.028 -.028)" d="M26 0V110L250 373H26V500H444V390L219 126H445V0Z"/>
+              </defs>
+              <g class="doze" fill="#577546">
+                <use href="#dormant-z" x="132" y="149"/>
+                <use href="#dormant-z" x="150" y="128"/>
+                <use href="#dormant-z" x="165" y="103"/>
               </g>
             </svg>
           </div>
@@ -236,7 +240,10 @@
       <div><dt>skills</dt><dd><ul class="skills"><li>product design</li><li>app development</li></ul></dd></div>
       <div><dt>with</dt><dd>ryan saito<br>kevin chen</dd></div>
     </dl>
-    <img class="uc" src="/assets/under-construction-stacked.png" alt="under construction" width="1431" height="414">
+    <figure class="case-status">
+      <img class="uc" src="/assets/under-construction-stacked.png" alt="under construction" width="1431" height="414">
+      <figcaption><em>case study coming soon</em></figcaption>
+    </figure>
   </template>
   <template data-project="the-signal-society">
     <img class="sheet-icon" src="/assets/signal-icon.png" alt="" width="256" height="256">
@@ -248,7 +255,10 @@
       <div><dt>skills</dt><dd><ul class="skills"><li>web design</li></ul></dd></div>
       <div><dt>with</dt><dd>dhruv gupta</dd></div>
     </dl>
-    <img class="uc" src="/assets/under-construction-stacked.png" alt="under construction" width="1431" height="414">
+    <figure class="case-status">
+      <img class="uc" src="/assets/under-construction-stacked.png" alt="under construction" width="1431" height="414">
+      <figcaption><em>case study coming soon</em></figcaption>
+    </figure>
   </template>
   <template data-project="penn-spark">
     <section class="gallery landscape spark-boards" aria-labelledby="sheet-title">
