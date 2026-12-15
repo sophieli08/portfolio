@@ -75,7 +75,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
   // Let the usual project label introduce the preview, then uncover the artwork.
   let previewing = null;
-  document.querySelectorAll('.cover:has(.preview)').forEach(cover => {
+  document.querySelectorAll('.cover:has(.preview, .piano-preview)').forEach(cover => {
     let timer;
     cover.addEventListener('mouseenter', () => {
       if (reduceMotion) return;
@@ -209,6 +209,34 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     else requestAnimationFrame(frame);
   }
 }
+
+// The piano page playing City of Stars, bars 5 and 6. On touch screens
+// play the phrase once when the card comes into view, leaving taps for navigation.
+(() => {
+  const video = document.querySelector('.piano-preview');
+  if (!video) return;
+  const card = video.closest('.project');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  let visible = false;
+
+  function update() {
+    video.loop = hover.matches;
+    if (visible && !reduced.matches && (!hover.matches || card.matches(':hover, :focus-visible'))) {
+      video.play().catch(() => {}); // Keep the poster when autoplay is blocked.
+    } else {
+      video.pause();
+      if (video.currentTime) video.currentTime = 0;
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.5;
+    update();
+  }, { threshold: 0.5 }).observe(video);
+  for (const event of ['mouseenter', 'mouseleave', 'focus', 'blur']) card.addEventListener(event, update);
+  reduced.addEventListener('change', update);
+  hover.addEventListener('change', update);
+})();
 
 // Work filter: show only the cards tagged with the chosen category ("all" shows everything)
 (() => {

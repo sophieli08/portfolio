@@ -214,6 +214,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
 }
 .cover video, .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.piano-preview { pointer-events: none; }
 .project:hover .cover { transform: translateY(-4px); }
 /* the demo placeholder */
 .demo-placeholder {
@@ -734,7 +735,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .projects .cover.featured { background: #e8ece3 url(/assets/dormant-logo.png) 60% center / 78% auto no-repeat; }
   .projects .cover.wide { background: #e5f0fa url(/assets/signal-icon.png) center / 28% auto no-repeat; }
   .cover:is(.wide, .featured) .demo-placeholder { display: none; }
-  .project[href="/piano"] .demo-placeholder::before { content: "♪"; color: #829ad7; font-size: 64px; }
   footer {
     grid-template-columns: 1fr auto; align-items: center; gap: 12px;
     padding: 16px var(--gutter) calc(18px + env(safe-area-inset-bottom));
