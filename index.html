@@ -11,13 +11,13 @@
   <meta property="og:title" content="Sophie Li">
   <meta property="og:description" content="Design + development projects by Sophie Li, studying CS + design at Penn.">
   <meta property="og:url" content="https://www.sophieli.dev/">
-  <meta property="og:image" content="https://www.sophieli.dev/assets/homepage.png">
+  <meta property="og:image" content="https://www.sophieli.dev/assets/homepage-two-column.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sophie Li’s handwritten name and portfolio previews for Dormant, The Signal Society, Piano and Penn Spark.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.sophieli.dev/assets/homepage.png">
+  <meta name="twitter:image" content="https://www.sophieli.dev/assets/homepage-two-column.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -83,12 +83,12 @@
               <image href="/assets/dormant-logo.png" x="63" y="102" width="379" height="166"/>
               <!-- Lowercase z from the Dormant wordmark's Figtree ExtraBold. -->
               <defs>
-                <path id="dormant-z" transform="scale(.028 -.028)" d="M26 0V110L250 373H26V500H444V390L219 126H445V0Z"/>
+                <path id="dormant-z" transform="translate(-6.6 7) scale(.028 -.028)" d="M26 0V110L250 373H26V500H444V390L219 126H445V0Z"/>
               </defs>
-              <g class="doze" fill="#577546">
-                <use href="#dormant-z" x="132" y="149"/>
-                <use href="#dormant-z" x="150" y="128"/>
-                <use href="#dormant-z" x="165" y="103"/>
+              <g class="doze" fill="#577546" transform="translate(121.5 155)">
+                <use href="#dormant-z"/>
+                <use href="#dormant-z"/>
+                <use href="#dormant-z"/>
               </g>
             </svg>
           </div>
@@ -154,8 +154,10 @@
         </a>
         <a class="project" href="/project/csa-cultural-show-t-shirt" data-tags="play">
           <div class="cover csa" data-cursor="t-shirt design">
-            <img src="/assets/csa/print-preview.webp" alt="">
-            <div class="preview" aria-hidden="true"></div>
+            <img class="cover-art" src="/assets/csa/print-preview.webp" alt="">
+            <div class="preview" aria-hidden="true">
+              <div class="shirt-roll"></div>
+            </div>
           </div>
           <div class="project-info">
             <h3 class="project-title"><em>csa cultural show t-shirt</em></h3>
@@ -164,7 +166,7 @@
         </a>
         <a class="project" href="/project/rising-star-fund" data-tags="play">
           <div class="cover square rsf" data-cursor="logo + branding / social media">
-            <img src="/assets/rising-star-fund/star.webp" alt="">
+            <img class="cover-art" src="/assets/rising-star-fund/star.webp" alt="">
             <div class="preview" aria-hidden="true">
               <div class="preview-strip">
                 <!-- Repeat the end frames so the strip can loop with both sides in view. -->
