@@ -18,11 +18,13 @@
   <meta property="og:image:alt" content="Sophie Li’s handwritten name and portfolio previews for Dormant, The Signal Society, Piano and Penn Spark.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.sophieli.dev/assets/homepage-preview.png">
+  <link rel="image_src" href="https://www.sophieli.dev/assets/homepage-preview.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Sophie Li",
+    "image": "https://www.sophieli.dev/assets/homepage-preview.png",
     "alternateName": ["sophieli.dev", "Sophie Li's portfolio"],
     "url": "https://www.sophieli.dev/"
   }
@@ -36,6 +38,8 @@
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
+  <!-- Fallback for link editors that look for an image in the page body. -->
+  <img hidden loading="lazy" src="https://www.sophieli.dev/assets/homepage-preview.png" width="1200" height="630" alt="">
   <div class="split">
     <aside class="side">
       <div class="masthead">
@@ -198,7 +202,7 @@
         <span class="clock-place">philadelphia,&nbsp;pa / mclean,&nbsp;va</span>
       </div>
     </div>
-    <div class="credit"><span>&lt;/&gt; wrapped in my <span class="burrito"><i>burrito blanket</i><img class="burrito-pic" src="/assets/burrito.jpg" alt="me wrapped in my burrito blanket, with headphones on" width="440" height="550"></span> <span class="sun">&nbsp;ོ☀︎</span></span><span class="updated"></span></div>
+    <div class="credit"><span>&lt;/&gt; wrapped in my <span class="burrito"><i>burrito blanket</i><span class="burrito-pic" role="img" aria-label="me wrapped in my burrito blanket, with headphones on"></span></span> <span class="sun">&nbsp;ོ☀︎</span></span><span class="updated"></span></div>
     <div class="socials">
     <a href="https://www.linkedin.com/in/sophie-lii/" target="_blank" rel="noopener" aria-label="LinkedIn">
       <svg class="logo linkedin" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="5.75" cy="5.25" r="1.75"/><rect x="4.25" y="8.5" width="3" height="10.75" rx=".5"/><path d="M9.25 19.25v-5.5a5.25 5.25 0 0 1 10.5 0v5.5h-3v-5.5a2.25 2.25 0 0 0-4.5 0v5.5z"/></svg>

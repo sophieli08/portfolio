@@ -125,7 +125,8 @@ footer {
   left: 50%;
   bottom: calc(100% + 16px);
   width: 176px;
-  height: auto;
+  aspect-ratio: 4 / 5;
+  background: url(/assets/burrito.jpg) center / cover no-repeat;
   border-radius: 14px;
   opacity: 0;
   transform: translateX(-50%) translateY(10px) scale(0.9) rotate(-3deg);
