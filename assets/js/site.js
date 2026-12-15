@@ -1,4 +1,4 @@
-// Shared scripts for every page: the footer clock and the custom cursor
+// Shared scripts for the footer and custom cursor
 
 // East coast clock in the footer, e.g. "3:42:07 pm"
 const clock = document.getElementById('clock');
@@ -9,6 +9,29 @@ function tick() {
   setTimeout(tick, 1000 - Date.now() % 1000);  // update right on the second
 }
 tick();
+
+// Show one photo per visit to the words, starting with the original CSS background.
+const blanket = document.querySelector('.burrito');
+if (blanket) {
+  const card = blanket.querySelector('.burrito-pic');
+  const photos = [
+    ['', card.getAttribute('aria-label')],
+    ['/assets/burrito-tennis.webp', 'sharing my burrito blanket by the tennis courts'],
+    ['/assets/burrito-couch.webp', 'wrapped in my burrito blanket on the couch'],
+    ['/assets/burrito-headphones.webp', 'laughing in my burrito blanket with headphones on'],
+    ['/assets/burrito-bus.webp', 'hiding under my burrito blanket on the bus'],
+    ['/assets/burrito-window.webp', 'asleep in my burrito blanket by the bus window'],
+  ];
+  let next = 0;
+  blanket.addEventListener('pointerenter', () => {
+    const [src, description] = photos[next];
+    card.style.backgroundImage = src ? `url("${src}")` : '';
+    card.setAttribute('aria-label', description);
+    next = (next + 1) % photos.length;
+    // Warm the next photo only once someone has found the blanket.
+    if (next) new Image().src = photos[next][0];
+  });
+}
 
 // Custom cursor (mouse/trackpad only; touch devices keep their normal behavior).
 // Over a button or link (or the burrito blanket, which shows a photo) it morphs into a rounded
