@@ -507,7 +507,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     0% { opacity: 0; transform: translate(0, 0) scale(.35); }
     16% { opacity: .92; }
     66% { opacity: .76; }
-    100% { opacity: 0; transform: translate(53px, -78px) scale(1.12); }
+    100% { opacity: 0; transform: translate(32px, -48px) scale(1.12); }
   }
 
   .signal::before, .signal::after {
@@ -518,13 +518,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   @keyframes broadcast {
     0% { transform: scale(.98); opacity: .65; }
     76%, 100% { transform: scale(2.45); opacity: 0; }
-  }
-
-  .sparkle { transform-origin: 92.5px 80.5px; animation: glint 5.8s ease-in-out infinite var(--motion); }
-  @keyframes glint {
-    12%, 50%, 100% { transform: none; }
-    23% { transform: scale(.76) rotate(-16deg); }
-    35% { transform: scale(1.1) rotate(9deg); }
   }
 }
 
