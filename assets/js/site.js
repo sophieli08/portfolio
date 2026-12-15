@@ -210,32 +210,29 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   }
 }
 
-// The piano page playing City of Stars, bars 5 and 6. On touch screens
-// play the phrase once when the card comes into view, leaving taps for navigation.
+// Pause the grid behind an open project. The poster covers blocked autoplay.
 (() => {
   const video = document.querySelector('.piano-preview');
-  if (!video) return;
-  const card = video.closest('.project');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const hover = matchMedia('(hover: hover) and (pointer: fine)');
-  let visible = false;
-
-  function update() {
-    video.loop = hover.matches;
-    if (visible && !reduced.matches && (!hover.matches || card.matches(':hover, :focus-visible'))) {
-      video.play().catch(() => {}); // Keep the poster when autoplay is blocked.
+  function syncPiano() {
+    if (!video) return;
+    if (!document.hidden && !document.body.classList.contains('sheet-open') &&
+        !reduced.matches && video.closest('.cover').classList.contains('in-view')) {
+      video.play().catch(() => {});
     } else {
       video.pause();
-      if (video.currentTime) video.currentTime = 0;
     }
   }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= 0.5;
-    update();
-  }, { threshold: 0.5 }).observe(video);
-  for (const event of ['mouseenter', 'mouseleave', 'focus', 'blur']) card.addEventListener(event, update);
-  reduced.addEventListener('change', update);
-  hover.addEventListener('change', update);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('in-view', entry.intersectionRatio >= .3);
+    }
+    syncPiano();
+  }, { threshold: .3 });
+  document.querySelectorAll('.projects .cover').forEach(cover => observer.observe(cover));
+  new MutationObserver(syncPiano).observe(document.body, { attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', syncPiano);
+  reduced.addEventListener('change', syncPiano);
 })();
 
 // Work filter: show only the cards tagged with the chosen category ("all" shows everything)

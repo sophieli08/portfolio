@@ -67,11 +67,15 @@
     <section class="selected" aria-label="work">
       <div class="projects">
         <a class="project" href="/project/dormant" data-tags="projects">
-          <div class="cover featured" data-cursor="product design / app development">
-            <!-- swap for a short looping demo: <video src="..." autoplay muted loop playsinline></video> -->
-            <div class="demo-placeholder" aria-hidden="true">
-              <span class="demo-note"><em>coming soon</em></span>
-            </div>
+          <div class="cover dormant" data-cursor="product design / app development">
+            <svg viewBox="0 0 480 360" aria-hidden="true">
+              <image href="/assets/dormant-logo.png" x="63" y="102" width="379" height="166"/>
+              <g class="doze" fill="#577546" font-size="29" font-style="italic">
+                <text x="132" y="149">z</text>
+                <text x="150" y="128">z</text>
+                <text x="165" y="103">z</text>
+              </g>
+            </svg>
           </div>
           <div class="project-info">
             <h3 class="project-title"><em>dormant</em></h3>
@@ -79,8 +83,8 @@
           </div>
         </a>
         <a class="project" href="/project/the-signal-society" data-tags="projects">
-          <div class="cover wide" data-cursor="web design">
-            <div class="demo-placeholder" aria-hidden="true"><span class="demo-note"><em>coming soon</em></span></div>
+          <div class="cover signal" data-cursor="web design">
+            <img src="/assets/signal-icon.png" alt="">
           </div>
           <div class="project-info">
             <h3 class="project-title"><em>the signal society</em></h3>
@@ -89,7 +93,7 @@
         </a>
         <a class="project" href="/piano" data-tags="play" target="_blank" rel="noopener">
           <div class="cover square" data-cursor="exploration">
-            <video class="piano-preview" muted playsinline preload="none" aria-hidden="true"
+            <video class="piano-preview" muted playsinline loop preload="none" aria-hidden="true"
                    poster="/assets/piano/city-of-stars.webp" src="/assets/piano/city-of-stars.mp4"></video>
           </div>
           <div class="project-info">
@@ -100,7 +104,7 @@
         <a class="project" href="/project/penn-spark" data-tags="play">
           <div class="cover spark" data-cursor="branding / social media">
             <!-- Frame individual marks from the original 1920 x 1080 design board. -->
-            <svg class="spark-marks" viewBox="0 0 480 360" aria-hidden="true">
+            <svg class="cover-art" viewBox="0 0 480 360" aria-hidden="true">
               <defs>
                 <image id="spark-elements" href="/assets/penn-spark/elements.jpg" width="1920" height="1080"/>
                 <linearGradient id="spark-wave" x2="85%" y2="35%">
@@ -109,7 +113,9 @@
                 </linearGradient>
               </defs>
               <svg x="176" y="94" width="128" height="172" viewBox="1550 100 200 268"><use href="#spark-elements"/></svg>
-              <svg x="45" y="33" width="95" height="95" viewBox="595 98 270 270"><use href="#spark-elements"/></svg>
+              <g class="sparkle">
+                <svg x="45" y="33" width="95" height="95" viewBox="595 98 270 270"><use href="#spark-elements"/></svg>
+              </g>
               <svg x="331" y="28" width="208" height="95" viewBox="980 137 420 192"><use href="#spark-elements"/></svg>
               <svg x="-44" y="263" width="225" height="119" viewBox="980 430 420 222"><use href="#spark-elements"/></svg>
               <path fill="url(#spark-wave)" d="M325 252 c15 0 16 12 31 12 s16-12 31-12 16 12 31 12 16-12 31-12 16 12 31 12
@@ -133,7 +139,10 @@
         </a>
         <a class="project" href="/project/csa-cultural-show-t-shirt" data-tags="play">
           <div class="cover csa" data-cursor="t-shirt design">
-            <img src="/assets/csa/print-preview.webp" alt="">
+            <div class="cover-art" aria-hidden="true">
+              <img class="tassel" src="/assets/csa/print-preview.webp" alt="">
+              <img class="cards" src="/assets/csa/print-preview.webp" alt="">
+            </div>
             <div class="preview" aria-hidden="true">
               <div class="shirt-roll"></div>
             </div>
@@ -145,7 +154,7 @@
         </a>
         <a class="project" href="/project/rising-star-fund" data-tags="play">
           <div class="cover square rsf" data-cursor="logo + branding / social media">
-            <img src="/assets/rising-star-fund/star.webp" alt="">
+            <img class="cover-art" src="/assets/rising-star-fund/star.webp" alt="">
             <div class="preview" aria-hidden="true">
               <div class="preview-strip">
                 <!-- Repeat the end frames so the strip can loop with both sides in view. -->
