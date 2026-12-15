@@ -235,6 +235,34 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   reduced.addEventListener('change', syncPiano);
 })();
 
+// Reveal the design under the reader's eye, leaving the edges of the feed still.
+(() => {
+  const grid = document.querySelector('.projects');
+  if (!grid) return;
+  const touch = matchMedia('(hover: none), (pointer: coarse)');
+  const covers = Array.from(grid.querySelectorAll('.cover > .preview'), preview => preview.parentElement);
+  let observer;
+  function watchPreviews() {
+    observer?.disconnect();
+    grid.classList.toggle('scroll-previews', touch.matches);
+    if (!touch.matches) {
+      covers.forEach(cover => cover.classList.remove('preview-active'));
+      return;
+    }
+    // IntersectionObserver resolves percentage margins against width, even vertically.
+    const height = window.innerHeight;
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('preview-active', entry.isIntersecting);
+      }
+    }, { rootMargin: `-${Math.round(height * .51)}px 0px -${Math.round(height * .38)}px` });
+    covers.forEach(cover => observer.observe(cover));
+  }
+  watchPreviews();
+  touch.addEventListener('change', watchPreviews);
+  window.addEventListener('resize', watchPreviews);
+})();
+
 // Work filter: show only the cards tagged with the chosen category ("all" shows everything)
 (() => {
   const buttons = document.querySelectorAll('.filters button');

@@ -528,9 +528,9 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   }
 }
 
-/* Hover or focus reveals the project gallery. */
+/* Scroll on touch screens, hover or focus on desktop. */
 .cover .preview { display: none; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .cover .preview {
     display: block; position: absolute; inset: 0; pointer-events: none;
     opacity: 0; transform: translateY(24%) scale(.94);
@@ -539,7 +539,8 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     transition: opacity .3s ease, transform .55s cubic-bezier(.22,.75,.25,1);
   }
   /* A restored keyboard focus after closing a gallery should yield to the pointer. */
-  body:not(.sheet-open) .project:hover,
+  body:not(.sheet-open) .cover.preview-active,
+  body:not(.sheet-open) .projects:not(.scroll-previews) .project:hover,
   body:not(.sheet-open) .projects:not(:has(.project:hover)) .project:focus-visible {
     & .preview { opacity: 1; transform: none; }
     & .cover-art { opacity: 0; transform: translateY(-18%) scale(.86); }
