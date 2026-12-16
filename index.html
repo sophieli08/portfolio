@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="only light">  <!-- light only; stops browsers from auto-darkening it -->
   <title>Sophie Li</title>
-  <meta name="description" content="Sophie is studying CS + design at Penn.">
+  <meta name="description" content="Sophie is studying CS and design at Penn.">
   <meta property="og:site_name" content="Sophie Li">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sophie Li">
-  <meta property="og:description" content="Design + development projects by Sophie Li, studying CS + design at Penn.">
+  <meta property="og:description" content="Design + development projects by Sophie Li, studying CS and design at Penn.">
   <meta property="og:url" content="https://www.sophieli.dev/">
   <meta property="og:image" content="https://www.sophieli.dev/assets/sophie-li-portfolio.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/dormant.css">
   <link rel="stylesheet" href="/assets/css/star-map.css">
+  <script src="/assets/js/welcome.js"></script>
 </head>
 <body>
   <!-- Fallback for link editors that look for an image in the page body. -->
@@ -73,21 +74,20 @@
       </div>
       </div>
       <div class="intro-wrap">
-        <p class="intro intro-lead">Freshman @ the <a href="https://www.engineering.upenn.edu/" target="_blank" rel="noopener"><em>University of Pennsylvania</em></a> studying <em>CS&nbsp;+&nbsp;design</em></p>
-        <p class="intro"><em>Interested in:</em> all things <span class="illustrated">creative&nbsp;ᝰ</span>, &lt;dev&gt;,<br>
-          <span class="illustrated">sunsets&nbsp;<svg class="star" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M10.2 5.9C15.4 5.5 15.6 13.9 10 14.2C4.4 14.5 4.5 6.5 10.2 5.9Z"/><path d="M9.7 1.1L9.9 3.2 M15 5.1L16.8 3.2 M16.9 9.7L19 9.4 M15.2 14.7L16.7 16.4 M10.4 16.8L10.6 19 M5.2 15L3.5 16.9 M3 10.6L1 10.8 M4.8 5.6L3 4"/></svg></span>, <span class="illustrated">stargazing&nbsp;<svg class="star" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2,1.8 L12.3,7.5 L18.1,8.5 L13.5,11.6 L13.7,17.3 L9.7,13.6 L4.7,16.1 L6.6,10.8 L3.1,7.1 L8.0,6.5 Z"/></svg></span>, <span class="illustrated"><a href="https://beliapp.co/app/sophielii" target="_blank" rel="noopener"><em>Beli</em></a>&nbsp;<svg class="star" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M2 10.8 Q10.3 11.4 18 10.5 C16.5 18.6 4.4 19.8 2 10.8Z"/><path d="M7.6 18.1L12.7 18 M7 10.5C5 8 9.5 7 7.6 4.8L17.5 1.6 M10.6 10.7C8.6 8.5 12.4 7.7 10.9 5L18.4 3.9"/></svg></span>, and&nbsp;<span class="illustrated">calligraphy&nbsp;<svg class="star" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 17.9L4.6 7.8L11.4 4.9L15.5 9.4L12.2 15.5Z M2 17.9L8.1 11.8 M11.4 4.9L14.1 1.9L18.5 6.6L15.5 9.4 M9.1 9.4C6.7 9.7 7.7 13.4 9.8 11.8C10.9 10.8 10.2 9.3 9.1 9.4"/></svg></span></p>
+        <p class="intro intro-lead">I’m a freshman at <a href="https://www.engineering.upenn.edu/" target="_blank" rel="noopener"><em>Penn</em></a> studying CS and design, interested in building products from 0&nbsp;→&nbsp;1</p>
       </div>
       <div class="star-map" role="group" aria-label="Photos of my interests">
         <svg class="star-lines" viewBox="6 0 184 124" aria-hidden="true"><path d="M37,75 Q52,62 66.5,45.5 M85.5,45 Q102,60 115,78.5 M133,79.5 Q145.5,66 159,55.5"/></svg>
-        <button type="button" class="map-star" style="--x:22px;--y:84px" aria-label="Sunsets photo" aria-expanded="false" aria-controls="star-sunsets"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9.4,3.2 L11.6,6.8 L17.2,6.5 L13.5,10.7 L15.5,15.8 L10.5,13.8 L6.4,17.2 L6.7,11.5 L2.2,9.1 L7.3,7.3 Z"/></svg></button>
-        <span class="star-photo" id="star-sunsets"><img alt=""></span>
-        <button type="button" class="map-star" style="--x:70px;--y:36px" aria-label="Stargazing photo" aria-expanded="false" aria-controls="star-stargazing"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2,1.8 L12.3,7.5 L18.1,8.5 L13.5,11.6 L13.7,17.3 L9.7,13.6 L4.7,16.1 L6.6,10.8 L3.1,7.1 L8.0,6.5 Z"/></svg></button>
+        <button type="button" class="map-star" style="--x:22px;--y:84px" aria-label="Stargazing photo" aria-expanded="false" aria-controls="star-stargazing"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9.4,3.2 L11.6,6.8 L17.2,6.5 L13.5,10.7 L15.5,15.8 L10.5,13.8 L6.4,17.2 L6.7,11.5 L2.2,9.1 L7.3,7.3 Z"/></svg></button>
         <span class="star-photo" id="star-stargazing"><img alt=""></span>
+        <button type="button" class="map-star" style="--x:70px;--y:36px" aria-label="Sunsets photo" aria-expanded="false" aria-controls="star-sunsets"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2,1.8 L12.3,7.5 L18.1,8.5 L13.5,11.6 L13.7,17.3 L9.7,13.6 L4.7,16.1 L6.6,10.8 L3.1,7.1 L8.0,6.5 Z"/></svg></button>
+        <span class="star-photo" id="star-sunsets"><img alt=""></span>
         <button type="button" class="map-star" style="--x:118px;--y:88px" aria-label="Food photo" aria-expanded="false" aria-controls="star-food"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.7,2.2 L12.4,7.6 L17.6,8.9 L13.3,11.6 L14.0,17.2 L9.4,13.6 L4.1,15.2 L6.3,10.7 L3.3,6.7 L8.4,6.8 Z"/></svg></button>
         <span class="star-photo" id="star-food"><img alt=""></span>
         <button type="button" class="map-star" style="--x:162px;--y:46px" aria-label="Calligraphy photo" aria-expanded="false" aria-controls="star-calligraphy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9.4,2.7 L11.8,6.7 L17.5,6.8 L13.8,11.0 L15.1,15.9 L10.2,13.7 L5.8,17.1 L6.5,11.6 L2.4,8.4 L7.6,7.3 Z"/></svg></button>
         <span class="star-photo" id="star-calligraphy"><img alt=""></span>
       </div>
+      <p class="intro interests">I love <span class="illustrated">stargazing&nbsp;<svg class="star" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2,1.8 L12.3,7.5 L18.1,8.5 L13.5,11.6 L13.7,17.3 L9.7,13.6 L4.7,16.1 L6.6,10.8 L3.1,7.1 L8.0,6.5 Z"/></svg></span>, <span class="illustrated">sunsets&nbsp;<svg class="star" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M10.2 5.9C15.4 5.5 15.6 13.9 10 14.2C4.4 14.5 4.5 6.5 10.2 5.9Z"/><path d="M9.7 1.1L9.9 3.2 M15 5.1L16.8 3.2 M16.9 9.7L19 9.4 M15.2 14.7L16.7 16.4 M10.4 16.8L10.6 19 M5.2 15L3.5 16.9 M3 10.6L1 10.8 M4.8 5.6L3 4"/></svg></span>, <span class="illustrated"><a href="https://beliapp.co/app/sophielii" target="_blank" rel="noopener"><em>Beli</em></a>&nbsp;<svg class="star" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" d="M2 10.8 Q10.3 11.4 18 10.5 C16.5 18.6 4.4 19.8 2 10.8Z"/><path d="M7.6 18.1L12.7 18 M7 10.5C5 8 9.5 7 7.6 4.8L17.5 1.6 M10.6 10.7C8.6 8.5 12.4 7.7 10.9 5L18.4 3.9"/></svg></span>, <span class="illustrated">calligraphy&nbsp;<svg class="star" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 17.9L4.6 7.8L11.4 4.9L15.5 9.4L12.2 15.5Z M2 17.9L8.1 11.8 M11.4 4.9L14.1 1.9L18.5 6.6L15.5 9.4 M9.1 9.4C6.7 9.7 7.7 13.4 9.8 11.8C10.9 10.8 10.2 9.3 9.1 9.4"/></svg></span>, and all things <span class="illustrated">creative&nbsp;ᝰ</span></p>
     </aside>
     <main class="home">
     <section class="selected" aria-label="Work">
@@ -108,7 +108,7 @@
           </div>
         </a>
         <a class="project" href="/project/the-signal-society" data-tags="projects">
-          <div class="cover signal" data-cursor="Web design + development">
+          <div class="cover signal" data-cursor="Web design / development">
             <img src="/assets/signal-icon.png" alt="">
           </div>
           <div class="project-info">
@@ -180,7 +180,7 @@
           </div>
         </a>
         <a class="project" href="/project/rising-star-fund" data-tags="play">
-          <div class="cover square rsf" data-cursor="Logo + graphic design">
+          <div class="cover square rsf" data-cursor="Logo / graphic design">
             <img class="cover-art" src="/assets/rising-star-fund/star.webp" alt="">
             <div class="preview" aria-hidden="true">
               <div class="preview-strip">
@@ -234,7 +234,7 @@
     </div>
   </footer>
 
-  <!-- project sheet: clicking a card opens its write-up over the page at /project/<name>.
+  <!-- Play sheet: clicking a Play card opens its write-up over the page at /project/<name>.
        Each <template data-project="..."> below is one project's content. -->
   <div class="sheet-backdrop" hidden></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
@@ -246,39 +246,18 @@
     <div class="sheet-body"></div>
   </div>
 
-  <template data-project="the-signal-society">
-    <img class="sheet-icon" src="/assets/signal-icon.png" alt="" width="256" height="256">
-    <h2 id="sheet-title"><button type="button" class="ink" aria-description="Replay lettering" data-ink="the-signal-society" style="--w:14.14;--h:2.94;--up:1.92"><span>The Signal Society</span></button></h2>
-    <a class="sheet-link" href="https://thesign.al" target="_blank" rel="noopener">thesign.al&nbsp;↗</a>
-    <dl class="sheet-facts">
-      <div><dt>Timeline</dt><dd>Dec 2026</dd></div>
-      <div><dt>Role</dt><dd>Developer</dd></div>
-      <div><dt>Skills</dt><dd><ul class="skills"><li>Web design</li><li>Front-end development</li></ul></dd></div>
-      <div><dt>With</dt><dd>Dhruv Gupta</dd></div>
-    </dl>
-    <figure class="case-status">
-      <button class="uc-replay" type="button" aria-label="Replay the Under construction animation">
-        <img class="uc" data-animation="/assets/under-construction-stacked.png" alt="Under construction" width="1431" height="414">
-      </button>
-      <figcaption>Case study coming soon <span aria-hidden="true">→</span></figcaption>
-    </figure>
-  </template>
   <template data-project="penn-spark">
     <img class="sheet-icon spark-sheet-icon" src="/assets/penn-spark/logo.webp" alt="" width="64" height="64">
     <section class="gallery landscape spark-boards" aria-labelledby="sheet-title">
       <div>
-        <div class="gallery-title">
-          <h2 id="sheet-title"><button type="button" class="ink" aria-description="Replay lettering" data-ink="penn-spark" style="--w:8.17;--h:2.61;--up:1.57"><span>Penn Spark</span></button></h2>
-          <a class="gallery-instagram" href="https://www.instagram.com/pennspark/" aria-label="Penn Spark on Instagram" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5.5"/>
-              <circle cx="12" cy="12" r="4.7"/>
-              <circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
-        </div>
+        <h2 id="sheet-title"><button type="button" class="ink" aria-description="Replay lettering" data-ink="penn-spark" style="--w:8.17;--h:2.61;--up:1.57"><span>Penn Spark</span></button></h2>
         <p class="sheet-lede">Social media graphics and branding guidelines I created as marketing chair for Penn Spark, Penn’s premier tech and design club!</p>
+        <a class="sheet-link" href="https://www.instagram.com/pennspark/" aria-label="Instagram for Penn Spark" target="_blank" rel="noopener">Instagram&nbsp;↗</a>
       </div>
+      <dl class="sheet-facts">
+        <div><dt>Timeline</dt><dd>Sep-Dec 2026</dd></div>
+        <div><dt>Skills</dt><dd><ul class="skills"><li>Graphic design</li><li>Branding</li><li>Social media</li></ul></dd></div>
+      </dl>
       <div class="artworks">
         <img class="poster" src="/assets/penn-spark/showcase.webp" data-title="Project showcase" alt="Fall 2026 Penn Spark showcase poster with a terminal listing red and blue team projects">
         <img class="poster" src="/assets/penn-spark/off-menu.jpg" data-title="Speaker event" alt="Speaker event about restaurant startups with Spark, Hack4Impact and Magic">
@@ -290,10 +269,6 @@
         <img src="/assets/penn-spark/elements.jpg" data-title="Design elements" alt="Spark's flame lightbulb logo, gradient stars, arches, waves and geometric shapes on cream">
       </div>
     </section>
-    <dl class="sheet-facts">
-      <div><dt>Timeline</dt><dd>Sep-Dec 2026</dd></div>
-      <div><dt>Skills</dt><dd><ul class="skills"><li>Graphic design</li><li>Branding</li><li>Social media</li></ul></dd></div>
-    </dl>
   </template>
   <template id="gallery-controls">
     <div class="gallery-modes" role="group" aria-label="Gallery view">
@@ -321,18 +296,14 @@
   <template data-project="rising-star-fund">
     <section class="gallery" aria-labelledby="sheet-title">
       <div>
-        <div class="gallery-title">
-          <h2 id="sheet-title"><button type="button" class="ink" aria-description="Replay lettering" data-ink="rising-star-fund" style="--w:12.14;--h:2.22;--up:1.75"><span>Rising Star Fund</span></button></h2>
-          <a class="gallery-instagram" href="https://www.instagram.com/risingstarfund/" aria-label="Rising Star Fund on Instagram" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5.5"/>
-              <circle cx="12" cy="12" r="4.7"/>
-              <circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
-        </div>
-        <p class="sheet-lede">Logo and social media graphics for my high school nonprofit, which supports Title 1 elementary schools</p>
+        <h2 id="sheet-title"><button type="button" class="ink" aria-description="Replay lettering" data-ink="rising-star-fund" style="--w:12.14;--h:2.22;--up:1.75"><span>Rising Star Fund</span></button></h2>
+        <p class="sheet-lede">Logo and social media graphics that I designed for my high school nonprofit, which I founded to support local Title 1 elementary schools.</p>
+        <a class="sheet-link" href="https://www.instagram.com/risingstarfund/" aria-label="Instagram for Rising Star Fund" target="_blank" rel="noopener">Instagram&nbsp;↗</a>
       </div>
+      <dl class="sheet-facts">
+        <div><dt>Timeline</dt><dd>Dec 2023-Aug 2025</dd></div>
+        <div><dt>Skills</dt><dd><ul class="skills"><li>Logo design</li><li>Graphic design</li><li>Social media</li></ul></dd></div>
+      </dl>
       <div class="artworks">
         <img src="/assets/rising-star-fund/camp-1.webp" data-title="Summer camp, day 1" alt="Garfield summer camp opening collage with the eagle mascot, games and outdoor activities">
         <img src="/assets/rising-star-fund/camp-2.webp" data-title="Science experiments" alt="Film strips and snapshots of campers making foam">
@@ -347,10 +318,6 @@
         <img src="/assets/rising-star-fund/christmas.webp" data-title="Christmas logo variation" alt="Red shooting star with Santa, holly and an ornament">
       </div>
     </section>
-    <dl class="sheet-facts">
-      <div><dt>Timeline</dt><dd>Dec 2023-Aug 2025</dd></div>
-      <div><dt>Skills</dt><dd><ul class="skills"><li>Logo design</li><li>Graphic design</li><li>Social media</li></ul></dd></div>
-    </dl>
   </template>
   <script src="/assets/js/ink.js" defer></script>
   <script src="/assets/js/site.js" defer></script>

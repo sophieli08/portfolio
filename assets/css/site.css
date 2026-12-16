@@ -259,42 +259,6 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   header { padding-left: 16px; padding-right: 16px; }
 }
 
-/* ---------- play: under construction for now ---------- */
-/* the animated lettering, centered between the header and footer */
-main.construction {
-  min-height: 0;
-  padding: 40px 0;             /* no side margin: the flourish runs off the left edge */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
-/* a fixed px width (not just 100%) so browser zoom scales the lettering like everything else;
-   capped at the window width so it still fits on smaller screens */
-.construction picture { display: block; width: min(100%, 1440px); }
-.construction img { width: 100%; height: auto; display: block; }
-.replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: var(--text);
-  font-style: italic;
-  text-transform: lowercase;
-  color: var(--blue);
-  background: none;
-  border: none;
-  padding: 6px 12px;
-  cursor: pointer;
-  transition: color 0.2s, opacity 0.2s ease, visibility 0.2s;
-}
-.replay:hover { color: var(--blue-deep); }
-/* hidden (but keeping its space) until the first play of the lettering finishes */
-.replay.waiting { opacity: 0; visibility: hidden; }
-.replay svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.replay.spin svg { animation: spin 0.5s ease; }
-@keyframes spin { to { transform: rotate(-360deg); } }
-
 /* cursor label: over a project the dot becomes a little pill that says what clicking does */
 .cursor-label-clip {
   display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
@@ -336,8 +300,6 @@ main.construction {
 
 .side .intro { max-width: none; }
 .side .intro-lead { white-space: normal; }  /* wrap inside the sidebar instead of spilling into the cards */
-.split main.construction { padding: 36px 0 0; min-height: 0; justify-content: flex-start; align-items: stretch; }  /* the lettering starts at the top, level with the cards on work */
-.split main.construction .replay { align-self: center; }
 .side .intro-wrap { display: flex; flex-direction: column; gap: 22px; }  /* same space between the two lines as above the nav */
 .side .intro + .intro { margin-top: 0; }
 
@@ -485,14 +447,6 @@ body.sheet-open { overflow: hidden; }
 }
 .sheet-facts dt { color: var(--blue); margin-bottom: 8px; }
 .sheet-facts dd { margin: 0; color: var(--blue-deep); }
-.case-status { text-align: center; }
-.case-status figcaption { margin-top: 16px; font-style: italic; color: var(--blue); }
-.uc-replay {
-  display: block; width: 70%; margin-inline: auto; padding: 0;
-  border: 0; background: none; cursor: pointer;
-}
-.uc-replay:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; }
-.uc-replay .uc { display: block; width: 100%; height: auto; }
 @media (max-width: 640px) {
   .sheet { top: 24px; width: 100%; }
   .sheet-body { padding-top: 40px; }
@@ -646,17 +600,15 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   margin: 0 0 48px; user-select: none; -webkit-user-select: none;
 }
 .gallery h2 { margin: 0; }
-.gallery-title { display: flex; align-items: center; }
-.gallery-instagram {
-  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
-  color: var(--blue-deep); border-radius: var(--radius);
+.gallery .sheet-facts + .gallery-modes { grid-area: 1 / 2; }
+.gallery .sheet-facts {
+  grid-column: 1 / -1; margin: 20px 0 0; text-align: left;
 }
-.gallery-instagram svg { stroke-width: 2; }
-.gallery-instagram:focus-visible { outline: 2px solid currentColor; }
-.gallery-title:not(:has(.written, .typed)) .gallery-instagram { visibility: hidden; opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .gallery-instagram { transition: opacity .2s ease; }
+.gallery .sheet-lede + .sheet-link { margin-top: 4px; }
+.gallery .sheet-link {
+  display: inline-flex; align-items: center; min-height: 44px; margin: 0;
 }
+.gallery .sheet-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .gallery button {
   font: inherit; color: inherit; border: none; background: transparent;
   border-radius: var(--radius); cursor: pointer;
@@ -748,11 +700,11 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 @media (max-width: 690px) {
   .gallery { grid-template-columns: 1fr; text-align: center; row-gap: 6px; }
-  .gallery-title { justify-content: center; }
   .gallery[data-view="layered"] .artworks { height: min(100vw, 52svh); margin: 28px 0; width: 94%; }
   .gallery.landscape[data-view="layered"] .artworks { height: 56vw; width: 94%; }
   .gallery-nav { gap: 6px; }
-  .gallery + .sheet-facts { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .gallery .sheet-facts + .gallery-modes { grid-area: auto; }
+  .gallery .sheet-facts { grid-template-columns: 1fr 1fr; gap: 20px; margin: 12px 0; }
   [data-view="index"] .artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin-top: 18px; }
   .landscape[data-view="index"] .artworks { grid-template-columns: 1fr; }
 }
@@ -839,14 +791,14 @@ button.ink:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 
 .gallery .sheet-lede { max-width: 25em; margin: 8px 0 0; text-wrap: balance; }
 @media (max-width: 690px) { .gallery .sheet-lede { margin-inline: auto; } }
 
-/* Project footers scroll with the content, including on short sheets. */
-.sheet .sheet-body {
-  display: flex; flex-direction: column;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.sheet .sheet-body > * { flex: none; }
-.sheet .sheet-body > .sheet-link { align-self: start; }
-.sheet footer { margin-top: auto; padding: 24px 0; }
 @media (max-width: 940px) {
-  :is(.sheet, .dc-layout + footer) .credit { display: flex; grid-column: 1 / -1; order: 1; }
+  .dc-layout + footer .credit { display: flex; grid-column: 1 / -1; order: 1; }
 }
+
+/* Keep the homepage in its final layout while the signature draws. */
+html.autograph { overflow: hidden; }
+.autograph .masthead { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.autograph :is(.filters, .intro-wrap, .interests, .star-map, main.home, body > footer) { opacity: 0; }
+.autograph .name-replay { visibility: hidden; position: relative; z-index: 18; transform-origin: top left; }
+.autograph.show-ink .name-replay { visibility: visible; }
+.autograph #pen path, .autograph .name-settle { animation-play-state: paused; }

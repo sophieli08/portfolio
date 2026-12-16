@@ -54,8 +54,8 @@
     });
   }
 
-  // Before and after: once the panel is well in view, the final slides out from behind the original
-  study.querySelectorAll('.dc-pair').forEach((panel) => {
+  // Reveal each comparison and the identity heading once as it enters view.
+  study.querySelectorAll('.dc-pair, .dc-identity-title').forEach((panel) => {
     panel.classList.add('ready');  // holds the first frame
     const arrived = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;

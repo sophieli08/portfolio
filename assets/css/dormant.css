@@ -67,16 +67,13 @@
 
 /* The title waits for its lettering, keeping its place, instead of showing the typed word first. Screen readers still get
    the word. It shows if the lettering can't load (.typed), without JavaScript, or after 6 seconds as a last resort. */
-.dormant-case h1 .ink:not(.typed) { width: calc(var(--w) * var(--ink) * 1.06); height: calc(var(--h) * var(--ink)); vertical-align: top; }
-.dormant-case h1 .ink:not(.inked, .typed) > span { animation: title-typed 0.01s 6s both; }
+.dc-hero h1 .ink:not(.typed) { --ink: clamp(21px, 6.3vw, 30px); width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink)); vertical-align: top; }
+.dc-hero h1 .ink:not(.inked, .typed) > span { animation: title-typed 0.01s 6s both; }
 @keyframes title-typed { from { opacity: 0; } to { opacity: 1; } }
-@media (scripting: none) { .dormant-case h1 .ink > span { animation: none !important; } }
+@media (scripting: none) { .dc-hero h1 .ink > span { animation: none !important; } }
 
-/* A shallow tilt levels the lettering without squeezing the final strokes together. */
-.dormant-case h1 .ink canvas {
-  transform-origin: 0 88%;
-  transform: perspective(calc(var(--w) * var(--ink) * 5.75)) rotateY(15deg) scaleX(1.15);
-}
+/* Level the handwritten baseline as a single piece, preserving the original proportions. */
+.dc-hero h1 .ink canvas { transform: rotate(1deg); }
 .dc-hero .sheet-lede { font-style: italic; }
 
 img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
@@ -254,10 +251,19 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-boot .trace { fill: none; stroke: var(--moon); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24 76; opacity: 0; }
 .dc-boot .clip { overflow: hidden; }
 .dc-boot .word { display: block; font: 800 58px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -2px; }
-/* The logo on its own, beside the words about it */
-.dc-beside { display: grid; grid-template-columns: minmax(0, 66ch) auto; align-items: center; justify-content: space-between; gap: 32px; max-width: none; }
-.dc-logo { --ink: #183c30; display: flex; align-items: center; color: var(--ink); }
-.dc-logo .mark { width: 40px; height: 40px; flex: none; }
+/* Reserve the final width so the words never rewrap during the entrance. */
+.dc-identity-title {
+  --house: clamp(54px, 8vw, 72px);
+  --space: clamp(12px, 2vw, 18px);
+  display: flex; align-items: center; gap: var(--space);
+  padding-block: 4px; margin-bottom: 14px; overflow: clip;
+}
+.dc-logo { --ink: #183c30; display: flex; color: var(--ink); }
+.dc-logo .mark { width: var(--house); height: var(--house); flex: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .dc-identity-title.ready > * { transform: translateX(calc(-1 * (var(--house) + var(--space)))); }
+  .dc-identity-title.ready.go > * { transform: none; transition: transform .72s cubic-bezier(.22,.72,.24,1); }
+}
 .dc-logo .house { fill: var(--ink); }
 .dc-logo .win { fill: #536f40; }
 .dc-logo :is(.moon, .sill) { fill: #fff; }
@@ -300,8 +306,6 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dc-lost ul { gap: 8px; }
   .dc-lost li { font-size: 14px; line-height: 19px; }
   .dc-boot .lock { scale: .85; }
-  .dc-beside { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .dc-logo { order: -1; }
 }
 
 @media (prefers-reduced-motion: no-preference) { html:has(.dormant-case) { scroll-behavior: smooth; } }
@@ -334,8 +338,14 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 
 /* Keep the last link clear of the fixed back-to-top button. */
 @media (min-width: 641px) {
-  .dc-layout + footer { padding-right: calc(76px + env(safe-area-inset-right)); }
+  .dc-layout:has(.dc-top) + footer { padding-right: calc(76px + env(safe-area-inset-right)); }
 }
 @media (max-width: 359px) {
-  .dc-layout + footer .socials { gap: 0; }
+  .dc-layout:has(.dc-top) + footer .socials { gap: 0; }
 }
+
+/* Signal shares the case-study layout, with a longer handwritten title. */
+.signal-layout { flex: 1; }
+.signal-case h1 .ink { --ink: clamp(18px, 6vw, 28px); }
+.signal-case h1 { margin-bottom: 8px; }
+.signal-case .sheet-facts { margin-bottom: clamp(28px, 4vw, 44px); }

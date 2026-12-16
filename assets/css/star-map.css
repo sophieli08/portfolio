@@ -1,20 +1,22 @@
 .intro .illustrated { white-space: nowrap; }
 
-/* The last item in the sidebar, with room beside the stars for one photo. */
+/* Above the interests, with room beside the stars for one photo. */
 .star-map {
   position: relative; height: 124px; flex: none;
   --frame: min(124px, 100% - 200px);
 }
 @media (min-width: 941px) {
-  .side { min-height: 100svh; padding-bottom: 12px; }
-  .star-map { order: 2; margin-top: auto; height: 160px; --offset: 28px; }
+  .side { min-height: 100svh; padding-bottom: 28px; }
+  .interests { order: 3; margin-top: -12px; }
+  .star-map { order: 2; margin-top: auto; height: 146px; --offset: 18px; }
 }
-@media (min-width: 941px) and (max-height: 570px) {
+@media (min-width: 941px) and (max-height: 640px) {
   .side { position: static; gap: 14px; } /* let short windows scroll to the stars */
   .star-map { height: 124px; --offset: 0px; --frame: 96px; }
 }
 @media (max-width: 940px) {
-  .star-map { margin: 0 var(--gutter) 26px; --frame: min(96px, 100% - 200px); }
+  .star-map { margin: 0 var(--gutter) 8px; --frame: min(96px, 100% - 200px); }
+  .interests { margin: 0 var(--gutter) 28px; }
   .side .intro-wrap { padding-bottom: 10px; }
 }
 .star-lines {

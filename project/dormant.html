@@ -30,7 +30,7 @@
 <body>
   <div class="dc-layout" id="top" tabindex="-1">
     <div class="dc-side">
-      <a class="dc-home-link" href="/"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4"/></svg>Back to home</a>
+      <a class="dc-home-link" href="/"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4"/></svg>Home</a>
       <nav class="dc-rail" aria-label="Dormant sections">
         <ul>
           <li><a href="#dc-overview"><span>Overview</span></a></li>
@@ -46,7 +46,6 @@
         <button type="button" class="dc-stage dc-boot" aria-label="Replay the Dormant opening animation">
           <span class="lock"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="boot-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><path class="trace" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z" pathLength="100"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#boot-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg><span class="clip"><span class="word" aria-hidden="true">dormant</span></span></span>
         </button>
-          <figcaption>Opening animation</figcaption>
         </figure>
         <h1 id="sheet-title"><button type="button" class="ink" aria-description="Replay lettering" data-ink="dormant" style="--w:5.91;--h:1.95;--up:1.77"><span>Dormant</span></button></h1>
         <p class="sheet-lede">A more social way to study on campus</p>
@@ -168,71 +167,7 @@
           <h3 id="dc-decisions-title">Design decisions</h3>
           <section class="dc-part">
             <div class="dc-copy">
-              <p class="dc-label"><span class="dc-num">01</span> <span aria-hidden="true">/</span> Sessions</p>
-              <h4>A month isn’t just a longer week</h4>
-              <p>The original Week, Month and All views used the same bar chart. That worked for comparing days in a week. For a month, I wanted to see which days I studied and be able to look back at one of them.</p>
-            </div>
-            <figure class="dc-panel">
-            <figcaption><span class="dc-caption">Sessions</span> <span>Month view</span></figcaption>
-            <div class="dc-stage dc-pair dc-phones" role="group" aria-label="Sessions design iteration">
-            <figure>
-              <img src="/assets/dormant/sessions-initial.webp" width="600" height="1170" loading="lazy" alt="Week, Month and All share a range selector above an hours chart.">
-              <figcaption>Original</figcaption>
-            </figure>
-            <figure>
-              <img src="/assets/dormant/sessions-month.webp" width="600" height="1170" loading="lazy" alt="A calendar uses shaded days to show study time. This showcase screen uses sample sessions.">
-              <figcaption>Final</figcaption>
-            </figure>
-            </div>
-            </figure>
-            <dl class="dc-times">
-              <div><dt class="sheet-subhead">Week</dt><dd>A daily bar chart compares time with the same point last week.</dd></div>
-              <div><dt class="sheet-subhead">Month</dt><dd>I replaced the repeated graph with a GitHub-inspired calendar of shaded days. Tapping a day reveals where I studied and the topics and durations of its sessions.</dd></div>
-              <div><dt class="sheet-subhead">All</dt><dd>Totals, streaks, session lengths, favorite spot and topics come together in one view.</dd></div>
-            </dl>
-          </section>
-          <section class="dc-part">
-            <div class="dc-copy">
-              <p class="dc-label"><span class="dc-num">02</span> <span aria-hidden="true">/</span> Onboarding</p>
-              <h4>I added onboarding for new users</h4>
-            </div>
-            <div class="dc-lost">
-              <p>A new user told me they <span>didn’t know where to:</span></p>
-              <ul>
-                <li><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="39" cy="20" rx="9.500" ry="10.500"/><path d="M20.500 52C21.500 41 29 35.500 39 35.500S56.500 41 57.500 52q.2 2.500-2.300 2.500H22.800q-2.500 0-2.300-2.500Z"/><path d="M14 22v14M7 29h14"/></svg>Add friends</li>
-                <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40.500 53.800A24 24 0 1 1 54 37"/><ellipse cx="31" cy="26" rx="6.800" ry="7.600"/><path d="M17 46.500c2.500-6 7.500-8.800 14-8.800 3.700 0 6.900.9 9.400 2.600"/><circle class="chip" cx="50" cy="49" r="9.500"/><path class="lens" d="M45.500 46.800h2l1-1.600h3l1 1.600h2v5.800h-9Z"/></svg>Set a profile photo</li>
-                <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 31V18a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v13"/><path d="M15 30.500V29a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v1.500V29a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v1.500"/><path d="M6 53V38.500a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8V53M6 47.500h52"/></svg>Add a college house</li>
-              </ul>
-            </div>
-            <div class="dc-copy">
-              <p>At first, Dormant had no onboarding. I moved those decisions into the first visit. Students can choose a photo or skip it, add an optional college house, and learn why Dormant asks for location and camera access. A short tour introduces locking in, finding spots and studying with friends.</p>
-            </div>
-            <figure class="dc-panel">
-            <figcaption><span class="dc-caption">Onboarding</span> <span>First visit</span></figcaption>
-            <div class="dc-stage dc-phones dc-steps" role="group" aria-label="Four steps from the onboarding flow">
-            <figure>
-              <img src="/assets/dormant/onboarding-welcome.webp" width="600" height="1170" loading="lazy" alt="The Welcome step says what Dormant is for and that setup takes a minute, with a Get started button.">
-              <figcaption>Welcome</figcaption>
-            </figure>
-            <figure>
-              <img src="/assets/dormant/onboarding-profile.webp" width="600" height="1170" loading="lazy" alt="The Add a profile photo step shows Sophie’s chosen photo, says friends see it when you’re locked in, and offers Continue and Change photo.">
-              <figcaption>Profile photo</figcaption>
-            </figure>
-            <figure>
-              <img src="/assets/dormant/onboarding-house.webp" width="600" height="1170" loading="lazy" alt="The Where do you live? step lists first-year college houses with Hill College House selected, and offers Continue and Not now.">
-              <figcaption>College house</figcaption>
-            </figure>
-            <figure>
-              <img src="/assets/dormant/onboarding-find.webp" width="600" height="1170" loading="lazy" alt="The Find your friends step explains adding friends by username or invite link, and offers Find friends and Start studying.">
-              <figcaption>Find friends</figcaption>
-            </figure>
-            </div>
-            </figure>
-            <div class="dc-copy"><p>The last step now offers two choices, “Find friends” and “Start studying.” Someone who came to study can get straight to Home. Someone looking for a friend has a place to start.</p></div>
-          </section>
-          <section class="dc-part">
-            <div class="dc-copy">
-              <p class="dc-label"><span class="dc-num">03</span> <span aria-hidden="true">/</span> Places</p>
+              <p class="dc-label"><span class="dc-num">01</span> <span aria-hidden="true">/</span> Places</p>
               <h4>I couldn’t list every place people study on campus</h4>
               <p>Originally, students chose where they were studying. I made setup location-based and added more study places. Dormant can suggest the building, but it cannot know which room someone is in, so it asks them to choose when there are multiple spots inside.</p>
             </div>
@@ -265,16 +200,80 @@
             </div>
             </figure>
           </section>
+          <section class="dc-part">
+            <div class="dc-copy">
+              <p class="dc-label"><span class="dc-num">02</span> <span aria-hidden="true">/</span> Onboarding</p>
+              <h4>I added onboarding for new users</h4>
+            </div>
+            <div class="dc-lost">
+              <p>A new user told me they <span>didn’t know where to:</span></p>
+              <ul>
+                <li><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="39" cy="20" rx="9.500" ry="10.500"/><path d="M20.500 52C21.500 41 29 35.500 39 35.500S56.500 41 57.500 52q.2 2.500-2.300 2.500H22.800q-2.500 0-2.300-2.500Z"/><path d="M14 22v14M7 29h14"/></svg>Add friends</li>
+                <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40.500 53.800A24 24 0 1 1 54 37"/><ellipse cx="31" cy="26" rx="6.800" ry="7.600"/><path d="M17 46.500c2.500-6 7.500-8.800 14-8.800 3.700 0 6.900.9 9.400 2.600"/><circle class="chip" cx="50" cy="49" r="9.500"/><path class="lens" d="M45.500 46.800h2l1-1.600h3l1 1.600h2v5.800h-9Z"/></svg>Set a profile photo</li>
+                <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 31V18a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v13"/><path d="M15 30.500V29a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v1.500V29a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v1.500"/><path d="M6 53V38.500a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8V53M6 47.500h52"/></svg>Add a college house</li>
+              </ul>
+            </div>
+            <div class="dc-copy">
+              <p>At first, Dormant had no onboarding. I moved those decisions into the first visit. Students can choose a photo or skip it, add an optional college house, and learn why Dormant asks for location and camera access. A short tour introduces locking in, finding spots and studying with friends.</p>
+            </div>
+            <figure class="dc-panel">
+            <figcaption><span class="dc-caption">Onboarding</span></figcaption>
+            <div class="dc-stage dc-phones dc-steps" role="group" aria-label="Four steps from the onboarding flow">
+            <figure>
+              <img src="/assets/dormant/onboarding-welcome.webp" width="600" height="1170" loading="lazy" alt="The Welcome step says what Dormant is for and that setup takes a minute, with a Get started button.">
+              <figcaption>Welcome</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/dormant/onboarding-profile.webp" width="600" height="1170" loading="lazy" alt="The Add a profile photo step shows Sophie’s chosen photo, says friends see it when you’re locked in, and offers Continue and Change photo.">
+              <figcaption>Profile photo</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/dormant/onboarding-house.webp" width="600" height="1170" loading="lazy" alt="The Where do you live? step lists first-year college houses with Hill College House selected, and offers Continue and Not now.">
+              <figcaption>College house</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/dormant/onboarding-find.webp" width="600" height="1170" loading="lazy" alt="The Find your friends step explains adding friends by username or invite link, and offers Find friends and Start studying.">
+              <figcaption>Find friends</figcaption>
+            </figure>
+            </div>
+            </figure>
+            <div class="dc-copy"><p>The last step now offers two choices, “Find friends” and “Start studying.” Someone who came to study can get straight to Home. Someone looking for a friend has a place to start.</p></div>
+          </section>
+          <section class="dc-part">
+            <div class="dc-copy">
+              <p class="dc-label"><span class="dc-num">03</span> <span aria-hidden="true">/</span> Sessions</p>
+              <h4>A month isn’t just a longer week</h4>
+              <p>The original Week, Month and All views used the same bar chart. That worked for comparing days in a week. For a month, I wanted to see which days I studied and be able to look back at one of them.</p>
+            </div>
+            <figure class="dc-panel">
+            <figcaption><span class="dc-caption">Sessions</span> <span>Month view</span></figcaption>
+            <div class="dc-stage dc-pair dc-phones" role="group" aria-label="Sessions design iteration">
+            <figure>
+              <img src="/assets/dormant/sessions-initial.webp" width="600" height="1170" loading="lazy" alt="Week, Month and All share a range selector above an hours chart.">
+              <figcaption>Original</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/dormant/sessions-month.webp" width="600" height="1170" loading="lazy" alt="A calendar uses shaded days to show study time. This showcase screen uses sample sessions.">
+              <figcaption>Final</figcaption>
+            </figure>
+            </div>
+            </figure>
+            <dl class="dc-times">
+              <div><dt class="sheet-subhead">Week</dt><dd>A daily bar chart compares time with the same point last week.</dd></div>
+              <div><dt class="sheet-subhead">Month</dt><dd>I replaced the repeated graph with a GitHub-inspired calendar of shaded days. Tapping a day reveals where I studied and the topics and durations of its sessions.</dd></div>
+              <div><dt class="sheet-subhead">All</dt><dd>Totals, streaks, session lengths, favorite spot and topics come together in one view.</dd></div>
+            </dl>
+          </section>
         </section>
 
         <section class="dc-part dc-identity">
-          <div class="dc-copy dc-beside">
-            <div>
+          <div class="dc-copy">
+            <div class="dc-identity-title">
+              <div class="dc-logo" role="img" aria-label="The Dormant logo: a house with a moon in its arched window, above a windowsill"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="logo-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#logo-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg></div>
               <h3>A more playful identity</h3>
-              <p>I kept Ryan’s original idea of green, but shifted his creamier palette to light green throughout and replaced the graduation cap logo with a house and windowsill. The mark plays on “dorm” in Dormant and the idea of night.</p>
-              <p>I also added GitHub-inspired badges to encourage people to explore the app and collect achievements.</p>
             </div>
-            <div class="dc-logo" role="img" aria-label="The Dormant logo: a house with a moon in its arched window, above a windowsill"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="logo-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#logo-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg></div>
+            <p>I kept Ryan’s original idea of green, but shifted his creamier palette to light green throughout and replaced the graduation cap logo with a house and windowsill. The mark plays on “dorm” in Dormant and the idea of night.</p>
+            <p>I also added GitHub-inspired badges to encourage people to explore the app and collect achievements.</p>
           </div>
           <figure class="dc-panel dc-player">
             <figcaption><span class="dc-caption">Profile</span> <span>Campus explorer</span><span class="dc-sr" id="dc-badges-description">. The profile badge grid opens the Campus explorer badge and its collection goal.</span></figcaption>

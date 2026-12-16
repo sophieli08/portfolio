@@ -16,7 +16,18 @@ const ink = (() => {
       const canvas = document.createElement('canvas');
       canvas.width = img.width; canvas.height = img.height;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(img, 0, 0);
+      if (name === 'dormant' && img.width === 378) {
+        // Move the a five source pixels toward the n, stretching only the joins.
+        // Remap coverage, timing and ink together so the pen follows the lettering.
+        const stops = [[0, 0], [202, 202], [212, 217], [250, 255], [268, 268], [img.width, img.width]];
+        for (let i = 1; i < stops.length; i++) {
+          const [x, left] = stops[i - 1];
+          const [end, right] = stops[i];
+          ctx.drawImage(img, x, 0, end - x, img.height, left, 0, right - left, img.height);
+        }
+      } else {
+        ctx.drawImage(img, 0, 0);
+      }
       return ctx.getImageData(0, 0, img.width, img.height);
     })().catch(error => { delete loading[name]; throw error; });
   }
@@ -78,5 +89,5 @@ const ink = (() => {
   return { write };
 })();
 
-// The Dormant case study has its title in the page; the other projects' titles are written as their sheet opens (site.js)
+// Standalone titles write on load. Play titles write when their sheet opens (site.js).
 document.querySelectorAll('h1 .ink').forEach(el => ink.write(el, 200));

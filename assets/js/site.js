@@ -100,48 +100,31 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     requestAnimationFrame(frame);
   }
 
-  // Collage previews uncover the artwork after the intro. Piano keeps its Exploration label.
-  let previewing = null;
-  document.querySelectorAll('.cover:has(.preview)').forEach(cover => {
-    let timer;
-    cover.addEventListener('mouseenter', () => {
-      if (reduceMotion) return;
-      timer = setTimeout(() => {
-        previewing = cover;
-        if (target === cover) {
-          target = null;
-          link = true;
-          textStale = true;
-          wake();
-        }
-      }, 900);
-    });
-    cover.addEventListener('mouseleave', () => {
-      clearTimeout(timer);
-      previewing = null;
-    });
-  });
+  // Preview animations don't control the label. Keep it until the pointer leaves the cover.
+  function track(element) {
+    target = document.body.classList.contains('dragging') ? null : element?.closest('[data-cursor]');
+    link = !target && !!element?.closest('a, button, .burrito');
+    textStale = true;
+  }
 
   addEventListener('mousemove', e => {
     pressed = (e.buttons & 1) !== 0;
     mouseX = e.clientX;
     mouseY = e.clientY;
-    // only things with data-cursor="..." change the dot: it turns into a pill with that text
-    // (the project cards). Links and buttons no longer snap a box around themselves; the dot just
-    // keeps following the pointer like a regular cursor
-    target = document.body.classList.contains('dragging') ? null : e.target.closest('[data-cursor]');
-    if (target === previewing) target = null;
-    // over something clickable the dot grows a little instead of turning into the text bar, so a
-    // link reads as "click" rather than "select"
-    link = !target && !!e.target.closest('a, button, .burrito');
-    textStale = true;
+    track(e.target);
     if (!dot.classList.contains('visible')) {
       cur.cx = mouseX; cur.cy = mouseY;
       dot.classList.add('visible');
     }
     wake();
   }, { passive: true });
-  const moved = () => { textStale = true; wake(); };  // the page moved under a still pointer
+  // Scrolling can move a new cover under a stationary pointer without firing mousemove.
+  let retarget = false;
+  const moved = () => {
+    if (!dot.classList.contains('visible')) return;
+    retarget = true;
+    wake();
+  };
   addEventListener('scroll', moved, { passive: true, capture: true });
   addEventListener('resize', moved);
   document.addEventListener('mouseleave', () => dot.classList.remove('visible'));
@@ -154,10 +137,14 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const dt = Math.min(now - last, 100) / (1000 / 60);
     last = now;
     const step = base => 1 - Math.pow(1 - base, dt);
+    if (retarget) {
+      retarget = false;
+      track(document.elementFromPoint(mouseX, mouseY));
+    }
     let goal;
     const label = target && target.dataset.cursor;
     const arrow = !!label && !!target.closest('a[target="_blank"]');
-    const rightEdge = arrow ? document.documentElement.clientWidth - 12 : Infinity;
+    const rightEdge = label ? document.documentElement.clientWidth - 12 : Infinity;
     if (label) {
       // a pill with the label, following the pointer like the free dot
       if (label !== shown.label || arrow !== shown.arrow) {
@@ -196,7 +183,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       goal.h *= scale;
       goal.r *= scale;
     }
-    if (arrow) goal.cx = Math.min(goal.cx, rightEdge - goal.w / 2);
+    if (label) goal.cx = Math.min(goal.cx, rightEdge - goal.w / 2);
     // the label pill grows and shrinks a little slower, so the words unfold instead of popping
     const growing = label || pillOut;
     const move = step(target && !label ? SNAP : FOLLOW), morph = step(growing ? PILL : SNAP);
@@ -215,7 +202,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (label || pillOut) {
       const t = Math.max(0, Math.min(1, (cur.w - DOT) / (pillWidth - DOT)));
       cur.cx = mouseX - (DOT / 2 + 9 * t) + cur.w / 2;  // the dot's own left edge, easing out to the little square
-      if (arrow) cur.cx = Math.min(cur.cx, rightEdge - cur.w / 2);
+      if (label) cur.cx = Math.min(cur.cx, rightEdge - cur.w / 2);
       cur.cy = mouseY;
     }
     const x = cur.cx - cur.w / 2, y = cur.cy - cur.h / 2;
@@ -386,51 +373,17 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 })();
 
 
-// Project sheet: clicking a card opens its write-up over the page at its own address
+// Play sheet: clicking a card opens its write-up over the page at its own address
 // (/project/penn-spark), so it can be linked to directly; back, esc, the x, or clicking outside close it
 (() => {
   const sheet = document.querySelector('.sheet');
   if (!sheet) return;
   const backdrop = document.querySelector('.sheet-backdrop');
   const body = sheet.querySelector('.sheet-body');
-  // Move the live footer with its clock and blanket listener into the open sheet.
-  // Reserve its space so closing the sheet restores the homepage scroll position.
-  const footer = document.querySelector('body > footer');
-  const space = document.createElement('div');
   const closeBtn = sheet.querySelector('.sheet-close');
   const baseTitle = document.title;
   const slugOf = path => (path.match(/^\/project\/([\w-]+)\/?$/) || [])[1];
   let openSlug = null, hideTimer;
-
-  // Each play needs a fresh URL to restart the one-shot PNG. Download it only on first use.
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let ucBlob;
-  function setupConstruction(button) {
-    const img = button.querySelector('.uc');
-    const still = '/assets/under-construction-still.png';
-    async function play() {
-      try {
-        ucBlob ??= fetch(img.dataset.animation).then(response => {
-          if (!response.ok) throw new Error('Animation unavailable');
-          return response.blob();
-        });
-        const blob = await ucBlob;
-        if (!button.isConnected) return;
-        if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
-        img.src = URL.createObjectURL(blob);
-      } catch {
-        ucBlob = null;
-        img.src = still;
-      }
-    }
-    button.onclick = play;
-    if (reduced.matches) img.src = still;
-    else play();
-  }
-
-  function releaseConstruction() {
-    body.querySelectorAll('.uc[src^="blob:"]').forEach(img => URL.revokeObjectURL(img.src));
-  }
 
   function setupGallery(gallery) {
     const deck = gallery.querySelector('.artworks');
@@ -584,19 +537,15 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const tpl = document.querySelector(`template[data-project="${slug}"]`);
     if (!tpl) return false;
     clearTimeout(hideTimer);
-    if (!space.isConnected) {
-      space.style.height = footer.offsetHeight + 'px';
-      footer.replaceWith(space);
-    }
-    releaseConstruction();
-    body.replaceChildren(tpl.content.cloneNode(true), footer);
+    body.replaceChildren(tpl.content.cloneNode(true));
     body.scrollTop = 0;
-    body.querySelectorAll('.uc-replay').forEach(setupConstruction);
     const gallery = body.querySelector('.gallery');
     handleGalleryKey = gallery ? setupGallery(gallery) : null;
     body.querySelectorAll('h2 .ink').forEach(title => ink.write(title, animate ? 250 : 0));
     document.title = tpl.content.querySelector('h2').textContent.trim() + ' / ' + baseTitle;
     sheet.hidden = backdrop.hidden = false;
+    document.querySelector('.split').inert = true;
+    document.querySelector('footer').inert = true;
     document.body.classList.add('sheet-open');
     if (!animate) sheet.style.transition = backdrop.style.transition = 'none';
     sheet.offsetWidth;  // start from the closed state so it slides in
@@ -612,12 +561,12 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     openSlug = null;
     handleGalleryKey = null;
     sheet.classList.remove('open'); backdrop.classList.remove('open');
-    space.replaceWith(footer);
+    document.querySelector('.split').inert = false;
+    document.querySelector('footer').inert = false;
     document.body.classList.remove('sheet-open');
     document.title = baseTitle;
     hideTimer = setTimeout(() => {
       sheet.hidden = backdrop.hidden = true;
-      releaseConstruction();
       body.replaceChildren();
     }, 500);
     opener?.focus({ preventScroll: true });
@@ -629,7 +578,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     history.replaceState(null, '', '/');
     hide();
   }
-  document.querySelectorAll('a.project[href^="/project/"]').forEach(card => card.addEventListener('click', e => {
+  document.querySelectorAll('a.project[data-tags~="play"][href^="/project/"]').forEach(card => card.addEventListener('click', e => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const slug = slugOf(card.pathname);
     if (!slug || !show(slug)) return;
