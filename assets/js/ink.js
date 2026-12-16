@@ -54,7 +54,11 @@ const ink = (() => {
     try { state = await prepare(el); } catch { el.classList.add('typed'); return; }
     if (el.inkRun !== run) return;  // started again while loading
     cancelAnimationFrame(state.frame);
-    if (reduced.matches) return state.draw(255 + SOFT);
+    if (reduced.matches) {
+      state.draw(255 + SOFT);
+      el.classList.add('written');
+      return;
+    }
     state.draw(0);
     const ms = 450 + 85 * parseFloat(el.style.getPropertyValue('--w'));  // longer titles take longer
     let start;
@@ -63,6 +67,7 @@ const ink = (() => {
       const t = Math.min(Math.max((now - start) / ms, 0), 1);
       state.draw((255 + SOFT) * (t < .5 ? t * (1.5 - t) : 1 - (1 - t) * (.5 + t)));  // ease a little at both ends
       if (t < 1) state.frame = requestAnimationFrame(step);
+      else el.classList.add('written');
     });
   }
   return { write };

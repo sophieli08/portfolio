@@ -415,7 +415,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
   function setupGallery(gallery) {
     const deck = gallery.querySelector('.artworks');
-    const fullSize = gallery.querySelector('.sheet-link');
     const controls = document.querySelector('#gallery-controls').content.cloneNode(true);
     const modes = controls.querySelector('.gallery-modes');
     const nav = controls.querySelector('.gallery-nav');
@@ -459,7 +458,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         else card.setAttribute('aria-label', card.firstChild.alt + '. Show next design');
       });
       const image = cards[current].firstChild;
-      if (fullSize) fullSize.href = image.src;
       nav.querySelector('em').textContent = image.dataset.title;
       nav.querySelector('span').textContent = (current + 1) + ' / ' + cards.length;
     }

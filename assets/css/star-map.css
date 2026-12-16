@@ -1,3 +1,5 @@
+.intro .illustrated { white-space: nowrap; }
+
 /* The last item in the sidebar, with room beside the stars for one photo. */
 .star-map {
   position: relative; height: 124px; flex: none;

@@ -645,8 +645,17 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   margin: 0 0 48px; user-select: none; -webkit-user-select: none;
 }
 .gallery h2 { margin: 0; }
-.spark-boards h2 { display: flex; align-items: center; gap: 12px; }
-.spark-boards h2 img { width: .7em; height: auto; }
+.gallery-title { display: flex; align-items: center; }
+.gallery-instagram {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  color: var(--blue-deep); border-radius: var(--radius);
+}
+.gallery-instagram svg { stroke-width: 2; }
+.gallery-instagram:focus-visible { outline: 2px solid currentColor; }
+.gallery-title:not(:has(.written, .typed)) .gallery-instagram { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-instagram { transition: opacity .2s ease; }
+}
 .gallery button {
   font: inherit; color: inherit; border: none; background: transparent;
   border-radius: var(--radius); cursor: pointer;
@@ -700,8 +709,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .spark-boards[data-view="layered"] .artworks:has([aria-current="true"]:not(.outgoing) > img:not(.poster)) button:not(.outgoing) {
   max-height: 56.25cqw;
 }
-.gallery .sheet-link { grid-column: 1 / -1; justify-self: center; margin: 10px 0 0; }
-.gallery[data-view="index"] .sheet-link { display: none; }
 [data-view="layered"] .artworks button {
   grid-area: 1 / 1; height: 100%; width: 100%;
   min-height: 0; min-width: 0; display: grid; grid-template: 100% / 100%; place-items: center;
@@ -741,7 +748,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 @media (max-width: 690px) {
   .gallery { grid-template-columns: 1fr; text-align: center; row-gap: 6px; }
-  .spark-boards h2 { justify-content: center; }
+  .gallery-title { justify-content: center; }
   .gallery[data-view="layered"] .artworks { height: min(100vw, 52svh); margin: 28px 0; width: 94%; }
   .gallery.landscape[data-view="layered"] .artworks { height: 56vw; width: 94%; }
   .gallery-nav { gap: 6px; }
