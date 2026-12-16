@@ -449,7 +449,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       // A short drag on a keyboard-focused card can otherwise leave its ring visible.
       if (document.activeElement === top) top.blur();
       wasDragged = false;
-      drag = { id: e.pointerId, start: e.clientX, width: top.firstChild.offsetWidth };
+      // Before the image loads, use the card width so a tiny movement isn't a swipe.
+      drag = { id: e.pointerId, start: e.clientX, width: top.firstChild.offsetWidth || top.offsetWidth };
       top.setPointerCapture(e.pointerId);
       top.classList.add('dragging');
     };
