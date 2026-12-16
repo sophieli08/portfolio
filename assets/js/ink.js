@@ -51,7 +51,7 @@ const ink = (() => {
   async function write(el, delay = 0) {
     const run = el.inkRun = {};
     let state;
-    try { state = await prepare(el); } catch { return; }
+    try { state = await prepare(el); } catch { el.classList.add('typed'); return; }
     if (el.inkRun !== run) return;  // started again while loading
     cancelAnimationFrame(state.frame);
     if (reduced.matches) return state.draw(255 + SOFT);

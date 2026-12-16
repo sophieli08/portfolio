@@ -23,54 +23,88 @@
    item is hovered or focused, then comes back. */
 .dc-rail { margin-top: 28px; font-size: var(--text); line-height: var(--text-lh); }
 .dc-rail ul { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; list-style: none; }
-.dc-rail a { position: relative; display: block; padding-right: 14px; }
-.dc-rail span { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
-.dc-rail a::before {
+.dc-rail li a { position: relative; display: block; padding-right: 14px; }
+.dc-rail li span { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
+.dc-rail li a::before {
   content: ""; position: absolute; left: 0; top: 50%;
   width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
   background: var(--blue-deep);
   opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
-.dc-rail a[aria-current] { color: var(--blue-deep); font-weight: 600; }
-.dc-rail:not(:has(a:focus-visible)) [aria-current], .dc-rail a:focus-visible {
+.dc-rail li a[aria-current] { color: var(--blue-deep); font-weight: 600; }
+.dc-rail:not(:has(li a:focus-visible)) [aria-current], .dc-rail li a:focus-visible {
   & span { transform: translateX(14px); }
   &::before { opacity: 1; transform: none; }
 }
 @media (hover: hover) {
-  .dc-rail a:not([aria-current]):hover { color: var(--blue-deep); }
-  .dc-rail a:hover {
+  .dc-rail li a:not([aria-current]):hover { color: var(--blue-deep); }
+  .dc-rail li a:hover {
     & span { transform: translateX(14px); }
     &::before { opacity: 1; transform: none; }
   }
   /* the pointer wins over both the current section and keyboard focus */
-  .dc-rail:has(a:hover) a:not(:hover) {
+  .dc-rail:has(li a:hover) li a:not(:hover) {
     & span { transform: none; }
     &::before { opacity: 0; transform: scale(0.4); }
   }
 }
 
+/* Back to top: a small arrow that stays at the lower right edge */
+#top { outline: none; }
+.dc-top {
+  position: fixed; z-index: 9;
+  right: calc(18px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  color: var(--blue-deep); transition: color 0.2s;
+}
+.dc-layout .dc-top:focus-visible { border-radius: 50%; }
+.dc-top svg { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .dc-top svg { transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
+  .dc-top:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
+}
+
+/* The title waits for its lettering, keeping its place, instead of showing the typed word first. Screen readers still get
+   the word. It shows if the lettering can't load (.typed), without JavaScript, or after 6 seconds as a last resort. */
+.dormant-case h1 .ink:not(.typed) { width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink)); vertical-align: top; }
+.dormant-case h1 .ink:not(.inked, .typed) > span { animation: title-typed 0.01s 6s both; }
+@keyframes title-typed { from { opacity: 0; } to { opacity: 1; } }
+@media (scripting: none) { .dormant-case h1 .ink > span { animation: none !important; } }
+
+/* The lettering's tops climb to the right while its feet stay level, so a slight turn in depth evens it out.
+   Remove this rule to get the lettering back exactly as it was drawn. */
+.dormant-case h1 .ink canvas {
+  transform-origin: 0 88%;
+  transform: perspective(calc(var(--w) * var(--ink) * 2.7)) rotateY(22deg) rotate(0.8deg) scaleX(1.14);
+}
+.dc-hero .sheet-lede { font-style: italic; }
+
 img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* Whole phones, small, on a wide panel with plenty of room around them */
 .dc-hero-media { margin: 0 0 36px; }
-@media (min-width: 941px) { .dc-hero .sheet-facts { grid-template-columns: repeat(5, auto); justify-content: space-between; } }
-.dc-duet, .dc-stage {
+.dc-hero .dc-tools { grid-column: 1 / -1; }
+@media (min-width: 941px) {
+  .dc-hero .sheet-facts { grid-template-columns: repeat(5, auto); justify-content: space-between; }
+  .dc-hero .dc-tools { grid-column: 1 / 4; }
+  .dc-hero .dc-org { grid-column: 4 / -1; }
+}
+.dc-stage {
   --phone: 27.5%;
   display: grid; place-content: center; place-items: center;
   width: 100%; min-height: 0;
   padding: 0; border: 0;
   border-radius: var(--radius);
-  background: #d4dccb;
   overflow: hidden;
 }
-.dc-duet, .dc-phones { aspect-ratio: 16 / 10; }
-.dc-duet { grid-template-columns: repeat(2, var(--phone)); column-gap: 9%; }
+.dc-phones { aspect-ratio: 16 / 10; }
 .dc-phones { grid-template-columns: var(--phone); }
+/* Sage to white, for the logo */
+.dormant-case .dc-boot { background: linear-gradient(160deg, #c6d3b9, #e9eee3 55%, #fbfcfa); }
 /* Show only the device, bezel included, so it sits on the panel instead of its own backdrop. */
-:is(.dc-duet, .dc-phones) :is(img, video) {
+.dc-phones :is(img, video) {
   -webkit-mask: url("/assets/dormant/phone-mask.webp") 0 0 / 100% 100% no-repeat;
   mask: url("/assets/dormant/phone-mask.webp") 0 0 / 100% 100% no-repeat;
 }
-.dc-home { display: block; width: 100%; height: auto; }
 .dc-demo { display: block; width: 100%; padding: 0; border: 0; background: none; }
 .dc-demo video { display: block; width: 100%; height: auto; }
 .dc-sr {
@@ -83,32 +117,85 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-page { --dc-gap: clamp(72px, 10vw, 120px); }
 .dc-copy { max-width: 66ch; }
 .dc-copy p + p, .dc-copy :is(h3, h4) + p { margin-top: 14px; }
-.dormant-case .dc-page :is(h3, h4, .dc-big) { font-weight: 600; text-wrap: balance; }
+.dormant-case .dc-page :is(h3, h4) { font-weight: 600; text-wrap: balance; }
 .dormant-case .dc-page h3 { font-size: 30px; line-height: 36px; letter-spacing: -0.025em; }
 .dormant-case .dc-page h4 { font-size: 22px; line-height: 28px; letter-spacing: -0.015em; }
-/* italics are the quiet voice: the line above a heading and the words under a picture */
-.dc-label, .dc-page figcaption { font-style: italic; color: var(--blue); }
+/* italics are the quiet voice: the line above a heading and the words with a picture */
+.dc-label, .dormant-case figcaption { font-style: italic; color: var(--blue); }
 .dc-label { margin-bottom: 8px; }
 .dc-num { font-style: normal; font-variant-numeric: tabular-nums; color: var(--blue-deep); }
 .dc-solution, .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
 .dc-chapter > h3 + .dc-part { margin-top: 32px; }
-.dc-page figcaption { margin-top: 10px; }
+.dormant-case figcaption { margin-top: 10px; }
+/* Every demo and comparison sits on the same flat pale green, lighter than the greens on the phones' own screens.
+   Its caption is in the upper left corner and a demo's buttons are level with it in the upper right, both beside the phones. */
+.dc-panel {
+  --inset: 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  border-radius: var(--radius);
+  background: #eef2e9; color: #183c30;
+}
+.dc-panel > .dc-stage { grid-area: 1 / 1 / 2 / -1; }
+.dc-page .dc-panel > figcaption {
+  z-index: 1; grid-area: 1 / 1 / 2 / -1; place-self: start;
+  box-sizing: border-box; max-width: 29%; margin: 0; padding: var(--inset) 8px 0 var(--inset);
+  color: inherit; font-size: 15px; line-height: 21px; text-wrap: balance;
+}
+.dc-page .dc-panel:has(> .dc-pair) > figcaption { max-width: 19%; }
+.dc-panel > figcaption > span:not(.dc-sr) { display: block; }
+.dc-caption { font-weight: 600; }
+/* 44px buttons, pulled out so their 20px drawings line up with the caption and the inset */
+.dc-controls { z-index: 1; grid-area: 1 / 2; align-self: start; display: flex; margin: calc(var(--inset) - 12px) calc(var(--inset) - 12px) 0 0; }
+.dc-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: color 0.2s; }
+.dc-controls button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+@media (hover: hover) { .dc-controls button:hover { color: #536f40; } }
+.dc-controls svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* No room beside the phones: the caption and buttons get a row of their own above */
+.dc-panel:has(> .dc-steps) > .dc-stage { grid-row: 2; }
+.dc-page .dc-panel:has(> .dc-steps) > figcaption { max-width: none; }
 :is(.dc-brief, .dc-part) > * + * { margin-top: 28px; }
 .dc-part > .dc-copy:not(:first-child) { margin-top: 44px; }
 .dc-part.dc-copy > * + * { margin-top: 14px; }
 
-.dc-detail { grid-template-columns: min(100%, 520px);  /* a set width, so its height is held before the image loads */ padding: clamp(28px, 8vw, 72px) 20px; }
-.dc-detail img { display: block; width: 100%; height: auto; border-radius: clamp(12px, 2.4vw, 20px); }
+/* Timelapse to song: as the panel scrolls by, the phone grows a little from its bottom edge, where the song card is
+   (dormant.js). --zoom is how much. */
+.dc-zoom { --zoom: 1.52; }
+.dc-zoom .dc-demo { transform-origin: 50% 100%; }
 
-.dc-pair { grid-template-columns: var(--phone) 1em var(--phone); column-gap: 5%; color: #183c30; }
-.dc-pair::before { content: "→" / ""; grid-area: 1 / 2; }
-.dc-steps::before { content: none; }
+/* Before and after: two phones the same size. --p is a phone and --g the gap, in hundredths of the panel. */
+.dc-pair {
+  --p: 25.5; --g: 11;
+  container-type: inline-size; isolation: isolate;
+  grid-template-columns: repeat(2, calc(var(--p) * 1%)); column-gap: calc(var(--g) * 1%);
+}
 .dc-pair figure { align-self: start; width: 100%; min-width: 0; text-align: center; }
-.dc-pair figure:first-of-type { grid-area: 1 / 1; }
-.dc-pair figure:last-of-type { grid-area: 1 / 3; }
-.dc-pair :is(a, img) { display: block; width: 100%; height: auto; }
-.dc-page .dc-pair figcaption { margin-top: 0; color: #183c30; }
-.dc-pair.dc-phones { --phone: 25.5%; }
+.dc-pair figure:first-of-type { z-index: 1; }
+.dc-pair img { display: block; width: 100%; height: auto; }
+.dc-page .dc-pair figcaption { margin-top: 0; color: inherit; }
+/* The original starts alone in the middle with the final exactly behind it, then slides over as the final slides out.
+   Both labels follow their phones. The plain layout is the end of it, so reduced motion, print and
+   no JavaScript simply show the two side by side. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .dc-pair.ready {
+    --half: calc((var(--p) + var(--g)) * 0.5cqw);  /* from a phone's place to the middle of the panel */
+    & :is(figure, figcaption) { animation: 0.95s cubic-bezier(0.6, 0, 0.15, 1) 0.25s both paused; }
+    & figure:first-of-type { animation-name: pair-aside; }
+    & figure:last-of-type { animation-name: pair-out; }
+    & figure:last-of-type figcaption { animation-name: pair-carry; }
+    & figure:first-of-type figcaption { animation: none; }
+  }
+  .dc-pair.go :is(figure, figcaption) { animation-play-state: running !important; }
+  /* Reveal the label from behind the original at the same pace as the phone. */
+  @keyframes pair-carry { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 calc(var(--g) / var(--p) * -100%)); } }
+  @keyframes pair-aside { from { transform: translateX(var(--half)); } }
+  @keyframes pair-out { from { transform: translateX(calc(var(--half) * -1)); } }
+}
+
+/* Onboarding: four steps in a row (two by two on phones) */
+.dc-steps.dc-phones { --phone: 20.5%; grid-template-columns: repeat(4, var(--phone)); column-gap: 2.6%; aspect-ratio: auto; padding-block: 24px 32px; }
+.dc-steps figure { align-self: start; width: 100%; min-width: 0; text-align: center; }
+.dc-steps img { display: block; width: 100%; height: auto; }
+.dc-page .dc-steps figcaption { margin-top: 0; color: inherit; }
 
 .dc-statement {
   display: grid; align-content: center; justify-items: center;
@@ -117,12 +204,27 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   border-radius: var(--radius);
   background: #e8ece3; color: #183c30; text-align: center;
 }
-.dormant-case .dc-page .dc-statement :is(h3, .dc-big) { font-size: clamp(24px, 4vw, 34px); line-height: 1.25; letter-spacing: -0.025em; font-weight: 500; color: inherit; }
+.dormant-case .dc-page .dc-statement h3 { font-size: clamp(24px, 4vw, 34px); line-height: 1.25; letter-spacing: -0.025em; font-weight: 500; color: inherit; }
 .dc-statement .dc-label { margin-bottom: 14px; color: inherit; }
+/* What a new user couldn't find: the sentence starts on the left and finishes in the app's own onboarding symbols */
+.dc-lost {
+  display: grid; grid-template-columns: auto minmax(0, 420px); align-items: center; justify-content: space-between; gap: 32px;
+  padding: 36px 40px; border-radius: var(--radius); background: #e8ece3; color: #183c30;
+}
+.dc-lost p { font-size: 20px; line-height: 29px; letter-spacing: -0.01em; }
+.dc-lost p span { display: block; }
+.dc-lost ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; }
+.dc-lost li { text-align: center; font-size: 15px; line-height: 20px; text-wrap: balance; }
+@media (min-width: 801px) { .dc-lost { grid-template-columns: auto auto; } .dc-lost ul { grid-template-columns: repeat(3, auto); gap: 30px; } .dc-lost li { white-space: nowrap; } }
+.dc-lost svg { display: block; width: 52px; height: 52px; margin: 0 auto 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dc-lost .chip { fill: currentColor; stroke: none; }
+.dc-lost .lens { fill: #e8ece3; stroke: #e8ece3; stroke-width: 1; }
+.dc-page .dc-reflection .dc-label { margin: 2px 0 0; }
+.dc-page .dc-write h4 + p { margin-top: 8px; }
+.dc-write .sheet-link { margin: 0; overflow-wrap: anywhere; }
 
 .dc-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .dc-times dt { margin-bottom: 8px; }
-.dormant-case .dc-tools { margin-top: 24px; }
 
 /* Dormant's real loading screen, from public/index.html in the app ("locking in"): the window is traced,
    the moon swings into place, the sill clicks shut, then the wordmark slides out. The plain styles are the
@@ -146,6 +248,14 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-boot .trace { fill: none; stroke: var(--moon); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24 76; opacity: 0; }
 .dc-boot .clip { overflow: hidden; }
 .dc-boot .word { display: block; font: 800 58px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -2px; }
+/* The logo on its own, beside the words about it */
+.dc-beside { display: grid; grid-template-columns: minmax(0, 66ch) auto; align-items: center; justify-content: space-between; gap: 32px; max-width: none; }
+.dc-logo { --ink: #183c30; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.dc-logo .mark { width: 36px; height: 36px; flex: none; }
+.dc-logo .house { fill: var(--ink); }
+.dc-logo .win { fill: #536f40; }
+.dc-logo :is(.moon, .sill) { fill: #fff; }
+.dc-logo .word { font: 800 31px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -1px; }
 @media (prefers-reduced-motion: no-preference) {
   .dc-boot.ready {
     --run: paused;
@@ -163,9 +273,6 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   @keyframes boot-pulse { 0%, 67% { transform: scale(1.7) } 74% { transform: scale(.94) } 80%, 100% { transform: scale(1) } }
   @keyframes boot-lock { 0%, 80% { transform: translateX(116.5px) } 97%, 100% { transform: translateX(0) } }
   @keyframes boot-word { 0%, 81% { transform: translateX(-110%); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
-
-  .dc-enter { animation: dc-enter .4s ease-out both; }
-  @keyframes dc-enter { from { transform: translateY(6px); } }
 }
 @media (max-width: 690px) {
   img.spark-sheet-icon { margin-inline: auto; }
@@ -173,14 +280,27 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dormant-case .dc-page h4 { font-size: 20px; line-height: 26px; }
   .dc-times { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .dc-times div { display: grid; grid-template-columns: 65px 1fr; gap: 12px; }
-  :is(.dc-duet, .dc-phones) { --phone: 40%; aspect-ratio: 11 / 10; }
-  .dc-pair.dc-phones { --phone: 38%; column-gap: 2%; }
+  .dc-phones { --phone: 40%; aspect-ratio: 11 / 10; }
+  /* the caption is above the phone here, so the phone grows in place and stays whole instead of being cut off under it */
+  .dc-zoom { --zoom: 1.5; }
+  .dc-zoom .dc-stage { aspect-ratio: 4 / 5; }
+  .dc-zoom .dc-demo { transform-origin: 50% 50%; }
+  .dc-panel { --inset: 16px; }
+  .dc-panel > .dc-stage { grid-row: 2; }
+  .dc-page .dc-panel > figcaption, .dc-page .dc-panel:has(> .dc-pair) > figcaption { grid-column: 1; max-width: none; }
+  .dc-pair { --p: 38; --g: 7; }
+  .dc-steps.dc-phones { --phone: 38%; grid-template-columns: repeat(2, var(--phone)); gap: 20px 6%; padding-block: 20px; }
   .dc-steps { font-size: 13px; line-height: 17px; }
+  .dc-lost { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 16px 24px; text-align: center; }
+  .dc-lost ul { gap: 8px; }
+  .dc-lost li { font-size: 14px; line-height: 19px; }
   .dc-boot .lock { scale: .85; }
+  .dc-beside { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .dc-logo { order: -1; }
 }
 
 @media (prefers-reduced-motion: no-preference) { html:has(.dormant-case) { scroll-behavior: smooth; } }
-@media (prefers-reduced-motion: reduce) { .dc-rail span, .dc-rail a::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dc-rail li span, .dc-rail li a::before { transition: none; } }
 @media (max-width: 1180px) { .dc-layout { grid-template-columns: 150px minmax(0, 820px); justify-content: start; } }
 /* Phones and small tablets: the rail turns sideways and stays at the top. */
 @media (max-width: 940px) {
@@ -195,11 +315,14 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
     font-size: 13px; line-height: 16px;
   }
   .dc-rail ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; max-width: 620px; margin-inline: auto; }
-  .dc-rail a { padding: 14px 4px 22px; text-align: center; white-space: nowrap; }
-  .dc-rail a::before { left: calc(50% - 3px); top: 39px; }
-  .dc-rail a[href] span { transform: none !important; }  /* the square sits under the words here, so they stay put */
-  .dormant-case.sheet-body { padding: 28px 0 calc(56px + env(safe-area-inset-bottom)); }
+  /* it sits over the page here, so it gets a little paper behind it */
+  .dc-top::after { content: ""; position: absolute; inset: -4px; }  /* 44px tap target */
+  .dc-top { width: 36px; height: 36px; right: calc(4px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 82%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .dc-rail li a { padding: 14px 4px 22px; text-align: center; white-space: nowrap; }
+  .dc-rail li a::before { left: calc(50% - 3px); top: 39px; }
+  .dc-rail li a[href] span { transform: none !important; }  /* the square sits under the words here, so they stay put */
+  .dormant-case.sheet-body { padding: 28px 0 calc(80px + env(safe-area-inset-bottom)); }
   .dormant-case [id^="dc-"] { scroll-margin-top: 84px; }
 }
 @media (max-width: 640px) { .dormant-case h1 { font-size: 30px; line-height: 36px; } }
-@media (max-width: 359px) { .dc-rail { font-size: 12px; } .dc-rail ul { gap: 0; } .dc-rail a { padding-inline: 2px; } }
+@media (max-width: 359px) { .dc-rail { font-size: 12px; } .dc-rail ul { gap: 0; } .dc-rail li a { padding-inline: 2px; } }
