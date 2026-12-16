@@ -32,9 +32,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Figtree:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="preload" href="/assets/fonts/figtree-latin-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/dormant.css">
 </head>
@@ -85,21 +83,16 @@
       <div class="projects">
         <a class="project" href="/project/dormant" data-tags="projects">
           <div class="cover dormant" data-cursor="product design / app development">
-            <svg viewBox="0 0 480 360" aria-hidden="true">
-              <image href="/assets/dormant-logo.png" x="63" y="102" width="379" height="166"/>
-              <!-- Lowercase z from the Dormant wordmark's Figtree ExtraBold. -->
-              <defs>
-                <path id="dormant-z" transform="translate(-6.6 7) scale(.028 -.028)" d="M26 0V110L250 373H26V500H444V390L219 126H445V0Z"/>
-              </defs>
-              <g class="doze" fill="#577546" transform="translate(121.5 155)">
-                <use href="#dormant-z"/>
-                <use href="#dormant-z"/>
-                <use href="#dormant-z"/>
-              </g>
-            </svg>
+            <!-- the loading animation from the case study: house first, then the wordmark -->
+            <div class="cover-art dc-boot" aria-hidden="true"><span class="lock"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="boot-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><path class="trace" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z" pathLength="100"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#boot-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg><span class="clip"><span class="word" aria-hidden="true">dormant</span></span></span></div>
+            <div class="preview phones" aria-hidden="true">
+              <video muted playsinline loop preload="none" width="400" height="780" poster="/assets/dormant/phone-setup.webp" src="/assets/dormant/phone-setup.mp4"></video>
+              <video muted playsinline loop preload="none" width="400" height="780" poster="/assets/dormant/phone-timelapse.webp" src="/assets/dormant/phone-timelapse.mp4"></video>
+              <video muted playsinline loop preload="none" width="400" height="780" poster="/assets/dormant/phone-badges.webp" src="/assets/dormant/phone-badges.mp4"></video>
+            </div>
           </div>
           <div class="project-info">
-            <h3 class="project-title"><em>dormant</em></h3>
+            <h3 class="project-title">dormant</h3>
             <p class="project-meta">design engineer / 2026</p>
           </div>
         </a>
@@ -108,7 +101,7 @@
             <img src="/assets/signal-icon.png" alt="">
           </div>
           <div class="project-info">
-            <h3 class="project-title"><em>the signal society</em></h3>
+            <h3 class="project-title">the signal society</h3>
             <p class="project-meta">developer / 2026</p>
           </div>
         </a>
@@ -118,7 +111,7 @@
                    poster="/assets/piano/city-of-stars.webp" src="/assets/piano/city-of-stars.mp4"></video>
           </div>
           <div class="project-info">
-            <h3 class="project-title"><em>piano</em></h3>
+            <h3 class="project-title">piano</h3>
             <p class="project-meta">developer / 2026</p>
           </div>
         </a>
@@ -152,7 +145,7 @@
             </div>
           </div>
           <div class="project-info">
-            <h3 class="project-title"><em>penn spark</em></h3>
+            <h3 class="project-title">penn spark</h3>
             <p class="project-meta">designer / 2026</p>
           </div>
         </a>
@@ -164,7 +157,7 @@
             </div>
           </div>
           <div class="project-info">
-            <h3 class="project-title"><em>csa cultural show t-shirt</em></h3>
+            <h3 class="project-title">csa cultural show t-shirt</h3>
             <p class="project-meta">designer / 2026</p>
           </div>
         </a>
@@ -188,7 +181,7 @@
             </div>
           </div>
           <div class="project-info">
-            <h3 class="project-title"><em>rising star fund</em></h3>
+            <h3 class="project-title">rising star fund</h3>
             <p class="project-meta">designer / 2023–2025</p>
           </div>
         </a>
@@ -237,7 +230,7 @@
 
   <template data-project="the-signal-society">
     <img class="sheet-icon" src="/assets/signal-icon.png" alt="" width="256" height="256">
-    <h2 id="sheet-title"><em>the signal society</em></h2>
+    <h2 id="sheet-title">the signal society</h2>
     <a class="sheet-link" href="https://thesign.al" target="_blank" rel="noopener">thesign.al&nbsp;↗</a>
     <dl class="sheet-facts">
       <div><dt>timeline</dt><dd>dec 2026</dd></div>
@@ -253,7 +246,7 @@
   <template data-project="penn-spark">
     <img class="sheet-icon spark-sheet-icon" src="/assets/penn-spark/logo.webp" alt="" width="64" height="64">
     <section class="gallery landscape spark-boards" aria-labelledby="sheet-title">
-      <h2 id="sheet-title"><em>penn spark</em></h2>
+      <h2 id="sheet-title">penn spark</h2>
       <div class="artworks">
         <img class="poster" src="/assets/penn-spark/showcase.webp" data-title="project showcase" alt="Fall 2026 Penn Spark showcase poster with a terminal listing red and blue team projects">
         <img class="poster" src="/assets/penn-spark/off-menu.jpg" data-title="speaker event" alt="Speaker event about restaurant startups with Spark, Hack4Impact and Magic">
@@ -291,7 +284,7 @@
   </template>
   <template data-project="csa-cultural-show-t-shirt">
     <section class="gallery landscape" aria-labelledby="sheet-title">
-      <h2 id="sheet-title"><em>csa cultural show t-shirt</em></h2>
+      <h2 id="sheet-title">csa cultural show t-shirt</h2>
       <div class="artworks">
         <img src="/assets/csa/shirt.webp" data-title="front + back" alt="Shirt mockup with a 2026 poker chip on the chest and red and gold playing cards on the back">
         <img src="/assets/csa/print.webp" data-title="print details" alt="CSA Cultural Show tassel and Crazy Rich Asians playing cards with a lotus and knotted cord">
@@ -305,7 +298,7 @@
   </template>
   <template data-project="rising-star-fund">
     <section class="gallery" aria-labelledby="sheet-title">
-      <h2 id="sheet-title"><em>rising star fund</em></h2>
+      <h2 id="sheet-title">rising star fund</h2>
       <div class="artworks">
         <img src="/assets/rising-star-fund/camp-1.webp" data-title="summer camp, day 1" alt="Garfield summer camp opening collage with the eagle mascot, games and outdoor activities">
         <img src="/assets/rising-star-fund/camp-2.webp" data-title="science experiments" alt="Film strips and snapshots of campers making foam">

@@ -1,26 +1,26 @@
 /* Dormant's own page: a section rail on the left, and the write-up in the same type as the project sheets. */
 .dc-layout {
   display: grid;
-  grid-template-columns: 172px minmax(0, 760px) minmax(0, 172px);
+  grid-template-columns: 172px minmax(0, 820px) minmax(0, 172px);
   justify-content: space-between;
   gap: 28px;
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
   padding-inline: 32px;
-  color: var(--logo);
 }
-.dormant-case.sheet-body { min-height: 0; padding: 64px 0 96px; overflow: visible; }
-.dormant-case h1 { margin: 0 0 8px; font: normal 40px/46px var(--font-title); color: var(--logo-hover); }
+.dormant-case.sheet-body { min-height: 0; padding: 32px 0 96px; overflow: visible; }
+.dormant-case h1 { margin: 0 0 8px; color: var(--blue-deep); font-weight: 600; font-size: 40px; line-height: 46px; letter-spacing: -0.03em; }
 .dormant-case [id^="dc-"] { scroll-margin-top: 32px; }
-.dc-layout :focus-visible { outline: 2px solid var(--logo-hover); outline-offset: 2px; border-radius: 2px; }
+.dc-layout :focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; border-radius: 2px; }
 
 .dc-side { position: sticky; top: 0; align-self: start; padding-top: 28px; font-size: 14px; line-height: 20px; }
-.dc-side a { color: inherit; text-decoration: none; transition: color 0.2s; }
-.dc-side a:hover, .dc-rail [aria-current] { color: var(--logo-hover); }
+.dc-side a { color: var(--blue); text-decoration: none; transition: color 0.2s; }
+.dc-side .dc-home-link:hover { color: var(--blue-deep); }
 .dc-home-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; }
 .dc-home-link svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-/* Same list as the home page filters: the current section goes italic and steps right for a square marker. */
+/* The current section is always bold and blue. The square marks it at rest, and slides over to whichever other
+   item is hovered or focused, then comes back. */
 .dc-rail { margin-top: 28px; font-size: var(--text); line-height: var(--text-lh); }
 .dc-rail ul { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; list-style: none; }
 .dc-rail a { position: relative; display: block; padding-right: 14px; }
@@ -28,121 +28,161 @@
 .dc-rail a::before {
   content: ""; position: absolute; left: 0; top: 50%;
   width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
-  background: var(--logo-hover);
+  background: var(--blue-deep);
   opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
-.dc-rail [aria-current] { font-style: italic; }
-.dc-rail a:is(:hover, [aria-current]) span { transform: translateX(14px); }
-.dc-rail a:is(:hover, [aria-current])::before { opacity: 1; transform: none; }
+.dc-rail a[aria-current] { color: var(--blue-deep); font-weight: 600; }
+.dc-rail:not(:has(a:focus-visible)) [aria-current], .dc-rail a:focus-visible {
+  & span { transform: translateX(14px); }
+  &::before { opacity: 1; transform: none; }
+}
+@media (hover: hover) {
+  .dc-rail a:not([aria-current]):hover { color: var(--blue-deep); }
+  .dc-rail a:hover {
+    & span { transform: translateX(14px); }
+    &::before { opacity: 1; transform: none; }
+  }
+  /* the pointer wins over both the current section and keyboard focus */
+  .dc-rail:has(a:hover) a:not(:hover) {
+    & span { transform: none; }
+    &::before { opacity: 0; transform: scale(0.4); }
+  }
+}
 
 img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
-.dc-hero-media { margin: 0 0 40px; }
-.dc-duet {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 250px));
-  align-items: center;
-  justify-content: center;
-  gap: clamp(20px, 9vw, 96px);
-  padding: clamp(36px, 8vw, 80px) 5%;
+/* Whole phones, small, on a wide panel with plenty of room around them */
+.dc-hero-media { margin: 0 0 36px; }
+@media (min-width: 941px) { .dc-hero .sheet-facts { grid-template-columns: repeat(5, auto); justify-content: space-between; } }
+.dc-duet, .dc-stage {
+  --phone: 27.5%;
+  display: grid; place-content: center; place-items: center;
+  width: 100%; min-height: 0;
+  padding: 0; border: 0;
   border-radius: var(--radius);
   background: #d4dccb;
+  overflow: hidden;
 }
-/* Show only the device, so both phones sit on the one flat background. */
-.dc-duet :is(img, video) {
+.dc-duet, .dc-phones { aspect-ratio: 16 / 10; }
+.dc-duet { grid-template-columns: repeat(2, var(--phone)); column-gap: 9%; }
+.dc-phones { grid-template-columns: var(--phone); }
+/* Show only the device, bezel included, so it sits on the panel instead of its own backdrop. */
+:is(.dc-duet, .dc-phones) :is(img, video) {
   -webkit-mask: url("/assets/dormant/phone-mask.webp") 0 0 / 100% 100% no-repeat;
   mask: url("/assets/dormant/phone-mask.webp") 0 0 / 100% 100% no-repeat;
 }
-.dc-home, .dc-duet .dc-demo { display: block; width: 100%; height: auto; }
-.dc-player { min-width: 0; }
-.dc-demo {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: #d4dccb;
-}
-.dc-demo video { display: block; width: 100%; height: auto; aspect-ratio: 20 / 39; }
-.dc-duet .dc-demo { border-radius: 0; background: none; }
-.dc-player figcaption, .dc-detail figcaption { margin-top: 8px; }
-.dc-hero-media figcaption { text-align: center; }
+.dc-home { display: block; width: 100%; height: auto; }
+.dc-demo { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.dc-demo video { display: block; width: 100%; height: auto; }
 .dc-sr {
   position: absolute;
   width: 1px; height: 1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 
-.dc-page { --dc-gap: clamp(54px, 8vw, 92px); }
-.dc-copy { max-width: 62ch; }
-.dc-brief h3, .dc-solution h3 { max-width: 28ch; }
-.dc-split, .dc-feature {
-  display: grid;
-  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
-  gap: clamp(24px, 4vw, 48px);
-}
-.dc-label, .dc-tools dt { margin-bottom: 8px; }
-.dc-copy p + p, .dc-copy :is(h3,h4) + p { margin-top: 1em; }
-.dc-solution, .dc-text-section, .dc-chapter, .dc-reflection { margin-top: var(--dc-gap); }
-.dc-solution { max-width: 60ch; }
-.dc-solution > p:last-child { margin-top: 12px; }
-.dc-feature { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; margin-top: 32px; }
-.dc-identity { margin-top: var(--dc-gap); }
-.dc-decision { margin-top: var(--dc-gap); }
-.dc-chapter + .dc-decision { margin-top: 32px; }
-.dc-tools { margin-top: 22px; }
-.dc-detail img { display: block; max-width: 100%; height: auto; border-radius: var(--radius); }
-.dc-times { display: grid; gap: 24px; margin-top: 26px; }
-.dc-times { grid-template-columns: repeat(3, minmax(0,1fr)); }
-.dc-times dt { margin-bottom: 8px; }
-.dc-note { margin-top: 20px; }
-.dc-mark { display: block; border-radius: var(--radius); margin-bottom: 16px; }
-.dc-reflection .dc-copy { max-width: 64ch; margin-top: 16px; }
+/* One column: a heading, a few lines, then a full-width panel */
+.dc-page { --dc-gap: clamp(72px, 10vw, 120px); }
+.dc-copy { max-width: 66ch; }
+.dc-copy p + p, .dc-copy :is(h3, h4) + p { margin-top: 14px; }
+.dormant-case .dc-page :is(h3, h4, .dc-big) { font-weight: 600; text-wrap: balance; }
+.dormant-case .dc-page h3 { font-size: 30px; line-height: 36px; letter-spacing: -0.025em; }
+.dormant-case .dc-page h4 { font-size: 22px; line-height: 28px; letter-spacing: -0.015em; }
+/* italics are the quiet voice: the line above a heading and the words under a picture */
+.dc-label, .dc-page figcaption { font-style: italic; color: var(--blue); }
+.dc-label { margin-bottom: 8px; }
+.dc-num { font-style: normal; font-variant-numeric: tabular-nums; color: var(--blue-deep); }
+.dc-solution, .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
+.dc-chapter > h3 + .dc-part { margin-top: 32px; }
+.dc-page figcaption { margin-top: 10px; }
+:is(.dc-brief, .dc-part) > * + * { margin-top: 28px; }
+.dc-part > .dc-copy:not(:first-child) { margin-top: 44px; }
+.dc-part.dc-copy > * + * { margin-top: 14px; }
 
-.dc-evidence {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: clamp(12px, 3vw, 28px);
-  max-width: 690px;
-  margin: 28px auto 0;
+.dc-detail { grid-template-columns: min(100%, 520px);  /* a set width, so its height is held before the image loads */ padding: clamp(28px, 8vw, 72px) 20px; }
+.dc-detail img { display: block; width: 100%; height: auto; border-radius: clamp(12px, 2.4vw, 20px); }
+
+.dc-pair { grid-template-columns: var(--phone) 1em var(--phone); column-gap: 5%; color: #183c30; }
+.dc-pair::before { content: "→" / ""; grid-area: 1 / 2; }
+.dc-steps::before { content: none; }
+.dc-pair figure { align-self: start; width: 100%; min-width: 0; text-align: center; }
+.dc-pair figure:first-of-type { grid-area: 1 / 1; }
+.dc-pair figure:last-of-type { grid-area: 1 / 3; }
+.dc-pair :is(a, img) { display: block; width: 100%; height: auto; }
+.dc-page .dc-pair figcaption { margin-top: 0; color: #183c30; }
+.dc-pair.dc-phones { --phone: 25.5%; }
+
+.dc-statement {
+  display: grid; align-content: center; justify-items: center;
+  min-height: clamp(220px, 40vw, 340px);
+  padding: 32px clamp(20px, 8vw, 88px);
+  border-radius: var(--radius);
+  background: #e8ece3; color: #183c30; text-align: center;
 }
-.dc-evidence figure { min-width: 0; }
-.dc-evidence a, .dc-evidence img { display: block; border-radius: var(--radius); }
-.dc-evidence img { width: 100%; height: auto; }
-.dc-evidence figcaption { margin-top: 8px; }
-.dc-feature :is(.dc-detail, .dc-player) { width: min(100%, 360px); justify-self: center; }
-.dc-detail img { width: 100%; }
-.dc-comparison { grid-template-columns: minmax(0, 1fr) 1em minmax(0, 1fr); column-gap: clamp(5px, 1.25vw, 15px); }
-.dc-comparison::before {
-  content: "→" / "";
-  color: var(--logo-hover);
-  grid-area: 1 / 2;
-  align-self: center;
-  justify-self: center;
+.dormant-case .dc-page .dc-statement :is(h3, .dc-big) { font-size: clamp(24px, 4vw, 34px); line-height: 1.25; letter-spacing: -0.025em; font-weight: 500; color: inherit; }
+.dc-statement em { color: #4f7038; }
+.dc-statement .dc-label { margin-bottom: 14px; color: #4b6639; }
+
+.dc-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.dc-times dt { margin-bottom: 8px; }
+.dormant-case .dc-tools { margin-top: 24px; }
+
+/* Dormant's real loading screen, from public/index.html in the app ("locking in"): the window is traced,
+   the moon swings into place, the sill clicks shut, then the wordmark slides out. The plain styles are the
+   finished lockup, so reduced motion and no JavaScript simply show that. */
+@font-face {
+  font-family: "Dormant Wordmark";
+  src: url("/assets/dormant/dormant-wordmark.woff") format("woff");
+  font-weight: 800; font-display: swap;
 }
-.dc-comparison figure:first-of-type { grid-area: 1 / 1; }
-.dc-comparison figure:last-of-type { grid-area: 1 / 3; }
-.dc-comparison > figure { align-self: start; }
+.dc-boot {
+  --ink: #183c30; --win: #536f40; --moon: #fff;
+  place-items: center; height: clamp(220px, 44vw, 380px); overflow: hidden;
+  background: #e8ece3; color: var(--ink);
+}
+.dc-boot .lock { display: flex; align-items: center; gap: 16px; scale: 1.5; }
+.dc-boot .mark { width: 66px; height: 66px; flex: none; overflow: visible; position: relative; z-index: 1; }
+.dc-boot .mark * { transform-box: fill-box; }
+.dc-boot .house { fill: var(--ink); }
+.dc-boot .win { fill: var(--win); }
+.dc-boot :is(.moon, .sill) { fill: var(--moon); transform-origin: 50% 50%; }
+.dc-boot .trace { fill: none; stroke: var(--moon); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24 76; opacity: 0; }
+.dc-boot .clip { overflow: hidden; }
+.dc-boot .word { display: block; font: 800 58px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -2px; }
 @media (prefers-reduced-motion: no-preference) {
+  .dc-boot.ready {
+    --run: paused;
+    &.go { --run: running; }
+    & .lock { animation: boot-lock 2.1s cubic-bezier(.45, 0, .2, 1) both var(--run); }
+    & .mark { animation: boot-pulse 2.1s both var(--run); }
+    & .trace { animation: boot-trace 2.1s linear both var(--run); }
+    & .moon { animation: boot-spin 2.1s cubic-bezier(.3, 1.5, .5, 1) both var(--run); }
+    & .sill { animation: boot-click 2.1s both var(--run); }
+    & .word { animation: boot-word 2.1s cubic-bezier(.2, .8, .2, 1) both var(--run); }
+  }
+  @keyframes boot-trace { 0% { stroke-dashoffset: 0; opacity: 1 } 54% { stroke-dashoffset: -200; opacity: 1 } 60%, 100% { stroke-dashoffset: -200; opacity: 0 } }
+  @keyframes boot-spin { 0%, 54% { transform: rotate(180deg) } 71%, 100% { transform: rotate(0deg) } }
+  @keyframes boot-click { 0%, 70% { transform: scaleX(.77) } 74% { transform: scaleX(1.12) } 79%, 100% { transform: scaleX(1) } }
+  @keyframes boot-pulse { 0%, 67% { transform: scale(1.7) } 74% { transform: scale(.94) } 80%, 100% { transform: scale(1) } }
+  @keyframes boot-lock { 0%, 80% { transform: translateX(116.5px) } 97%, 100% { transform: translateX(0) } }
+  @keyframes boot-word { 0%, 81% { transform: translateX(-110%); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
+
   .dc-enter { animation: dc-enter .4s ease-out both; }
   @keyframes dc-enter { from { transform: translateY(6px); } }
 }
 @media (max-width: 690px) {
   img.spark-sheet-icon { margin-inline: auto; }
-  .dc-split, .dc-feature, .dc-times { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .dormant-case .dc-page h3 { font-size: 26px; line-height: 32px; }
+  .dormant-case .dc-page h4 { font-size: 20px; line-height: 26px; }
+  .dc-times { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .dc-times div { display: grid; grid-template-columns: 65px 1fr; gap: 12px; }
-  .dc-feature :is(.dc-detail, .dc-player) { max-width: 310px; }
-}
-@media (max-width: 520px) {
-  .dc-evidence { grid-template-columns: minmax(0, 280px); justify-content: center; }
-  .dc-comparison { row-gap: 12px; }
-  .dc-comparison figure:first-of-type { grid-area: 1 / 1; }
-  .dc-comparison::before { content: "↓" / ""; grid-area: 2 / 1; }
-  .dc-comparison figure:last-of-type { grid-area: 3 / 1; }
+  :is(.dc-duet, .dc-phones) { --phone: 40%; aspect-ratio: 11 / 10; }
+  .dc-pair.dc-phones { --phone: 38%; column-gap: 2%; }
+  .dc-steps { font-size: 13px; line-height: 17px; }
+  .dc-boot .lock { scale: .85; }
 }
 
 @media (prefers-reduced-motion: no-preference) { html:has(.dormant-case) { scroll-behavior: smooth; } }
-@media (max-width: 1180px) { .dc-layout { grid-template-columns: 150px minmax(0, 760px); justify-content: start; } }
+@media (prefers-reduced-motion: reduce) { .dc-rail span, .dc-rail a::before { transition: none; } }
+@media (max-width: 1180px) { .dc-layout { grid-template-columns: 150px minmax(0, 820px); justify-content: start; } }
 /* Phones and small tablets: the rail turns sideways and stays at the top. */
 @media (max-width: 940px) {
   .dc-layout { display: block; padding-inline: var(--gutter); }
@@ -159,7 +199,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dc-rail ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 620px; margin-inline: auto; }
   .dc-rail a { height: 100%; min-height: 60px; padding: 25px 4px 6px; text-align: center; }
   .dc-rail a::before { left: calc(50% - 3px); top: 15px; }
-  .dc-rail a:is(:hover, [aria-current]) span { transform: none; }
+  .dc-rail a[href] span { transform: none !important; }  /* the square sits above the words here, so they stay put */
   .dormant-case.sheet-body { padding: 28px 0 calc(56px + env(safe-area-inset-bottom)); }
   .dormant-case [id^="dc-"] { scroll-margin-top: 84px; }
 }

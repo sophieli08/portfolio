@@ -38,8 +38,29 @@
       reveals.unobserve(target);
     }
   });
-  study.querySelectorAll('.dc-feature .dc-copy, .dc-solution, .dc-times, .dc-detail, .dc-reflection h3')
+  study.querySelectorAll('.dc-copy, .dc-statement, .dc-times')
     .forEach(section => reveals.observe(section));
+
+  // The app's loading animation plays once when it scrolls into view; clicking replays it
+  const boot = study.querySelector('.dc-boot');
+  if (boot) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const allow = () => { boot.disabled = still.matches; };
+    allow();
+    still.addEventListener('change', allow);
+    boot.classList.add('ready');  // holds the first frame
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      boot.classList.add('go');
+      seen.disconnect();
+    }, { threshold: .6 });
+    seen.observe(boot);
+    boot.addEventListener('click', () => {
+      boot.classList.remove('ready', 'go');
+      boot.getBoundingClientRect();  // restart from the first frame
+      boot.classList.add('ready', 'go');
+    });
+  }
 
   // Demos loop while they are on screen; clicking one pauses or plays it
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
