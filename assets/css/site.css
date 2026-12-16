@@ -497,7 +497,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .skills { list-style: none; margin: 0; padding: 0; }
 .skills li { position: relative; padding-left: 14px; }
 .skills li::before {
-  content: ""; position: absolute; left: 0; top: 50%;
+  content: ""; position: absolute; left: 0; top: calc(var(--text-lh) / 2);
   width: 6px; height: 6px; margin-top: -1px;  /* centered on the lowercase letters, which sit low in the line */ border-radius: 1.5px;
   background: var(--blue-deep);
 }
@@ -628,9 +628,16 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
   transition: color 180ms;
 }
-.gallery-modes svg { width: 18px; height: 18px; }
 .gallery button:hover, .gallery button[aria-pressed="true"] { color: var(--blue-deep); }
-.gallery button[aria-pressed="true"] { font-style: italic; }
+/* like the work filter on a phone: the current view is bold, with the little square underneath */
+.gallery-modes button { position: relative; }
+.gallery-modes button[aria-pressed="true"] { font-weight: 600; }
+.gallery-modes button::after {
+  content: ""; position: absolute; bottom: 2px; left: calc(50% - 2.5px);
+  width: 5px; height: 5px; border-radius: 1.5px; background: currentColor;
+  opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.gallery-modes button[aria-pressed="true"]::after { opacity: 1; transform: none; }
 .gallery-nav { grid-column: 1 / -1; }
 .gallery-nav button { width: 44px; }
 .gallery-nav svg { width: 26px; height: 20px; }
@@ -707,7 +714,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .gallery.landscape[data-view="layered"] .artworks { height: 56vw; width: 94%; }
   .gallery-nav { gap: 6px; }
   .gallery + .sheet-facts { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .gallery + .sheet-facts > :last-child { grid-column: 1 / -1; }
   .gallery-nav p { min-width: 0; width: min(220px, 100% - 100px); }
   .gallery-nav em { font-size: 18px; }
   [data-view="index"] .artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin-top: 18px; }
@@ -782,3 +788,16 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .name-replay { display: none; }
   .filters button { padding-inline: 6px; }
 }
+
+/* Hand-lettered titles (ink.js). --ink is the height of a lowercase letter, the same for every title so they
+   all match; --w and --h are each drawing's size and --up its baseline, in those heights. */
+.ink { position: relative; display: inline-block; }
+.ink canvas {
+  position: absolute; left: -2px; top: 0; pointer-events: none;
+  width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink));
+}
+:is(h1, h2) .ink { --ink: clamp(20px, 6vw, 28px); }
+:is(h1, h2) .ink.inked { width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink)); vertical-align: top; }
+:is(h1, h2) .ink.inked > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gallery .sheet-lede { max-width: 25em; margin: 8px 0 0; text-wrap: balance; }
+@media (max-width: 690px) { .gallery .sheet-lede { margin-inline: auto; } }

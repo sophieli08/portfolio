@@ -97,7 +97,7 @@
           </div>
         </a>
         <a class="project" href="/project/the-signal-society" data-tags="projects">
-          <div class="cover signal" data-cursor="web design">
+          <div class="cover signal" data-cursor="web design + development">
             <img src="/assets/signal-icon.png" alt="">
           </div>
           <div class="project-info">
@@ -116,7 +116,7 @@
           </div>
         </a>
         <a class="project" href="/project/penn-spark" data-tags="play">
-          <div class="cover spark" data-cursor="branding / social media">
+          <div class="cover spark" data-cursor="graphic design / branding">
             <!-- Frame individual marks from the original 1920 x 1080 design board. -->
             <svg class="cover-art" viewBox="0 0 480 360" aria-hidden="true">
               <defs>
@@ -157,12 +157,12 @@
             </div>
           </div>
           <div class="project-info">
-            <h3 class="project-title">csa cultural show t-shirt</h3>
+            <h3 class="project-title">cultural show</h3>
             <p class="project-meta">designer / 2026</p>
           </div>
         </a>
         <a class="project" href="/project/rising-star-fund" data-tags="play">
-          <div class="cover square rsf" data-cursor="logo + branding / social media">
+          <div class="cover square rsf" data-cursor="logo + graphic design">
             <img class="cover-art" src="/assets/rising-star-fund/star.webp" alt="">
             <div class="preview" aria-hidden="true">
               <div class="preview-strip">
@@ -230,12 +230,12 @@
 
   <template data-project="the-signal-society">
     <img class="sheet-icon" src="/assets/signal-icon.png" alt="" width="256" height="256">
-    <h2 id="sheet-title">the signal society</h2>
+    <h2 id="sheet-title"><span class="ink" data-ink="the-signal-society" style="--w:14.14;--h:2.94;--up:1.92"><span>the signal society</span></span></h2>
     <a class="sheet-link" href="https://thesign.al" target="_blank" rel="noopener">thesign.al&nbsp;↗</a>
     <dl class="sheet-facts">
       <div><dt>timeline</dt><dd>dec 2026</dd></div>
       <div><dt>role</dt><dd>developer</dd></div>
-      <div><dt>skills</dt><dd><ul class="skills"><li>web design</li></ul></dd></div>
+      <div><dt>skills</dt><dd><ul class="skills"><li>web design</li><li>front-end development</li></ul></dd></div>
       <div><dt>with</dt><dd>dhruv gupta</dd></div>
     </dl>
     <figure class="case-status">
@@ -246,7 +246,7 @@
   <template data-project="penn-spark">
     <img class="sheet-icon spark-sheet-icon" src="/assets/penn-spark/logo.webp" alt="" width="64" height="64">
     <section class="gallery landscape spark-boards" aria-labelledby="sheet-title">
-      <h2 id="sheet-title">penn spark</h2>
+      <h2 id="sheet-title"><span class="ink" data-ink="penn-spark" style="--w:8.17;--h:2.61;--up:1.57"><span>penn spark</span></span></h2>
       <div class="artworks">
         <img class="poster" src="/assets/penn-spark/showcase.webp" data-title="project showcase" alt="Fall 2026 Penn Spark showcase poster with a terminal listing red and blue team projects">
         <img class="poster" src="/assets/penn-spark/off-menu.jpg" data-title="speaker event" alt="Speaker event about restaurant startups with Spark, Hack4Impact and Magic">
@@ -261,20 +261,13 @@
     </section>
     <dl class="sheet-facts">
       <div><dt>timeline</dt><dd>sep–dec 2026</dd></div>
-      <div><dt>role</dt><dd>designer</dd></div>
-      <div><dt>skills</dt><dd><ul class="skills"><li>branding</li><li>social media</li></ul></dd></div>
+      <div><dt>skills</dt><dd><ul class="skills"><li>graphic design</li><li>branding</li><li>social media</li></ul></dd></div>
     </dl>
   </template>
   <template id="gallery-controls">
     <div class="gallery-modes" role="group" aria-label="gallery view">
-      <button type="button" aria-pressed="true" data-view="layered">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="6" width="11" height="11" rx="2"/><path d="M6 3h9a2 2 0 0 1 2 2v9"/></svg>
-        layered
-      </button>
-      <button type="button" aria-pressed="false" data-view="index">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>
-        index
-      </button>
+      <button type="button" aria-pressed="true" data-view="layered">layered</button>
+      <button type="button" aria-pressed="false" data-view="index">index</button>
     </div>
     <div class="gallery-nav">
       <button type="button" aria-label="previous design"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M25 10H3m7-7-7 7 7 7"/></svg></button>
@@ -284,21 +277,22 @@
   </template>
   <template data-project="csa-cultural-show-t-shirt">
     <section class="gallery landscape" aria-labelledby="sheet-title">
-      <h2 id="sheet-title">csa cultural show t-shirt</h2>
+      <div>
+        <h2 id="sheet-title"><span class="ink" data-ink="cultural-show" style="--w:10.52;--h:2.06;--up:1.96"><span>csa cultural show t-shirt</span></span></h2>
+        <p class="sheet-lede">t-shirt design for the upenn chinese students’ association cultural show, <em>crazy rich asians</em></p>
+      </div>
       <div class="artworks">
         <img src="/assets/csa/shirt.webp" data-title="front + back" alt="Shirt mockup with a 2026 poker chip on the chest and red and gold playing cards on the back">
         <img src="/assets/csa/print.webp" data-title="print details" alt="CSA Cultural Show tassel and Crazy Rich Asians playing cards with a lotus and knotted cord">
       </div>
     </section>
-    <dl class="sheet-facts">
-      <div><dt>timeline</dt><dd>2026</dd></div>
-      <div><dt>role</dt><dd>designer</dd></div>
-      <div><dt>skills</dt><dd><ul class="skills"><li>t-shirt design</li></ul></dd></div>
-    </dl>
   </template>
   <template data-project="rising-star-fund">
     <section class="gallery" aria-labelledby="sheet-title">
-      <h2 id="sheet-title">rising star fund</h2>
+      <div>
+        <h2 id="sheet-title"><span class="ink" data-ink="rising-star-fund" style="--w:12.14;--h:2.22;--up:1.75"><span>rising star fund</span></span></h2>
+        <p class="sheet-lede">logo and social media graphics for my high school nonprofit, which supports title 1 elementary schools</p>
+      </div>
       <div class="artworks">
         <img src="/assets/rising-star-fund/camp-1.webp" data-title="summer camp, day 1" alt="Garfield summer camp opening collage with the eagle mascot, games and outdoor activities">
         <img src="/assets/rising-star-fund/camp-2.webp" data-title="science experiments" alt="Film strips and snapshots of campers making foam">
@@ -315,10 +309,10 @@
     </section>
     <dl class="sheet-facts">
       <div><dt>timeline</dt><dd>dec 2023–aug 2025</dd></div>
-      <div><dt>role</dt><dd>designer</dd></div>
-      <div><dt>skills</dt><dd><ul class="skills"><li>logo design</li><li>branding</li><li>social media</li></ul></dd></div>
+      <div><dt>skills</dt><dd><ul class="skills"><li>logo design</li><li>graphic design</li><li>social media</li></ul></dd></div>
     </dl>
   </template>
+  <script src="/assets/js/ink.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/updated.js" defer></script>
 </body>

@@ -533,6 +533,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     restartLettering();
     const gallery = body.querySelector('.gallery');
     handleGalleryKey = gallery ? setupGallery(gallery) : null;
+    body.querySelectorAll('h2 .ink').forEach(title => ink.write(title, animate ? 250 : 0));
     document.title = tpl.content.querySelector('h2').textContent.trim() + ' / ' + baseTitle;
     sheet.hidden = backdrop.hidden = false;
     document.body.classList.add('sheet-open');

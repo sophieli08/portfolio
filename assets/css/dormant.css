@@ -194,11 +194,12 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     font-size: 13px; line-height: 16px;
   }
-  .dc-rail ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 620px; margin-inline: auto; }
-  .dc-rail a { height: 100%; min-height: 60px; padding: 25px 4px 6px; text-align: center; }
-  .dc-rail a::before { left: calc(50% - 3px); top: 15px; }
-  .dc-rail a[href] span { transform: none !important; }  /* the square sits above the words here, so they stay put */
+  .dc-rail ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; max-width: 620px; margin-inline: auto; }
+  .dc-rail a { padding: 14px 4px 22px; text-align: center; white-space: nowrap; }
+  .dc-rail a::before { left: calc(50% - 3px); top: 39px; }
+  .dc-rail a[href] span { transform: none !important; }  /* the square sits under the words here, so they stay put */
   .dormant-case.sheet-body { padding: 28px 0 calc(56px + env(safe-area-inset-bottom)); }
   .dormant-case [id^="dc-"] { scroll-margin-top: 84px; }
 }
 @media (max-width: 640px) { .dormant-case h1 { font-size: 30px; line-height: 36px; } }
+@media (max-width: 359px) { .dc-rail { font-size: 12px; } .dc-rail ul { gap: 0; } .dc-rail a { padding-inline: 2px; } }
