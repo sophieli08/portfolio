@@ -1,5 +1,5 @@
 // Hand-lettered project titles that write themselves on, like the name in the corner.
-// Markup: <span class="ink" data-ink="penn-spark" style="--w;--h;--up"><span>penn spark</span></span>
+// Markup: <button type="button" class="ink" data-ink="penn-spark" style="--w;--h;--up"><span>penn spark</span></button>
 // The typed words stay in the page for screen readers, and show if the lettering can't load.
 // assets/titles/*.webp hold coverage, writing time and ink color per pixel: see scripts/title-strokes.py.
 const ink = (() => {
@@ -48,13 +48,13 @@ const ink = (() => {
     };
   }
 
-  async function write(el, delay = 0) {
+  async function write(el, delay = 0, replay = false) {
     const run = el.inkRun = {};
     let state;
     try { state = await prepare(el); } catch { el.classList.add('typed'); return; }
     if (el.inkRun !== run) return;  // started again while loading
     cancelAnimationFrame(state.frame);
-    if (reduced.matches) {
+    if (reduced.matches && !replay) {
       state.draw(255 + SOFT);
       el.classList.add('written');
       return;
@@ -70,6 +70,11 @@ const ink = (() => {
       else el.classList.add('written');
     });
   }
+  // Native buttons handle tap, click, Enter and Space, including newly opened sheets.
+  document.addEventListener('click', event => {
+    const title = event.target.closest('button.ink');
+    if (title) write(title, 0, true);
+  });
   return { write };
 })();
 

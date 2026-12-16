@@ -100,9 +100,9 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     requestAnimationFrame(frame);
   }
 
-  // Let the usual project label introduce the preview, then uncover the artwork.
+  // Collage previews uncover the artwork after the intro. Piano keeps its Exploration label.
   let previewing = null;
-  document.querySelectorAll('.cover:has(.preview, .piano-preview)').forEach(cover => {
+  document.querySelectorAll('.cover:has(.preview)').forEach(cover => {
     let timer;
     cover.addEventListener('mouseenter', () => {
       if (reduceMotion) return;
@@ -402,15 +402,34 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const slugOf = path => (path.match(/^\/project\/([\w-]+)\/?$/) || [])[1];
   let openSlug = null, hideTimer;
 
-  // An animated PNG only plays from the start when it loads under a new address, so each opening
-  // swaps in a fresh blob URL of the already-downloaded file (no re-download)
-  let ucBlob = null, ucUrl = null;
-  fetch('/assets/under-construction-stacked.png').then(r => r.blob()).then(b => { ucBlob = b; }).catch(() => {});
-  function restartLettering() {
-    const img = body.querySelector('img.uc');
-    if (!img || !ucBlob) return;
-    if (ucUrl) URL.revokeObjectURL(ucUrl);
-    img.src = ucUrl = URL.createObjectURL(ucBlob);
+  // Each play needs a fresh URL to restart the one-shot PNG. Download it only on first use.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let ucBlob;
+  function setupConstruction(button) {
+    const img = button.querySelector('.uc');
+    const still = '/assets/under-construction-still.png';
+    async function play() {
+      try {
+        ucBlob ??= fetch(img.dataset.animation).then(response => {
+          if (!response.ok) throw new Error('Animation unavailable');
+          return response.blob();
+        });
+        const blob = await ucBlob;
+        if (!button.isConnected) return;
+        if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+        img.src = URL.createObjectURL(blob);
+      } catch {
+        ucBlob = null;
+        img.src = still;
+      }
+    }
+    button.onclick = play;
+    if (reduced.matches) img.src = still;
+    else play();
+  }
+
+  function releaseConstruction() {
+    body.querySelectorAll('.uc[src^="blob:"]').forEach(img => URL.revokeObjectURL(img.src));
   }
 
   function setupGallery(gallery) {
@@ -569,9 +588,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       space.style.height = footer.offsetHeight + 'px';
       footer.replaceWith(space);
     }
+    releaseConstruction();
     body.replaceChildren(tpl.content.cloneNode(true), footer);
     body.scrollTop = 0;
-    restartLettering();
+    body.querySelectorAll('.uc-replay').forEach(setupConstruction);
     const gallery = body.querySelector('.gallery');
     handleGalleryKey = gallery ? setupGallery(gallery) : null;
     body.querySelectorAll('h2 .ink').forEach(title => ink.write(title, animate ? 250 : 0));
@@ -595,7 +615,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     space.replaceWith(footer);
     document.body.classList.remove('sheet-open');
     document.title = baseTitle;
-    hideTimer = setTimeout(() => { sheet.hidden = backdrop.hidden = true; body.replaceChildren(); }, 500);
+    hideTimer = setTimeout(() => {
+      sheet.hidden = backdrop.hidden = true;
+      releaseConstruction();
+      body.replaceChildren();
+    }, 500);
     opener?.focus({ preventScroll: true });
   }
   function close() {
@@ -627,20 +651,17 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   if (start && !show(start, false)) history.replaceState(null, '', '/');
 })();
 
-// Replay for the name: shows up once the first writing has finished, then restarts it
+// Replay the original pen strokes in place, including during a previous replay.
 (() => {
   const btn = document.querySelector('.name-replay');
-  const svg = document.querySelector('.hello .name');
-  if (!btn || !svg || !svg.getAnimations) return;
-  // the full lettering fading in is the last step of the writing
-  const settle = svg.querySelector('.name-settle');
-  const cs = settle && getComputedStyle(settle);
-  const ms = cs ? (parseFloat(cs.animationDelay) + parseFloat(cs.animationDuration)) * 1000 : 0;
-  setTimeout(() => btn.classList.remove('waiting'), ms || 0);
+  if (!btn?.getAnimations) return;
+  btn.disabled = false;
+  btn.setAttribute('aria-label', 'Sophie Li, replay handwriting');
   btn.addEventListener('click', () => {
-    btn.classList.remove('spin');
-    void btn.offsetWidth;  // restart the icon spin
-    btn.classList.add('spin');
-    svg.getAnimations({ subtree: true }).forEach(a => { a.currentTime = 0; a.play(); });
+    // Reduced motion skips automatic writing but permits a deliberate replay.
+    btn.classList.add('replaying');
+    const strokes = btn.getAnimations({ subtree: true });
+    strokes.forEach(a => { a.currentTime = 0; a.play(); });
+    Promise.allSettled(strokes.map(a => a.finished)).then(() => btn.classList.remove('replaying'));
   });
 })();

@@ -27,7 +27,6 @@
       ['ordering', 'Choosing dinner from a tablet menu'],
       ['noodles', 'A Korean corn dog and noodles'],
       ['banh-mi', 'Bánh mì and an iced matcha'],
-      ['beli-review', 'A pasta restaurant review on Beli'],
     ],
     'star-calligraphy': [
       ['rainbow', 'The word rainbow hand-lettered in eight colors in a spiral notebook'],

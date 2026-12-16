@@ -71,7 +71,6 @@ header::after {
 .nav a { color: inherit; text-decoration: none; transition: color 0.2s; }
 .nav a:hover { color: var(--blue-deep); }
 .nav a[aria-current="page"] { font-style: italic; color: var(--blue-deep); }  /* the page you're on: italic and darker */
-.hello a { display: block; }   /* the name links to about */
 .hello img { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }  /* the lettering is art, not text to select or drag */
 .intro-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .hello img { display: block; width: 134px; height: auto; margin-left: -2px; }  /* hand-lettered name, sized to sit with the nav */
@@ -423,8 +422,8 @@ main.construction {
 .name-settle { opacity: 0; animation: settle 0.5s ease forwards; }
 @keyframes settle { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  #pen path { animation: none; stroke-dashoffset: 0; }
-  .name-settle { animation: none; opacity: 1; }
+  .name-replay:not(.replaying) #pen path { animation: none; stroke-dashoffset: 0; }
+  .name-replay:not(.replaying) .name-settle { animation: none; opacity: 1; }
 }
 
 
@@ -488,7 +487,12 @@ body.sheet-open { overflow: hidden; }
 .sheet-facts dd { margin: 0; color: var(--blue-deep); }
 .case-status { text-align: center; }
 .case-status figcaption { margin-top: 16px; font-style: italic; color: var(--blue); }
-.case-status .uc { display: block; width: 70%; height: auto; margin-inline: auto; }
+.uc-replay {
+  display: block; width: 70%; margin-inline: auto; padding: 0;
+  border: 0; background: none; cursor: pointer;
+}
+.uc-replay:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; }
+.uc-replay .uc { display: block; width: 100%; height: auto; }
 @media (max-width: 640px) {
   .sheet { top: 24px; width: 100%; }
   .sheet-body { padding-top: 40px; }
@@ -506,19 +510,13 @@ body.sheet-open { overflow: hidden; }
 .sheet-close:focus-visible { border-radius: var(--radius); }
 img.sheet-icon { display: block; object-fit: cover; background: none; }
 
-/* replay for the name: just the circular arrow, next to the lettering, once the first play is done */
-.hello { display: flex; align-items: center; gap: 14px; }
+/* The signature itself replays the handwriting. */
 .name-replay {
-  display: grid; place-items: center; width: 28px; height: 28px; margin-top: 6px;  /* the lettering's ink sits a little low in its box */
-  border: 0; padding: 0; background: none; color: var(--blue); cursor: pointer;
-  transition: color 0.2s, opacity 0.3s ease, visibility 0.3s;
+  display: grid; align-items: center; min-height: 44px;
+  border: 0; padding: 0; background: none; cursor: pointer;
 }
-.name-replay:hover { color: var(--blue-deep); }
-.name-replay.waiting { opacity: 0; visibility: hidden; }
-.name-replay svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.name-replay.spin svg { animation: spin 0.5s ease; }
+.name-replay:disabled { opacity: 1; pointer-events: none; }
 .name-replay:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; border-radius: var(--radius); }
-@media (prefers-reduced-motion: reduce) { .name-replay { display: none; } }
 
 /* skills on a project page: one per line, each with the little rounded square */
 .skills { list-style: none; margin: 0; padding: 0; }
@@ -778,9 +776,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
-  .hello { gap: 0; }
   .hello .name { width: clamp(108px, 32vw, 160px); }
-  .name-replay { width: 40px; height: 44px; margin: 0; }
   .filters { flex-direction: row; gap: 0; align-items: center; margin-right: -8px; }
   .filters button { padding: 0 8px; min-height: 44px; min-width: 28px; text-align: center; display: grid; place-items: center; }
   .filters button .f { position: relative; }
@@ -824,13 +820,16 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .socials { order: -1; margin: 0; gap: 6px; }
 }
 @media (max-width: 359px) {
-  .name-replay { display: none; }
   .filters button { padding-inline: 6px; }
 }
 
 /* Hand-lettered titles (ink.js). --ink is the height of a lowercase letter, the same for every title so they
    all match; --w and --h are each drawing's size and --up its baseline, in those heights. */
-.ink { position: relative; display: inline-block; }
+button.ink {
+  position: relative; display: inline-block; padding: 0; border: none; background: none;
+  font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; touch-action: manipulation;
+}
+button.ink:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 3px; border-radius: var(--radius); }
 .ink canvas {
   position: absolute; left: -2px; top: 0; pointer-events: none;
   width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink));
