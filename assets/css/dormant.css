@@ -67,8 +67,7 @@
 
 img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* Whole phones, small, on a wide panel with plenty of room around them */
-.dc-hero .dc-boot { margin-bottom: 20px; row-gap: 36px; }
-#dc-tagline { font-family: inherit; font-size: clamp(16px, 2vw, 20px); line-height: 1.35; text-wrap: balance; padding-inline: 16px; }
+.dc-hero .dc-boot { margin-bottom: 20px; container-type: inline-size; }
 .dc-hero .dc-tools { grid-column: 1 / -1; }
 @media (min-width: 941px) {
   .dc-hero .sheet-facts { grid-template-columns: repeat(5, auto); justify-content: space-between; }
@@ -117,10 +116,9 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dormant-case .dc-page :is(h3, h4) { font-weight: 600; text-wrap: balance; }
 .dormant-case .dc-page h3 { font-size: 30px; line-height: 36px; letter-spacing: -0.025em; }
 .dormant-case .dc-page h4 { font-size: 22px; line-height: 28px; letter-spacing: -0.015em; }
-/* italics are the quiet voice: the line above a heading and the words with a picture */
-.dc-label, .dormant-case figcaption { font-style: italic; color: var(--blue); }
-.dc-label { margin-bottom: 8px; }
-.dc-num { font-style: normal; font-variant-numeric: tabular-nums; color: var(--blue-deep); }
+.dormant-case figcaption { font-style: italic; color: var(--blue); }
+.dc-label { margin-bottom: 8px; color: var(--blue); }
+.dc-num { font-variant-numeric: tabular-nums; color: var(--blue-deep); }
 .dc-solution, .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
 .dc-chapter > .dc-part + .dc-part, .dc-identity { margin-top: clamp(40px, 5vw, 60px); }
 .dc-chapter > h3 + .dc-part { margin-top: 32px; }
@@ -254,6 +252,24 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-boot .trace { fill: none; stroke: var(--moon); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24 76; opacity: 0; }
 .dc-boot .clip { overflow: hidden; }
 .dc-boot .word { display: block; font: 800 58px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -2px; }
+/* Only the case study has a tagline. Center the house alone before revealing both lines. */
+.dc-hero .dc-boot .lock {
+  --house: 1.14em;
+  --slide: calc((100% - var(--house)) / 2);
+  align-items: stretch; gap: .24em; scale: none; font-size: min(16cqw, 87px);
+}
+.dc-hero .mark { width: var(--house); height: var(--house); }
+.dc-hero .clip {
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-align: left; width: 3.78em; padding-bottom: .027em;
+}
+.dc-hero .word { font-size: 1em; line-height: .8; letter-spacing: -.034em; }
+#dc-tagline { font-size: .21em; font-style: italic; line-height: 1.1; text-wrap: balance; padding-left: .12em; }
+@container (max-width: 380px) {
+  .dc-hero .dc-boot .lock { --house: 1.52em; }
+  .dc-hero .word { line-height: .86; }
+  #dc-tagline { font-size: .265em; }
+}
 /* Reserve the final width so the words never rewrap during the entrance. */
 .dc-identity-title {
   --house: clamp(54px, 8vw, 72px);
@@ -286,7 +302,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   @keyframes boot-spin { 0%, 54% { transform: rotate(180deg) } 71%, 100% { transform: rotate(0deg) } }
   @keyframes boot-click { 0%, 70% { transform: scaleX(.77) } 74% { transform: scaleX(1.12) } 79%, 100% { transform: scaleX(1) } }
   @keyframes boot-pulse { 0%, 67% { transform: scale(1.7) } 74% { transform: scale(.94) } 80%, 100% { transform: scale(1) } }
-  @keyframes boot-lock { 0%, 80% { transform: translateX(116.5px) } 97%, 100% { transform: translateX(0) } }
+  @keyframes boot-lock { 0%, 80% { transform: translateX(var(--slide, 116.5px)) } 97%, 100% { transform: translateX(0) } }
   @keyframes boot-tagline { from { opacity: 0; } to { opacity: 1; } }
   @keyframes boot-word { 0%, 81% { transform: translateX(-110%); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
 }
@@ -300,7 +316,6 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   /* the caption is above the phone here, so the phone grows in place and stays whole instead of being cut off under it */
   .dc-zoom { --zoom: 1.5; }
   .dc-song-caption { grid-row: 3; max-width: none; }
-  .dc-hero .dc-boot { row-gap: 10px; }
   .dc-zoom .dc-stage { aspect-ratio: 4 / 5; }
   .dc-zoom .dc-demo { transform-origin: 50% 50%; }
   .dc-panel { --inset: 16px; }

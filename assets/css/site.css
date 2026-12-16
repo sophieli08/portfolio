@@ -325,7 +325,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   .cover:hover { transform: scale(1.01); }
 }
 /* hovering a card turns its title blue; the little square is kept for "you are here" in the lists */
-.project-title { font-style: italic; transition: color 0.2s; }
+.project-title { transition: color 0.2s; }
 .project[href="/piano"] .project-title::after { content: " ♪" / ""; font-size: 17px; }
 .project:is(:hover, :focus-visible) .project-title { color: var(--blue-deep); }
 .project:focus-visible .cover { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
@@ -773,6 +773,18 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 @media (max-width: 359px) {
   .filters button { padding-inline: 6px; }
+}
+
+/* Share the label treatment while retaining each context's color and weight. */
+.filters button, .gallery-modes button, .project-meta, .sheet-facts dt,
+.dc-label, .sheet-body .dc-times dt {
+  font-size: 13px;
+  line-height: 23px;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+@media (max-width: 480px) {
+  .filters button, .project-meta { font-size: 12px; letter-spacing: .065em; }
 }
 
 /* Hand-lettered titles (ink.js). --ink is the height of a lowercase letter, the same for every title so they
