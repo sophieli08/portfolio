@@ -17,18 +17,18 @@ if (blanket) {
   const photos = [
     ['', card.getAttribute('aria-label')],
     ['/assets/burrito-tennis.webp', 'sharing my burrito blanket by the tennis courts'],
-    ['/assets/burrito-couch.webp', 'wrapped in my burrito blanket on the couch'],
+    ['/assets/burrito-couch.webp', 'wrapped in my burrito blanket on the couch', '0 40%', '128%'],  // closer in, with my face in the middle
     ['/assets/burrito-headphones.webp', 'laughing in my burrito blanket with headphones on'],
     ['/assets/burrito-bus.webp', 'hiding under my burrito blanket on the bus'],
     ['/assets/burrito-window.webp', 'asleep in my burrito blanket by the bus window'],
   ];
   let next = 0;
   blanket.addEventListener('pointerenter', () => {
-    const [src, description] = photos[next];
+    const [src, description, position = '', size = ''] = photos[next];
     card.style.backgroundImage = src ? `url("${src}")` : '';
-    // the first photo has its own framing in the CSS; the rest fill the card
-    card.style.backgroundPosition = src ? 'center' : '';
-    card.style.backgroundSize = src ? 'cover' : '';
+    // photos fill the card as set in the CSS, unless they have their own framing above
+    card.style.backgroundPosition = position;
+    card.style.backgroundSize = size;
     card.setAttribute('aria-label', description);
     next = (next + 1) % photos.length;
     // Warm the next photo only once someone has found the blanket.
@@ -269,26 +269,9 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const card = cover.closest('.project');
   const clips = cover.querySelectorAll('.preview video');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  // At rest the house turns into the wordmark: once when the card appears, and again after each preview.
-  const boot = cover.querySelector('.dc-boot');
-  let shown = false;
-  function playLogo() {
-    boot.classList.remove('ready', 'go');
-    boot.getBoundingClientRect();  // restart from the first frame
-    boot.classList.add('ready', 'go');
-  }
-  boot.classList.add('ready');
-  const seen = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    playLogo();
-    seen.disconnect();
-  }, { threshold: .5 });
-  seen.observe(cover);
   function sync() {
     const showing = cover.classList.contains('preview-active') || card.matches(':focus-visible') ||
       (card.matches(':hover') && !card.parentElement.classList.contains('scroll-previews'));
-    if (shown && !showing) playLogo();
-    shown = showing;
     const play = showing && !reduced.matches && !document.hidden && !document.body.classList.contains('sheet-open');
     clips.forEach(clip => play ? clip.play().catch(() => {}) : clip.pause());
   }

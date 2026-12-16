@@ -146,7 +146,7 @@ footer {
   bottom: calc(100% + 16px);
   width: 176px;
   aspect-ratio: 4 / 5;
-  background: url(/assets/burrito.jpg) 17% 0 / 176% no-repeat;  /* this photo only: closer in, with my face in the middle. site.js resets it for the others */
+  background: url(/assets/burrito.jpg) center / cover no-repeat;  /* site.js swaps in the other photos */
   border-radius: 14px;
   opacity: 0;
   transform: translateX(-50%) translateY(10px) scale(0.9) rotate(-3deg);
@@ -505,9 +505,9 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 
 /* Each cover has a still composition. Only animate the visible ones. */
 .cover.dormant { background: #e8ece3; container-type: size; }
-/* the case study's loading animation, sized to the card */
+/* the case study's logo, sized to the card */
 .cover .dc-boot { display: grid; height: 100%; background: none; }
-.cover .dc-boot .lock { scale: .8; scale: tan(atan2(100cqw, 410px)); }
+.cover .dc-boot .lock { scale: .8; scale: calc(100cqw / 410px); }  /* tan(atan2()) blows up and flips in Safari 26 */
 .cover.signal { background: #e5f0fa; display: grid; place-items: center; }
 .cover.signal img { position: relative; width: 28%; height: auto; z-index: 1; }
 .cover.spark { background: #fefaef; }
