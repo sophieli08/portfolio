@@ -57,11 +57,13 @@
   // Reveal each comparison and the identity heading once as it enters view.
   study.querySelectorAll('.dc-pair, .dc-identity-title').forEach((panel) => {
     panel.classList.add('ready');  // holds the first frame
+    // Wait until the whole heading is comfortably inside the viewport before the house slides in.
+    const heading = panel.classList.contains('dc-identity-title');
     const arrived = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+      if (!entry.isIntersecting || (heading && entry.intersectionRatio < 1)) return;
       panel.classList.add('go');
       arrived.disconnect();
-    }, { threshold: .6 });
+    }, heading ? { threshold: 1, rootMargin: '0px 0px -96px' } : { threshold: .6 });
     arrived.observe(panel);
   });
 

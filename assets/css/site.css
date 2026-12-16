@@ -238,8 +238,8 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   clip-path: inset(62.5% 5% 5.9%); translate: 0 -28.2%;
 }
 .cover .piano-score { opacity: 0; clip-path: inset(0 0 65.7%); }
-.piano-open .piano-preview { translate: 0 0; }
-.cover.piano-open .piano-score { opacity: 1; clip-path: inset(0 0 37.5%); }
+.preview-active .piano-preview { translate: 0 0; }
+.cover.preview-active .piano-score { opacity: 1; clip-path: inset(0 0 37.5%); }
 .piano-playing .piano-preview { clip-path: inset(0); }
 @media (prefers-reduced-motion: no-preference) {
   .piano-preview, .piano-score {
@@ -249,7 +249,6 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   .piano-preview { transition-property: translate; }
   .piano-score { transition-property: opacity, clip-path; }
 }
-.project:hover .cover { transform: translateY(-4px); }
 .project-info { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
 .project-title, .sheet-body :is(h3, h4, .sheet-subhead) { font-weight: 600; font-size: 17px; line-height: 24px; letter-spacing: -0.01em; color: var(--blue-deep); }
 .project-line { grid-column: 1; }
@@ -320,7 +319,11 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 @keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .project { animation: none; } }
 .cover { border-radius: 10px; box-shadow: none; background: var(--tint, #eeeefb); }
-.project:hover .cover { transform: translateY(-3px); }
+/* Keep the lower edge under the pointer as the image lifts. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 941px) {
+  .cover { transform-origin: bottom; }
+  .cover:hover { transform: scale(1.01); }
+}
 /* hovering a card turns its title blue; the little square is kept for "you are here" in the lists */
 .project-title { font-style: italic; transition: color 0.2s; }
 .project[href="/piano"] .project-title::after { content: " ♪" / ""; font-size: 17px; }
@@ -498,17 +501,15 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .cover.rsf img { object-fit: contain; mix-blend-mode: multiply; }
 @media (prefers-reduced-motion: no-preference) {
   .cover { --motion: paused; }
-  body:not(.sheet-open) .cover.in-view { --motion: running; }
+  body:not(.sheet-open) .cover.preview-active { --motion: running; }
 
-  /* Only the logo at rest; the rings go out on hover or focus. */
   .signal::before, .signal::after {
     content: ""; position: absolute; width: 28%; aspect-ratio: 1; border-radius: 50%;
     background: #96c5ec; opacity: 0; animation: 4.8s ease-out infinite both var(--motion);
   }
   .signal::after { animation-delay: .72s; }
-  body:not(.sheet-open) .projects:not(.scroll-previews) .project:hover,
-  body:not(.sheet-open) .projects:not(:has(.project:hover)) .project:focus-visible {
-    & .signal::before, & .signal::after { animation-name: broadcast; }
+  .signal.preview-active {
+    &::before, &::after { animation-name: broadcast; }
   }
   @keyframes broadcast {
     0% { transform: scale(.98); opacity: .65; }
@@ -526,10 +527,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .cover .preview, .cover-art {
     transition: opacity .3s ease, transform .55s cubic-bezier(.22,.75,.25,1);
   }
-  /* A restored keyboard focus after closing a gallery should yield to the pointer. */
-  body:not(.sheet-open) .cover.preview-active,
-  body:not(.sheet-open) .projects:not(.scroll-previews) .project:hover,
-  body:not(.sheet-open) .projects:not(:has(.project:hover)) .project:focus-visible {
+  .cover.preview-active {
     & .preview { opacity: 1; transform: none; }
     & .cover-art { opacity: 0; transform: translateY(-18%) scale(.86); }
     & .shirt-roll { display: block; }
@@ -589,7 +587,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project .cover { transition: none; }
-  .project:hover .cover { transform: none; }
 }
 
 /* Design galleries use the same sheet, type and corners as project write-ups. */
@@ -715,7 +712,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 /* The signature and filters share one pinned row on phones and small tablets. */
 @media (max-width: 940px) {
   :root {
-    --gutter: clamp(16px, 5vw, 32px);
+    --gutter: max(clamp(16px, 5vw, 32px), env(safe-area-inset-left), env(safe-area-inset-right));
     --blue: #718ac3;
     --blue-deep: #526fb6;
   }
@@ -727,6 +724,11 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     background: rgb(255 255 255 / 93%);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
+  }
+  /* Keep scrolling artwork out of the status area, even when Safari moves its bars. */
+  .masthead::before {
+    content: ""; position: absolute; inset: -100% 0 calc(100% - env(safe-area-inset-top));
+    background: #fff; pointer-events: none;
   }
   .hello .name { width: clamp(108px, 32vw, 160px); }
   .filters { flex-direction: row; gap: 0; align-items: center; margin-right: -8px; }
@@ -744,7 +746,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .projects { gap: 26px 18px; }
   .project { gap: 10px; }
   .project-title, .sheet-body :is(h3, h4, .sheet-subhead) { font-size: 18px; }
-  .project:hover .cover { transform: none; }
   footer {
     grid-template-columns: 1fr auto; align-items: center; gap: 12px;
     padding: 16px var(--gutter) calc(18px + env(safe-area-inset-bottom));

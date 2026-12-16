@@ -224,129 +224,92 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   }
 }
 
-// Pause the grid behind an open project. The piano rests as just its keys; on hover, keyboard focus or
-// touch scroll it opens to the score (see the CSS) and then plays. The poster covers blocked autoplay.
-(() => {
-  const video = document.querySelector('.piano-preview');
-  const card = video?.closest('.project');
-  const cover = video?.closest('.cover');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let hovered = false;  // not :hover, which can stick after a tap or a trip to the piano's tab
-  function syncPiano() {
-    if (!video) return;
-    const visible = !document.hidden && cover.classList.contains('in-view');
-    if (!visible) hovered = false;
-    const open = visible && !reduced.matches && !document.body.classList.contains('sheet-open') &&
-      (hovered || card.matches(':focus-visible') || cover.classList.contains('preview-active'));
-    if (open === cover.classList.contains('piano-open')) return;
-    cover.classList.toggle('piano-open', open);
-    if (!open) {
-      cover.classList.remove('piano-playing');
-      video.pause();
-      if (video.currentTime) video.currentTime = 0;
-      return;
-    }
-    video.preload = 'auto';  // load while the keys slide
-    // Reversing a transition cancels its finished promise. Only uncover the full
-    // video once the slide has settled and playback actually starts.
-    Promise.all(video.getAnimations().map(a => a.finished)).then(async () => {
-      if (!cover.classList.contains('piano-open')) return;
-      await video.play();
-      if (!video.paused) cover.classList.add('piano-playing');
-    }).catch(() => {});  // interrupted slide or blocked autoplay leaves the still in place
-  }
-  function hover(e) {
-    const over = e.type !== 'pointerleave' && e.pointerType !== 'touch';
-    if (over === hovered) return;
-    hovered = over;
-    syncPiano();
-  }
-  ['pointerenter', 'pointermove', 'pointerleave'].forEach(type => card?.addEventListener(type, hover));
-  ['focus', 'blur'].forEach(type => card?.addEventListener(type, syncPiano));
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      entry.target.classList.toggle('in-view', entry.intersectionRatio >= .3);
-    }
-    syncPiano();
-  }, { threshold: .3 });
-  document.querySelectorAll('.projects .cover').forEach(cover => observer.observe(cover));
-  const classes = new MutationObserver(syncPiano);
-  classes.observe(document.body, { attributeFilter: ['class'] });
-  if (cover) classes.observe(cover, { attributeFilter: ['class'] });
-  document.addEventListener('visibilitychange', syncPiano);
-  reduced.addEventListener('change', syncPiano);
-})();
-
-// Dormant's preview is three phones with short clips inside: they load and play only while the card is showing them.
-(() => {
-  const cover = document.querySelector('.cover.dormant');
-  if (!cover) return;
-  const card = cover.closest('.project');
-  const clips = cover.querySelectorAll('.preview video');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  function sync() {
-    const showing = cover.classList.contains('preview-active') || card.matches(':focus-visible') ||
-      (card.matches(':hover') && !card.parentElement.classList.contains('scroll-previews'));
-    const play = showing && !reduced.matches && !document.hidden && !document.body.classList.contains('sheet-open');
-    clips.forEach(clip => play ? clip.play().catch(() => {}) : clip.pause());
-  }
-  ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(type => card.addEventListener(type, sync));
-  new MutationObserver(sync).observe(cover, { attributeFilter: ['class'] });
-  new MutationObserver(sync).observe(document.body, { attributeFilter: ['class'] });
-  document.addEventListener('visibilitychange', sync);
-  reduced.addEventListener('change', sync);
-})();
-
-// Reveal the design under the reader's eye, leaving the edges of the feed still.
+// Touch previews every visible cover. A mouse previews only the image under the
+// cursor, while keyboard users can still focus the whole project link.
 (() => {
   const grid = document.querySelector('.projects');
   if (!grid) return;
+  const covers = grid.querySelectorAll('.cover');
   const touch = matchMedia('(hover: none), (pointer: coarse)');
-  const covers = Array.from(grid.querySelectorAll('.cover > :is(.preview, .piano-preview)'), preview => preview.parentElement);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let active, frame, timer, touchX = 0;
+  const visible = new Set();
+  let hovered, focused;
 
-  function select(cover) {
-    if (cover === active) return;
-    active?.classList.remove('preview-active');
-    active = cover;
-    active?.classList.add('preview-active');
+  function play(video) {
+    video.muted = true;
+    video.play().catch(() => {});  // Keep the poster if the browser blocks autoplay.
   }
-  function reset() {
-    grid.classList.toggle('scroll-previews', touch.matches);
-    cancelAnimationFrame(frame);
-    frame = 0;
-    clearTimeout(timer);
-    select(null);
-  }
-  function preview() {
-    frame = 0;
-    // On tablets the finger's column breaks a tie between covers in the same row.
-    const line = innerHeight * .56;
-    let nearest = null, distance = Infinity;
+  function sync() {
+    const enabled = !reduced.matches && !document.hidden && !document.body.classList.contains('sheet-open');
     for (const cover of covers) {
-      const { top, bottom, left, right } = cover.getBoundingClientRect();
-      if (line < top || line > bottom) continue;
-      const dx = Math.abs(touchX - (left + right) / 2);
-      if (dx < distance) {
-        nearest = cover;
-        distance = dx;
+      const active = enabled && visible.has(cover) && (touch.matches || cover === (focused || hovered));
+      if (active === cover.classList.contains('preview-active')) continue;
+      cover.classList.toggle('preview-active', active);
+      for (const video of cover.querySelectorAll('video')) {
+        if (active) play(video);
+        else {
+          video.pause();
+          if (video.classList.contains('piano-preview')) {
+            cover.classList.remove('piano-playing');
+            if (video.currentTime) video.currentTime = 0;
+          }
+        }
       }
     }
-    select(nearest);
   }
-  window.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-  window.addEventListener('scroll', () => {
-    if (!touch.matches || reduced.matches || document.body.classList.contains('sheet-open')) return;
-    if (!frame) frame = requestAnimationFrame(preview);
-    clearTimeout(timer);
-    timer = setTimeout(reset, 2200); // let the preview play briefly, then return to the still
-  }, { passive: true });
-  reset();
-  touch.addEventListener('change', reset);
-  reduced.addEventListener('change', reset);
-  document.addEventListener('visibilitychange', reset);
-  grid.addEventListener('focusin', reset);
+
+  // Reveal the full video only once it plays and the keys have finished sliding.
+  const piano = grid.querySelector('.piano-preview');
+  piano?.addEventListener('playing', () => {
+    Promise.all(piano.getAnimations().map(a => a.finished)).then(() => {
+      if (!piano.paused) piano.closest('.cover').classList.add('piano-playing');
+    }).catch(() => {});  // Reversing the slide cancels the transition.
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    sync();
+  });
+  covers.forEach(cover => {
+    observer.observe(cover);
+    const card = cover.closest('.project');
+    card.addEventListener('focus', () => {
+      if (card.matches(':focus-visible')) focused = cover;
+      sync();
+    });
+    card.addEventListener('blur', () => { focused = null; sync(); });
+    cover.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      hovered = cover;
+      sync();
+    });
+    cover.addEventListener('pointerleave', () => { hovered = null; sync(); });
+  });
+  // Tabbing can scroll another cover under a stationary pointer. Only real movement takes over.
+  let pointerX, pointerY;
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || (e.clientX === pointerX && e.clientY === pointerY)) return;
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    if (!focused) return;
+    focused = null;
+    sync();
+  });
+  // Some browsers require a gesture even for muted, inline video.
+  function retryPlayback() {
+    grid.querySelectorAll('.preview-active video').forEach(video => {
+      if (video.paused) play(video);
+    });
+  }
+  document.addEventListener('touchend', retryPlayback, { passive: true });
+  document.addEventListener('keydown', retryPlayback);
+  new MutationObserver(sync).observe(document.body, { attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', sync);
+  touch.addEventListener('change', sync);
+  reduced.addEventListener('change', sync);
 })();
 
 // Work filter: show only the cards tagged with the chosen category ("all" shows everything)

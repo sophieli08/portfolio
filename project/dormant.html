@@ -22,7 +22,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/assets/titles/dormant.webp" as="image">
   <link rel="preload" href="/assets/fonts/figtree-latin-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/dormant.css">
@@ -42,13 +41,11 @@
     </div>
     <main class="sheet-body dormant-case">
       <section class="dc-hero" id="dc-overview" aria-labelledby="sheet-title">
-        <figure class="dc-hero-media">
-        <button type="button" class="dc-stage dc-boot" aria-label="Replay the Dormant opening animation">
+        <h1 id="sheet-title" class="dc-sr">Dormant</h1>
+        <button type="button" class="dc-stage dc-boot" aria-label="Replay the Dormant opening animation" aria-describedby="dc-tagline">
           <span class="lock"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="boot-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><path class="trace" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z" pathLength="100"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#boot-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg><span class="clip"><span class="word" aria-hidden="true">dormant</span></span></span>
+          <span id="dc-tagline">A more social way to study on campus</span>
         </button>
-        </figure>
-        <h1 id="sheet-title"><button type="button" class="ink" aria-description="Replay lettering" data-ink="dormant" style="--w:5.91;--h:1.95;--up:1.77"><span>Dormant</span></button></h1>
-        <p class="sheet-lede">A more social way to study on campus</p>
         <p class="sheet-links"><a class="sheet-link" href="https://trydormant.vercel.app" target="_blank" rel="noopener">Web ↗</a> / iOS (TestFlight)</p>
         <dl class="sheet-facts">
           <div><dt>Timeline</dt><dd>Nov-Dec 2026</dd></div>
@@ -72,7 +69,7 @@
             <p>This Penn Spark project began with Ryan Saito’s initial design and Kevin Chen’s initial Supabase setup. I redesigned the app, built on that foundation and later created the iOS version. Dormant also runs on the web, deployed through Vercel.</p>
           </div>
           <figure class="dc-panel">
-          <figcaption><span class="dc-caption">Home</span> <span>Starting a session</span></figcaption>
+          <figcaption><span class="dc-caption">Home</span></figcaption>
           <div class="dc-stage dc-pair dc-phones" role="group" aria-label="Home design comparison">
             <figure>
               <img src="/assets/dormant/home-initial.webp" width="600" height="1170" loading="lazy" alt="The original Home design puts Lock in below the streak and weekly hours.">
@@ -101,7 +98,7 @@
               <p>Home suggests the nearest building. If it has several study places, students choose the spot inside. They can add topics, tag study partners and choose an open session or a focus timer.</p>
             </div>
           <figure class="dc-panel dc-player">
-            <figcaption><span class="dc-caption">Session setup</span><span class="dc-sr" id="dc-setup-description">. Home switches from an open session to Focus and shows how to select a study topic.</span></figcaption>
+            <figcaption><span class="dc-caption">Start a session</span><span class="dc-sr" id="dc-setup-description">. Home switches from an open session to Focus and shows how to select a study topic.</span></figcaption>
             <div class="dc-stage dc-phones">
               <button type="button" class="dc-demo dc-dark" data-title="Session setup" aria-label="Play session setup" aria-describedby="dc-setup-description">
                 <video muted playsinline loop preload="none" width="600" height="1170" aria-hidden="true"
@@ -118,13 +115,14 @@
               <p>I chose automatic posting to make Dormant more social. Someone can save a timelapse to their phone using the share feature, then delete it for everyone else.</p>
             </div>
           <figure class="dc-panel dc-player dc-zoom">
-            <figcaption><span class="dc-caption">Timelapse and choosing a song excerpt</span><span class="dc-sr" id="dc-post-description">. A two-hour study session plays back with a progress bar and caption. Below it, a song card has the cover art, a pause control, a Change button and a waveform with a Choose part button.</span></figcaption>
+            <figcaption><span class="dc-caption">Completed timelapse</span><span class="dc-sr" id="dc-post-description">. A two-hour study session plays back with a progress bar and caption. Below it, a song card has the cover art, a pause control, a Change button and a waveform with a Choose part button.</span></figcaption>
             <div class="dc-stage dc-phones">
               <button type="button" class="dc-demo" data-title="Study timelapse" aria-label="Play study timelapse" aria-describedby="dc-post-description">
                 <video muted playsinline loop preload="none" width="600" height="1170" aria-hidden="true"
                        poster="/assets/dormant/timelapse.webp" src="/assets/dormant/timelapse.mp4"></video>
               </button>
             </div>
+            <span class="dc-song-caption">Choosing a song excerpt</span>
           </figure>
             <div class="dc-copy">
               <p>At the end of a session, students can choose a song to sum it up. Users said they enjoyed seeing others study and found it motivating. They also liked choosing a song as a reward for finishing.</p>
@@ -137,7 +135,7 @@
               <p>I added groups to make studying feel collaborative and fun. A group can see who is studying now, follow a streak, chat and compare activity on a leaderboard. A notifications view makes reactions, comments and tags visible.</p>
             </div>
             <figure class="dc-panel">
-            <figcaption><span class="dc-caption">Friends</span> <span>Groups and visibility</span></figcaption>
+            <figcaption><span class="dc-caption">Friends and groups</span></figcaption>
             <div class="dc-stage dc-pair dc-phones" role="group" aria-label="Friends design comparison">
             <figure>
               <img src="/assets/dormant/friends-initial.webp" width="600" height="1170" loading="lazy" alt="The original Friends screen groups students by current study activity and shows a weekly recap.">
@@ -181,10 +179,10 @@
             </div>
           </figure>
             <div class="dc-copy">
-              <p>I couldn’t include every place someone might study. A missing spot can be added for the person immediately and pitched to the team. I receive the pitch, review it and can add photos before approving it for everyone.</p>
+              <p>I couldn’t include every place someone might study. A missing spot can be added for the person immediately and pitched to the team. I review the pitch with Ryan and can add photos before approving it for everyone.</p>
             </div>
             <figure class="dc-panel">
-            <figcaption><span class="dc-caption">Explore</span> <span>Filters</span></figcaption>
+            <figcaption><span class="dc-caption">Explore</span></figcaption>
             <div class="dc-stage dc-pair dc-phones" role="group" aria-label="Explore design comparison">
               <figure>
                 <img src="/assets/dormant/explore-initial.webp" width="600" height="1170" loading="lazy" alt="The original Explore screen shows a search field above a list of campus study spots.">
@@ -246,7 +244,7 @@
               <p>The original Week, Month and All views used the same bar chart. That worked for comparing days in a week. For a month, I wanted to see which days I studied and be able to look back at one of them.</p>
             </div>
             <figure class="dc-panel">
-            <figcaption><span class="dc-caption">Sessions</span> <span>Month view</span></figcaption>
+            <figcaption><span class="dc-caption">Sessions views</span></figcaption>
             <div class="dc-stage dc-pair dc-phones" role="group" aria-label="Sessions design iteration">
             <figure>
               <img src="/assets/dormant/sessions-initial.webp" width="600" height="1170" loading="lazy" alt="Week, Month and All share a range selector above an hours chart.">
@@ -276,7 +274,7 @@
             <p>I also added GitHub-inspired badges to encourage people to explore the app and collect achievements.</p>
           </div>
           <figure class="dc-panel dc-player">
-            <figcaption><span class="dc-caption">Profile</span> <span>Campus explorer</span><span class="dc-sr" id="dc-badges-description">. The profile badge grid opens the Campus explorer badge and its collection goal.</span></figcaption>
+            <figcaption><span class="dc-caption">Profile badges</span><span class="dc-sr" id="dc-badges-description">. The profile badge grid opens the Campus explorer badge and its collection goal.</span></figcaption>
             <div class="dc-stage dc-phones">
               <button type="button" class="dc-demo dc-dark" data-title="Badge detail" aria-label="Play badge detail" aria-describedby="dc-badges-description">
                 <video muted playsinline loop preload="none" width="600" height="1170" aria-hidden="true"
@@ -288,6 +286,7 @@
         <section class="dc-part dc-copy">
           <h3>Real users filled our free storage</h3>
           <p>Kevin created the initial Supabase setup. I built on it, working on email code verification and initially restricting sign-up to Penn emails to avoid accounts made with arbitrary addresses.</p>
+          <p>I later opened sign-up to students at other universities, adding their email domains one by one.</p>
           <p>At first, I thought Supabase’s free plan would be enough for storage. I underestimated how much space photos and videos would take up as more people joined, and they filled it.</p>
           <p>I wanted to keep everything free, so I moved photo and video storage to Cloudflare R2. Verification and user storage stayed in Supabase. By mid-December, students at Penn and other schools were using the beta.</p>
         </section>
@@ -326,7 +325,6 @@
     </a>
     </div>
   </footer>
-  <script src="/assets/js/ink.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/updated.js"></script>
   <script src="/assets/js/dormant.js"></script>

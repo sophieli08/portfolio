@@ -65,20 +65,10 @@
   .dc-top:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
 }
 
-/* The title waits for its lettering, keeping its place, instead of showing the typed word first. Screen readers still get
-   the word. It shows if the lettering can't load (.typed), without JavaScript, or after 6 seconds as a last resort. */
-.dc-hero h1 .ink:not(.typed) { --ink: clamp(21px, 6.3vw, 30px); width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink)); vertical-align: top; }
-.dc-hero h1 .ink:not(.inked, .typed) > span { animation: title-typed 0.01s 6s both; }
-@keyframes title-typed { from { opacity: 0; } to { opacity: 1; } }
-@media (scripting: none) { .dc-hero h1 .ink > span { animation: none !important; } }
-
-/* Level the handwritten baseline as a single piece, preserving the original proportions. */
-.dc-hero h1 .ink canvas { transform: rotate(1deg); }
-.dc-hero .sheet-lede { font-style: italic; }
-
 img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* Whole phones, small, on a wide panel with plenty of room around them */
-.dc-hero-media { margin: 0 0 36px; }
+.dc-hero .dc-boot { margin-bottom: 20px; row-gap: 36px; }
+#dc-tagline { font-family: inherit; font-size: clamp(16px, 2vw, 20px); line-height: 1.35; text-wrap: balance; padding-inline: 16px; }
 .dc-hero .dc-tools { grid-column: 1 / -1; }
 @media (min-width: 941px) {
   .dc-hero .sheet-facts { grid-template-columns: repeat(5, auto); justify-content: space-between; }
@@ -118,8 +108,11 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 }
 
 /* One column: a heading, a few lines, then a full-width panel */
-.dc-page { --dc-gap: clamp(72px, 10vw, 120px); }
-.dc-copy { max-width: 66ch; }
+.dc-page { --dc-gap: clamp(48px, 6vw, 76px); }
+/* Let prose share the panel edges, with larger type on wider screens. */
+@media (min-width: 691px) {
+  .dc-copy p:not(.dc-label) { font-size: 18px; line-height: 27px; }
+}
 .dc-copy p + p, .dc-copy :is(h3, h4) + p { margin-top: 14px; }
 .dormant-case .dc-page :is(h3, h4) { font-weight: 600; text-wrap: balance; }
 .dormant-case .dc-page h3 { font-size: 30px; line-height: 36px; letter-spacing: -0.025em; }
@@ -129,6 +122,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-label { margin-bottom: 8px; }
 .dc-num { font-style: normal; font-variant-numeric: tabular-nums; color: var(--blue-deep); }
 .dc-solution, .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
+.dc-chapter > .dc-part + .dc-part, .dc-identity { margin-top: clamp(40px, 5vw, 60px); }
 .dc-chapter > h3 + .dc-part { margin-top: 32px; }
 .dormant-case figcaption { margin-top: 10px; }
 /* Every demo and comparison sits on the same flat pale green, lighter than the greens on the phones' own screens.
@@ -145,9 +139,13 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   box-sizing: border-box; max-width: 29%; margin: 0; padding: var(--inset) 8px 0 var(--inset);
   color: inherit; font-size: 15px; line-height: 21px; text-wrap: balance;
 }
-.dc-page .dc-panel:has(> .dc-pair) > figcaption { max-width: 19%; }
+/* Keep comparison titles in one line with clearance above the phones. */
+.dc-page .dc-panel:has(> .dc-pair) > figcaption { max-width: none; }
+@media (min-width: 691px) {
+  .dc-pair { padding-block: 48px 24px; }
+}
 .dc-panel > figcaption > span:not(.dc-sr) { display: block; }
-.dc-caption { font-weight: 600; }
+.dc-caption { font-weight: 400; }
 /* 44px buttons, pulled out so their 20px drawings line up with the caption and the inset */
 .dc-controls { z-index: 1; grid-area: 1 / 2; align-self: start; display: flex; margin: calc(var(--inset) - 12px) calc(var(--inset) - 12px) 0 0; }
 .dc-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: color 0.2s; }
@@ -164,6 +162,11 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* Timelapse to song: as the panel scrolls by, the phone grows a little from its bottom edge, where the song card is
    (dormant.js). --zoom is how much. */
 .dc-zoom { --zoom: 1.52; }
+.dc-song-caption {
+  grid-area: 1 / 1 / 2 / -1; place-self: end; z-index: 1;
+  max-width: 29%; padding: 0 var(--inset) var(--inset) 8px;
+  font-size: 15px; line-height: 21px; font-style: italic; text-align: right; text-wrap: balance;
+}
 .dc-zoom .dc-demo { transform-origin: 50% 100%; }
 
 /* Before and after: two phones the same size. --p is a phone and --g the gap, in hundredths of the panel. */
@@ -215,7 +218,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   display: grid; grid-template-columns: auto minmax(0, 420px); align-items: center; justify-content: space-between; gap: 32px;
   padding: 36px 40px; border-radius: var(--radius); background: #e8ece3; color: #183c30;
 }
-.dc-lost p { font-size: 20px; line-height: 29px; letter-spacing: -0.01em; }
+.dc-lost p { font-weight: 600; font-style: italic; font-size: 20px; line-height: 29px; letter-spacing: -0.01em; }
 .dc-lost p span { display: block; }
 .dc-lost ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; }
 .dc-lost li { text-align: center; font-size: 15px; line-height: 20px; text-wrap: balance; }
@@ -276,6 +279,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
     & .trace { animation: boot-trace 2.1s linear both var(--run); }
     & .moon { animation: boot-spin 2.1s cubic-bezier(.3, 1.5, .5, 1) both var(--run); }
     & .sill { animation: boot-click 2.1s both var(--run); }
+    & #dc-tagline { animation: boot-tagline .4s ease-out 2.1s both var(--run); }
     & .word { animation: boot-word 2.1s cubic-bezier(.2, .8, .2, 1) both var(--run); }
   }
   @keyframes boot-trace { 0% { stroke-dashoffset: 0; opacity: 1 } 54% { stroke-dashoffset: -200; opacity: 1 } 60%, 100% { stroke-dashoffset: -200; opacity: 0 } }
@@ -283,6 +287,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   @keyframes boot-click { 0%, 70% { transform: scaleX(.77) } 74% { transform: scaleX(1.12) } 79%, 100% { transform: scaleX(1) } }
   @keyframes boot-pulse { 0%, 67% { transform: scale(1.7) } 74% { transform: scale(.94) } 80%, 100% { transform: scale(1) } }
   @keyframes boot-lock { 0%, 80% { transform: translateX(116.5px) } 97%, 100% { transform: translateX(0) } }
+  @keyframes boot-tagline { from { opacity: 0; } to { opacity: 1; } }
   @keyframes boot-word { 0%, 81% { transform: translateX(-110%); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
 }
 @media (max-width: 690px) {
@@ -294,6 +299,8 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dc-phones { --phone: 40%; aspect-ratio: 11 / 10; }
   /* the caption is above the phone here, so the phone grows in place and stays whole instead of being cut off under it */
   .dc-zoom { --zoom: 1.5; }
+  .dc-song-caption { grid-row: 3; max-width: none; }
+  .dc-hero .dc-boot { row-gap: 10px; }
   .dc-zoom .dc-stage { aspect-ratio: 4 / 5; }
   .dc-zoom .dc-demo { transform-origin: 50% 50%; }
   .dc-panel { --inset: 16px; }
