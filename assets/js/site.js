@@ -237,19 +237,45 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   }
 }
 
-// Pause the grid behind an open project. The poster covers blocked autoplay.
+// Pause the grid behind an open project. The piano rests as just its keys; on hover, keyboard focus or
+// touch scroll it opens to the score (see the CSS) and then plays. The poster covers blocked autoplay.
 (() => {
   const video = document.querySelector('.piano-preview');
+  const card = video?.closest('.project');
+  const cover = video?.closest('.cover');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let hovered = false;  // not :hover, which can stick after a tap or a trip to the piano's tab
   function syncPiano() {
     if (!video) return;
-    if (!document.hidden && !document.body.classList.contains('sheet-open') &&
-        !reduced.matches && video.closest('.cover').classList.contains('in-view')) {
-      video.play().catch(() => {});
-    } else {
+    const visible = !document.hidden && cover.classList.contains('in-view');
+    if (!visible) hovered = false;
+    const open = visible && !reduced.matches && !document.body.classList.contains('sheet-open') &&
+      (hovered || card.matches(':focus-visible') || cover.classList.contains('preview-active'));
+    if (open === cover.classList.contains('piano-open')) return;
+    cover.classList.toggle('piano-open', open);
+    if (!open) {
+      cover.classList.remove('piano-playing');
       video.pause();
+      if (video.currentTime) video.currentTime = 0;
+      return;
     }
+    video.preload = 'auto';  // load while the keys slide
+    // Reversing a transition cancels its finished promise. Only uncover the full
+    // video once the slide has settled and playback actually starts.
+    Promise.all(video.getAnimations().map(a => a.finished)).then(async () => {
+      if (!cover.classList.contains('piano-open')) return;
+      await video.play();
+      if (!video.paused) cover.classList.add('piano-playing');
+    }).catch(() => {});  // interrupted slide or blocked autoplay leaves the still in place
   }
+  function hover(e) {
+    const over = e.type !== 'pointerleave' && e.pointerType !== 'touch';
+    if (over === hovered) return;
+    hovered = over;
+    syncPiano();
+  }
+  ['pointerenter', 'pointermove', 'pointerleave'].forEach(type => card?.addEventListener(type, hover));
+  ['focus', 'blur'].forEach(type => card?.addEventListener(type, syncPiano));
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       entry.target.classList.toggle('in-view', entry.intersectionRatio >= .3);
@@ -257,7 +283,9 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     syncPiano();
   }, { threshold: .3 });
   document.querySelectorAll('.projects .cover').forEach(cover => observer.observe(cover));
-  new MutationObserver(syncPiano).observe(document.body, { attributeFilter: ['class'] });
+  const classes = new MutationObserver(syncPiano);
+  classes.observe(document.body, { attributeFilter: ['class'] });
+  if (cover) classes.observe(cover, { attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', syncPiano);
   reduced.addEventListener('change', syncPiano);
 })();
@@ -287,27 +315,51 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const grid = document.querySelector('.projects');
   if (!grid) return;
   const touch = matchMedia('(hover: none), (pointer: coarse)');
-  const covers = Array.from(grid.querySelectorAll('.cover > .preview'), preview => preview.parentElement);
-  let observer;
-  function watchPreviews() {
-    observer?.disconnect();
-    grid.classList.toggle('scroll-previews', touch.matches);
-    if (!touch.matches) {
-      covers.forEach(cover => cover.classList.remove('preview-active'));
-      return;
-    }
-    // IntersectionObserver resolves percentage margins against width, even vertically.
-    const height = window.innerHeight;
-    observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        entry.target.classList.toggle('preview-active', entry.isIntersecting);
-      }
-    }, { rootMargin: `-${Math.round(height * .51)}px 0px -${Math.round(height * .38)}px` });
-    covers.forEach(cover => observer.observe(cover));
+  const covers = Array.from(grid.querySelectorAll('.cover > :is(.preview, .piano-preview)'), preview => preview.parentElement);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let active, frame, timer, touchX = 0;
+
+  function select(cover) {
+    if (cover === active) return;
+    active?.classList.remove('preview-active');
+    active = cover;
+    active?.classList.add('preview-active');
   }
-  watchPreviews();
-  touch.addEventListener('change', watchPreviews);
-  window.addEventListener('resize', watchPreviews);
+  function reset() {
+    grid.classList.toggle('scroll-previews', touch.matches);
+    cancelAnimationFrame(frame);
+    frame = 0;
+    clearTimeout(timer);
+    select(null);
+  }
+  function preview() {
+    frame = 0;
+    // On tablets the finger's column breaks a tie between covers in the same row.
+    const line = innerHeight * .56;
+    let nearest = null, distance = Infinity;
+    for (const cover of covers) {
+      const { top, bottom, left, right } = cover.getBoundingClientRect();
+      if (line < top || line > bottom) continue;
+      const dx = Math.abs(touchX - (left + right) / 2);
+      if (dx < distance) {
+        nearest = cover;
+        distance = dx;
+      }
+    }
+    select(nearest);
+  }
+  window.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!touch.matches || reduced.matches || document.body.classList.contains('sheet-open')) return;
+    if (!frame) frame = requestAnimationFrame(preview);
+    clearTimeout(timer);
+    timer = setTimeout(reset, 2200); // let the preview play briefly, then return to the still
+  }, { passive: true });
+  reset();
+  touch.addEventListener('change', reset);
+  reduced.addEventListener('change', reset);
+  document.addEventListener('visibilitychange', reset);
+  grid.addEventListener('focusin', reset);
 })();
 
 // Work filter: show only the cards tagged with the chosen category ("all" shows everything)

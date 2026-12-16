@@ -1,0 +1,50 @@
+/* The last item in the sidebar, with room beside the stars for one photo. */
+.star-map {
+  position: relative; height: 124px; flex: none;
+  --frame: min(124px, 100% - 200px);
+}
+@media (min-width: 941px) {
+  .side { min-height: calc(100svh - 100px); } /* leave room for the footer */
+  .star-map { order: 2; margin-top: auto; height: 160px; --offset: 18px; }
+}
+@media (min-width: 941px) and (max-height: 540px) {
+  .side { position: static; } /* let short windows scroll to the stars */
+}
+@media (max-width: 940px) {
+  .star-map { margin: 0 var(--gutter) 26px; --frame: min(96px, 100% - 200px); }
+  .side .intro-wrap { padding-bottom: 10px; }
+}
+.star-lines {
+  position: absolute; top: var(--offset, 0px); left: 0; width: 184px; height: 124px; pointer-events: none;
+  fill: none; stroke: #cfd3fb; stroke-width: 1.5; stroke-linecap: round;  /* the pale ribbon color in the hand-lettered name */
+}
+.map-star {
+  position: absolute; left: var(--x); top: calc(var(--y) + var(--offset, 0px)); transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 0; padding: 0; background: none; color: var(--blue); cursor: pointer;
+  transition: color 0.2s;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.map-star svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.map-star[aria-expanded="true"] { color: var(--blue-deep); }
+@media (hover: hover) { .map-star:hover { color: var(--blue-deep); } }
+.map-star:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; border-radius: var(--radius); }
+
+/* same card, tilt and spring as .burrito-pic */
+.star-photo {
+  position: absolute; left: calc(196px + var(--frame) / 2); bottom: 0; z-index: 2;
+  width: var(--frame); aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius);
+  visibility: hidden; opacity: 0;
+  transform: translateX(-50%) translateY(10px) scale(0.9) rotate(-3deg);
+  transform-origin: 50% 100%;
+  transition: opacity 0.22s ease, transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1), visibility 0s 0.22s;
+}
+.map-star[aria-expanded="true"] + .star-photo {
+  visibility: visible; opacity: 1; z-index: 3; transition-delay: 0s;
+  transform: translateX(-50%) translateY(0) scale(1) rotate(-2deg);
+}
+@media (hover: hover) { .star-photo { pointer-events: none; } }
+.star-photo.blank { background: #fff; border: 1.5px solid var(--blue); }  /* an empty frame until its photo is added */
+@media (prefers-reduced-motion: reduce) {
+  .star-photo { transition: opacity 0.2s ease, visibility 0s 0.2s; transform: translateX(-50%) rotate(-2deg); }
+}

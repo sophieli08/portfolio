@@ -36,6 +36,7 @@
   <link rel="preload" href="/assets/fonts/figtree-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/dormant.css">
+  <link rel="stylesheet" href="/assets/css/star-map.css">
 </head>
 <body>
   <!-- Fallback for link editors that look for an image in the page body. -->
@@ -74,9 +75,20 @@
       </div>
       </div>
       <div class="intro-wrap">
-        <p class="intro intro-lead">Freshman @ <a href="https://www.engineering.upenn.edu/" target="_blank" rel="noopener"><em>Penn</em></a> studying <em>CS&nbsp;+&nbsp;design</em>&nbsp;✎</p>
+        <p class="intro intro-lead">Freshman @ <a href="https://www.engineering.upenn.edu/" target="_blank" rel="noopener"><em>University of Pennsylvania</em></a> studying <em>CS&nbsp;+&nbsp;design</em>&nbsp;✎</p>
         <p class="intro"><em>Interested in:</em> all things creative&nbsp;✦, &lt;dev&gt;,<br>
           sunsets&nbsp;☀︎, stargazing&nbsp;<span class="star">★</span>, <a href="https://beliapp.co/app/sophielii" target="_blank" rel="noopener"><em>Beli</em></a>&nbsp;☕︎, and&nbsp;calligraphy&nbsp;ᝰ</p>
+      </div>
+      <div class="star-map" role="group" aria-label="Photos of my interests">
+        <svg class="star-lines" viewBox="6 0 184 124" aria-hidden="true"><path d="M37,75 Q52,62 66.5,45.5 M85.5,45 Q102,60 115,78.5 M133,79.5 Q145.5,66 159,55.5"/></svg>
+        <button type="button" class="map-star" style="--x:22px;--y:84px" aria-label="Sunsets photo" aria-expanded="false" aria-controls="star-sunsets"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9.4,3.2 L11.6,6.8 L17.2,6.5 L13.5,10.7 L15.5,15.8 L10.5,13.8 L6.4,17.2 L6.7,11.5 L2.2,9.1 L7.3,7.3 Z"/></svg></button>
+        <span class="star-photo blank" id="star-sunsets" role="img" aria-label="Blank frame: sunsets photo to come"></span>
+        <button type="button" class="map-star" style="--x:70px;--y:36px" aria-label="Stargazing photo" aria-expanded="false" aria-controls="star-stargazing"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2,1.8 L12.3,7.5 L18.1,8.5 L13.5,11.6 L13.7,17.3 L9.7,13.6 L4.7,16.1 L6.6,10.8 L3.1,7.1 L8.0,6.5 Z"/></svg></button>
+        <span class="star-photo blank" id="star-stargazing" role="img" aria-label="Blank frame: stargazing photo to come"></span>
+        <button type="button" class="map-star" style="--x:118px;--y:88px" aria-label="Food photo" aria-expanded="false" aria-controls="star-food"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.7,2.2 L12.4,7.6 L17.6,8.9 L13.3,11.6 L14.0,17.2 L9.4,13.6 L4.1,15.2 L6.3,10.7 L3.3,6.7 L8.4,6.8 Z"/></svg></button>
+        <span class="star-photo blank" id="star-food" role="img" aria-label="Blank frame: food photo to come"></span>
+        <button type="button" class="map-star" style="--x:162px;--y:46px" aria-label="Calligraphy photo" aria-expanded="false" aria-controls="star-calligraphy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9.4,2.7 L11.8,6.7 L17.5,6.8 L13.8,11.0 L15.1,15.9 L10.2,13.7 L5.8,17.1 L6.5,11.6 L2.4,8.4 L7.6,7.3 Z"/></svg></button>
+        <span class="star-photo blank" id="star-calligraphy" role="img" aria-label="Blank frame: calligraphy photo to come"></span>
       </div>
     </aside>
     <main class="home">
@@ -108,6 +120,7 @@
         </a>
         <a class="project" href="/piano" data-tags="play" target="_blank" rel="noopener">
           <div class="cover square" data-cursor="Exploration">
+            <img class="piano-score" src="/assets/piano/city-of-stars.webp" alt="">
             <video class="piano-preview" muted playsinline loop preload="none" aria-hidden="true"
                    poster="/assets/piano/city-of-stars.webp" src="/assets/piano/city-of-stars.mp4"></video>
           </div>
@@ -128,10 +141,10 @@
                 </linearGradient>
               </defs>
               <svg x="176" y="94" width="128" height="172" viewBox="1550 100 200 268"><use href="#spark-elements"/></svg>
-              <svg x="45" y="33" width="95" height="95" viewBox="595 98 270 270"><use href="#spark-elements"/></svg>
-              <svg x="331" y="28" width="208" height="95" viewBox="980 137 420 192"><use href="#spark-elements"/></svg>
-              <svg x="-44" y="263" width="225" height="119" viewBox="980 430 420 222"><use href="#spark-elements"/></svg>
-              <path fill="url(#spark-wave)" d="M325 252 c15 0 16 12 31 12 s16-12 31-12 16 12 31 12 16-12 31-12 16 12 31 12
+              <svg x="32" y="52" width="114" height="114" viewBox="595 98 270 270"><use href="#spark-elements"/></svg>
+              <svg x="345" y="26" width="191" height="87" viewBox="980 137 420 192"><use href="#spark-elements"/></svg>
+              <svg x="-44" y="257" width="225" height="119" viewBox="980 430 420 222"><use href="#spark-elements"/></svg>
+              <path fill="url(#spark-wave)" d="M341 257 c15 0 16 12 31 12 s16-12 31-12 16 12 31 12 16-12 31-12 16 12 31 12
                 v38 c-15 0-16-12-31-12 s-16 12-31 12-16-12-31-12-16 12-31 12-16-12-31-12 Z"/>
             </svg>
             <div class="preview" aria-hidden="true">
@@ -152,6 +165,12 @@
         </a>
         <a class="project" href="/project/csa-cultural-show-t-shirt" data-tags="play">
           <div class="cover csa" data-cursor="T-shirt design">
+            <!-- The drawings have a gray background baked in. This shifts only that gray to the card's tan; the red and yellow stay put. -->
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+              <filter id="csa-tan" x="0" y="0" width="1" height="2" color-interpolation-filters="sRGB"><feColorMatrix values=".9969 .0095 .0327 0 -.0044  -.0015 1.0045 .0154 0 -.0021  .0026 -.0079 .9731 0 .0036  0 0 0 1 0"/></filter>
+              <!-- Same shift for the full drawings on the project page, with room around the edges for their shadow. -->
+              <filter id="csa-tan-sheet" x="-.2" y="-.25" width="1.4" height="1.5" color-interpolation-filters="sRGB"><feColorMatrix values="1.0173 .0096 .0342 0 -.0236  .0077 1.0043 .0152 0 -.0105  -.0135 -.0075 .9734 0 .0184  0 0 0 1 0"/></filter>
+            </svg>
             <img class="cover-art" src="/assets/csa/print-preview.webp" alt="">
             <div class="preview" aria-hidden="true">
               <div class="shirt-roll"></div>
@@ -183,7 +202,7 @@
           </div>
           <div class="project-info">
             <h3 class="project-title">Rising Star Fund</h3>
-            <p class="project-meta">Designer / 2023–2025</p>
+            <p class="project-meta">Designer / 2023-2025</p>
           </div>
         </a>
       </div>
@@ -261,7 +280,7 @@
       <a class="sheet-link" target="_blank" rel="noopener">View full size ↗</a>
     </section>
     <dl class="sheet-facts">
-      <div><dt>Timeline</dt><dd>Sep–Dec 2026</dd></div>
+      <div><dt>Timeline</dt><dd>Sep-Dec 2026</dd></div>
       <div><dt>Skills</dt><dd><ul class="skills"><li>Graphic design</li><li>Branding</li><li>Social media</li></ul></dd></div>
     </dl>
   </template>
@@ -280,7 +299,7 @@
     <section class="gallery landscape" aria-labelledby="sheet-title">
       <div>
         <h2 id="sheet-title"><span class="ink" data-ink="cultural-show" style="--w:10.52;--h:2.06;--up:1.96"><span>CSA Cultural Show T-Shirt</span></span></h2>
-        <p class="sheet-lede">T-shirt design for the UPenn Chinese Students’ Association Cultural Show, <em>Crazy Rich Asians</em></p>
+        <p class="sheet-lede">T-shirt design for the UPenn Chinese Students’ Association 2026&nbsp;Cultural Show, <em>Crazy Rich Asians</em></p>
       </div>
       <div class="artworks">
         <img src="/assets/csa/shirt.webp" data-title="Front + back" alt="Shirt mockup with a 2026 poker chip on the chest and red and gold playing cards on the back">
@@ -309,12 +328,13 @@
       </div>
     </section>
     <dl class="sheet-facts">
-      <div><dt>Timeline</dt><dd>Dec 2023–Aug 2025</dd></div>
+      <div><dt>Timeline</dt><dd>Dec 2023-Aug 2025</dd></div>
       <div><dt>Skills</dt><dd><ul class="skills"><li>Logo design</li><li>Graphic design</li><li>Social media</li></ul></dd></div>
     </dl>
   </template>
   <script src="/assets/js/ink.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/updated.js" defer></script>
+  <script src="/assets/js/star-map.js" defer></script>
 </body>
 </html>
