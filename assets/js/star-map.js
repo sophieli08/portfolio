@@ -1,12 +1,62 @@
 // Star map: one photo at a time, opened by hovering, focusing or tapping its star.
 (() => {
   const stars = [...document.querySelectorAll('.star-map .map-star')];
+  const albums = {
+    'star-sunsets': [
+      ['pink-river', 'Pink sunset clouds reflected in the river'],
+      ['skyline', 'The Philadelphia skyline under a pastel sky'],
+      ['traffic-light', 'Red traffic lights against a purple sunset'],
+      ['orange-river', 'An orange horizon reflected between the riverbanks'],
+      ['street-lamp', 'A streetlamp under wispy pink clouds'],
+      ['highways', 'A pink sky over the highway'],
+      ['river-lamp', 'A glowing lamp by the river at sunset'],
+    ],
+    'star-stargazing': [
+      ['dock', 'Stargazing on a dock by a blue lake'],
+      ['night-sky', 'Faint stars scattered across a dark sky'],
+    ],
+    'star-food': [
+      ['friends', 'Sharing ramen and sushi with a friend'],
+      ['hot-plate', 'Sizzling rice with beef, corn and kimchi'],
+      ['cheese-pull', 'Pulling melted cheese from a hot skillet'],
+      ['drinks', 'Matcha, iced drinks and cheesecake'],
+      ['bread', 'Sharing bread at dinner'],
+      ['nigiri', 'Plates of assorted nigiri'],
+      ['sushi-boat', 'A wooden boat filled with sushi'],
+      ['ordering', 'Choosing dinner from a tablet menu'],
+      ['noodles', 'A Korean corn dog and noodles'],
+      ['banh-mi', 'Bánh mì and an iced matcha'],
+      ['beli-review', 'A pasta restaurant review on Beli'],
+      ['beli-stats', 'My 2026 restaurant stats on Beli'],
+    ],
+    'star-calligraphy': [
+      ['rainbow', 'The word rainbow hand-lettered in eight colors in a spiral notebook'],
+    ],
+  };
+  const next = new Map();
+
+  function advance(star) {
+    const id = star.getAttribute('aria-controls');
+    const photos = albums[id];
+    const index = next.get(id) ?? 0;
+    const [name, description] = photos[index];
+    const image = document.getElementById(id).querySelector('img');
+    image.alt = description;
+    image.src = `/assets/stars/${name}.webp`;
+
+    // Preload just the next photo in this album, like the burrito blanket.
+    const following = (index + 1) % photos.length;
+    next.set(id, following);
+    if (following) new Image().src = `/assets/stars/${photos[following][0]}.webp`;
+  }
+
   let current = null, openedAt = 0;
   let hovered = false;  // opened by the mouse, so it closes when the mouse leaves
   let press = null;  // { type, wasOpen } from the pointerdown before a click; null when the click came from a key
 
   function show(star) {
     if (star === current) return;
+    if (star) advance(star);
     current = star;
     hovered = false;
     openedAt = performance.now();

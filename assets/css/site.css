@@ -79,7 +79,7 @@ header::after {
 .intro-lead { white-space: nowrap; }  /* desktop: the first sentence stays on one line */
 .intro + .intro { margin-top: -6px; }  /* cancel the column gap so the intro lines are evenly spaced */
 .intro em { font-style: italic; }
-.intro .star { font-size: 0.8em; }  /* the solid star reads heavy at full size */
+.intro .star { width: 1em; height: 1em; vertical-align: -0.16em; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .intro a, .burrito i {  /* links in the intro (and the burrito blanket): same color, with a faint underline that darkens on hover */
   color: inherit;
   text-decoration: underline;
