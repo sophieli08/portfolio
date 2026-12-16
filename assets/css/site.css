@@ -381,7 +381,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 /* the name writes itself on: each mask path draws from start to end (pathLength 1 via dasharray),
    timed one after another like a pen; the full image fades in at the end to fill any edges */
 .hello .name { display: block; width: 210px; height: auto; overflow: visible; margin-left: -2px; user-select: none; -webkit-user-select: none; }
-#pen path, #intro-pen path { stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: write; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); animation-fill-mode: forwards; }  /* each stroke eases in and out like a hand */
+#pen path { stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: write; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); animation-fill-mode: forwards; }  /* each stroke eases in and out like a hand */
 @keyframes write { to { stroke-dashoffset: 0; } }
 .name-settle { opacity: 0; animation: settle 0.5s ease forwards; }
 @keyframes settle { to { opacity: 1; } }
@@ -723,15 +723,12 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; justify-content: space-between;
     padding: calc(10px + env(safe-area-inset-top)) var(--gutter) 10px;
-    background: rgb(255 255 255 / 93%);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    /* Safari samples the sticky bar itself for the area behind its controls.
+       A backdrop filter makes that edge multicolored, even with a white overlay. */
+    background: #fff;
   }
-  /* Keep scrolling artwork out of the status area, even when Safari moves its bars. */
-  .masthead::before {
-    content: ""; position: absolute; inset: -100% 0 calc(100% - env(safe-area-inset-top));
-    background: #fff; pointer-events: none;
-  }
+  /* Keep the fixed grain below the bar so the top edge stays solid white. */
+  body:has(> .split)::after { z-index: 9; }
   .hello .name { width: clamp(108px, 32vw, 160px); }
   .filters { flex-direction: row; gap: 0; align-items: center; margin-right: -8px; }
   .filters button { padding: 0 8px; min-height: 44px; min-width: 28px; text-align: center; display: grid; place-items: center; }
@@ -814,13 +811,3 @@ button.ink:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 
 @media (max-width: 940px) {
   .dc-layout + footer .credit { display: flex; grid-column: 1 / -1; order: 1; }
 }
-
-/* Cover the first paint until the signature overlay is ready. */
-html.autograph { overflow: hidden; }
-.awaiting-signature body::before, .signature-intro {
-  position: fixed; inset: 0; z-index: 900; background: #fff;
-  display: grid; place-items: center;
-}
-.awaiting-signature body::before { content: ""; }
-.signature-intro svg { width: min(366px, 76vw, 82vh); height: auto; overflow: visible; }
-#intro-pen path, .signature-intro .name-settle { animation-play-state: paused; }
