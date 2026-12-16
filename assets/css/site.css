@@ -327,6 +327,10 @@ main.construction {
 
 .project[hidden] { display: none; }
 
+/* More cards per row as the screen grows, so each stays a comfortable size: two on an iPad or small laptop,
+   three on a 14 or 16 inch MacBook Pro, four on a big monitor */
+@media (min-width: 1500px) { .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 2100px) { .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .project { gap: 10px; animation: card-in 0.35s ease both; }
 @keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .project { animation: none; } }
@@ -340,9 +344,8 @@ main.construction {
 .project-info { display: flex; flex-direction: column; }
 .project-meta { font-style: normal; color: var(--blue); align-self: flex-start; }
 
-/* Filters here and the section rail on the Dormant page share three separate states:
-   current = blue square, blue bold words, stepped right; hover = words darken and underline, nothing moves;
-   keyboard focus = an outline. */
+/* Same behavior as the section rail on the Dormant page: the current filter is always bold and darker. The square marks
+   it at rest, slides over to whichever other one is hovered or focused, then comes back. */
 .filters { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: var(--text); line-height: var(--text-lh); }
 .filters button { all: unset; position: relative; cursor: pointer; color: var(--blue); transition: color 0.2s; }
 .filters button .f { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
@@ -353,13 +356,23 @@ main.construction {
   opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
 .filters button[aria-pressed="true"] { color: var(--blue-deep); font-weight: 600; }
-.filters button[aria-pressed="true"] .f { transform: translateX(14px); }
-.filters button[aria-pressed="true"]::before { opacity: 1; transform: none; }
-.filters button[aria-pressed="true"] { padding-right: 14px; }  /* room for the words after they step right */
-@media (hover: hover) {
-  .filters button:not([aria-pressed="true"]):hover { color: var(--blue-deep); }
-  .filters button:not([aria-pressed="true"]):hover .f { text-decoration: underline 1px; text-underline-offset: 4px; }
+.filters button { padding-right: 14px; }  /* room for the words after they step right */
+.filters:not(:has(button:focus-visible)) [aria-pressed="true"], .filters button:focus-visible {
+  & .f { transform: translateX(14px); }
+  &::before { opacity: 1; transform: none; }
 }
+@media (hover: hover) {
+  .filters button:hover {
+    color: var(--blue-deep);
+    & .f { transform: translateX(14px); }
+    &::before { opacity: 1; transform: none; }
+  }
+  .filters:has(button:hover) button:not(:hover) {
+    & .f { transform: none; }
+    &::before { opacity: 0; transform: scale(0.4); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .filters button .f, .filters button::before { transition: none; } }
 .filters button:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; border-radius: var(--radius); }
 /* the label pill gets the same little square, in white, before its words */
 .cursor-label::before {
@@ -712,15 +725,14 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     background: rgb(255 255 255 / 93%);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-bottom: 1px solid #e9edfa;
   }
   .hello { gap: 0; }
   .hello .name { width: clamp(108px, 32vw, 160px); }
   .name-replay { width: 40px; height: 44px; margin: 0; }
   .filters { flex-direction: row; gap: 0; align-items: center; margin-right: -8px; }
-  .filters button, .filters button[aria-pressed="true"] { padding: 0 8px; min-height: 44px; min-width: 28px; text-align: center; display: grid; place-items: center; }
+  .filters button { padding: 0 8px; min-height: 44px; min-width: 28px; text-align: center; display: grid; place-items: center; }
   .filters button .f { position: relative; }
-  .filters button[aria-pressed="true"] .f { transform: none; }
+  .filters button[data-filter] .f { transform: none !important; }  /* the square sits under the words here, so they stay put */
   .filters button::before { display: none; }
   .filters button[aria-pressed="true"] .f::after {
     content: ""; position: absolute; bottom: -7px; left: calc(50% - 2.5px);
@@ -737,7 +749,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   footer {
     grid-template-columns: 1fr auto; align-items: center; gap: 12px;
     padding: 16px var(--gutter) calc(18px + env(safe-area-inset-bottom));
-    border-top: 1px solid #edf0fa;
   }
   .credit { display: none; }
   .socials { gap: 0; margin: 0 -10px 0 0; }
