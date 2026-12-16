@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/assets/homepage-preview.png",
+      "destination": "/assets/sophie-li-portfolio.jpg",
+      "permanent": false
+    },
+    {
       "source": "/work",
       "destination": "/",
       "permanent": false
