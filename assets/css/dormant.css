@@ -49,7 +49,8 @@
   }
 }
 
-/* Back to top: a small arrow that stays at the lower right edge */
+/* Back to top becomes available after the first scroll. */
+.dc-top[hidden] { display: none; }
 #top { outline: none; }
 .dc-top {
   position: fixed; z-index: 9;
@@ -66,16 +67,15 @@
 
 /* The title waits for its lettering, keeping its place, instead of showing the typed word first. Screen readers still get
    the word. It shows if the lettering can't load (.typed), without JavaScript, or after 6 seconds as a last resort. */
-.dormant-case h1 .ink:not(.typed) { width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink)); vertical-align: top; }
+.dormant-case h1 .ink:not(.typed) { width: calc(var(--w) * var(--ink) * 1.06); height: calc(var(--h) * var(--ink)); vertical-align: top; }
 .dormant-case h1 .ink:not(.inked, .typed) > span { animation: title-typed 0.01s 6s both; }
 @keyframes title-typed { from { opacity: 0; } to { opacity: 1; } }
 @media (scripting: none) { .dormant-case h1 .ink > span { animation: none !important; } }
 
-/* The lettering's tops climb to the right while its feet stay level, so a slight turn in depth evens it out.
-   Remove this rule to get the lettering back exactly as it was drawn. */
+/* A shallow tilt levels the lettering without squeezing the final strokes together. */
 .dormant-case h1 .ink canvas {
   transform-origin: 0 88%;
-  transform: perspective(calc(var(--w) * var(--ink) * 2.7)) rotateY(22deg) rotate(0.8deg) scaleX(1.14);
+  transform: perspective(calc(var(--w) * var(--ink) * 5.75)) rotateY(15deg) scaleX(1.15);
 }
 .dc-hero .sheet-lede { font-style: italic; }
 
@@ -107,6 +107,13 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 }
 .dc-demo { display: block; width: 100%; padding: 0; border: 0; background: none; }
 .dc-demo video { display: block; width: 100%; height: auto; }
+/* A few frames expose a bright line where the recorded screen meets the black bezel.
+   Trace only that inner rim at the recording's aspect ratio, including on the poster. */
+.dc-dark { position: relative; }
+.dc-dark::after {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 600 / 1170;
+  pointer-events: none; background: url(/assets/dormant/phone-edge.svg) center / 100% 100% no-repeat;
+}
 .dc-sr {
   position: absolute;
   width: 1px; height: 1px;

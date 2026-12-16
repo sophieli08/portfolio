@@ -6,11 +6,13 @@
 
   // Rail: plain anchor links do the jumping (so deep links and back/forward just work);
   // this only marks the section being read
+  const backToTop = document.querySelector('.dc-top');
   const links = [...document.querySelectorAll('.dc-rail li a')];
   const chapters = links.map(link => study.querySelector(link.hash));
   let queued = false;
   function updateRail() {
     queued = false;
+    backToTop.hidden = scrollY < 160;
     const page = document.documentElement;
     const atEnd = scrollY + innerHeight >= page.scrollHeight - 2;
     const line = innerHeight * .28;

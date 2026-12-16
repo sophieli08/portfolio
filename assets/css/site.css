@@ -160,7 +160,6 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .burrito-pic { transition: opacity 0.2s ease; transform: translateX(-50%) rotate(-2deg); }
 }
-.credit .sun { padding-left: 0.6em; }  /* the little mark hangs left over the space, so add room */
 .socials {
   justify-self: end;
   display: flex;
@@ -302,7 +301,7 @@ main.construction {
   overflow: hidden; border-radius: inherit; white-space: nowrap;
 }
 .cursor-label.page-link::after {
-  content: "♪"; display: inline-block; margin-left: 7px;
+  content: "↗︎"; display: inline-block; margin-left: 7px;
   font: 13px/1 var(--font-body);
 }
 .cursor-label {
@@ -362,6 +361,7 @@ main.construction {
 .project:hover .cover { transform: translateY(-3px); }
 /* hovering a card turns its title blue; the little square is kept for "you are here" in the lists */
 .project-title { font-style: italic; transition: color 0.2s; }
+.project[href="/piano"] .project-title::after { content: " ♪" / ""; font-size: 17px; }
 .project:is(:hover, :focus-visible) .project-title { color: var(--blue-deep); }
 .project:focus-visible .cover { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
 /* caption: title, then the one-liner, then role / year, all left-aligned */
@@ -580,7 +580,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     & .cover-art { opacity: 0; transform: translateY(-18%) scale(.86); }
     & .shirt-roll { display: block; }
     & .preview-strip { animation-play-state: var(--motion); }
-    & .phones video { translate: none; }
+    & .phones > * { translate: none; }
   }
 
   .shirt-roll {
@@ -611,11 +611,14 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .spark .preview-strip { --slides: 3; }
   /* Dormant: three whole iPhones side by side on one line, rising together. */
   .cover .phones { display: flex; justify-content: center; align-items: center; gap: 2%; transform: none; }
+  .cover .phones > * {
+    flex: none; width: 28.5%;
+    translate: 0 28%; transition: translate .6s cubic-bezier(.22,.75,.25,1);
+  }
   .phones video {
-    position: static; flex: none; width: 28.5%; height: auto;
+    position: static; display: block; height: auto;
     -webkit-mask: url(/assets/dormant/phone-mask.webp) 0 0 / 100% 100% no-repeat;
     mask: url(/assets/dormant/phone-mask.webp) 0 0 / 100% 100% no-repeat;
-    translate: 0 28%; transition: translate .6s cubic-bezier(.22,.75,.25,1);
   }
   .spark-board { background-image: url(/assets/penn-spark/previews/board.webp); }
   .spark-nishat { background-image: url(/assets/penn-spark/previews/nishat.webp); }
@@ -680,9 +683,8 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .gallery-nav { grid-column: 1 / -1; }
 .gallery-nav button { width: 44px; }
 .gallery-nav svg { width: 26px; height: 20px; }
-.gallery-nav span { color: var(--blue); }
-.gallery-nav p { display: grid; text-align: center; min-width: 180px; }
-.gallery-nav em { color: var(--blue-deep); font-size: 18px; line-height: 26px; text-wrap: balance; }
+.gallery-nav p { min-width: 5em; text-align: center; font-variant-numeric: tabular-nums; }
+.slide-description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .artworks { grid-column: 1 / -1; display: grid; }
 .artworks img {
   display: block; border-radius: var(--radius); width: 100%;
@@ -751,8 +753,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .gallery.landscape[data-view="layered"] .artworks { height: 56vw; width: 94%; }
   .gallery-nav { gap: 6px; }
   .gallery + .sheet-facts { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .gallery-nav p { min-width: 0; width: min(220px, 100% - 100px); }
-  .gallery-nav em { font-size: 18px; }
   [data-view="index"] .artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin-top: 18px; }
   .landscape[data-view="index"] .artworks { grid-template-columns: 1fr; }
 }
@@ -792,7 +792,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .projects { gap: 26px 18px; }
   .project { gap: 10px; }
   .project-title, .sheet-body :is(h3, h4, .sheet-subhead) { font-size: 18px; }
-  .project[target="_blank"] .project-title::after { content: " ♪" / ""; font-size: 17px; }  /* the piano */
   .project:hover .cover { transform: none; }
   footer {
     grid-template-columns: 1fr auto; align-items: center; gap: 12px;

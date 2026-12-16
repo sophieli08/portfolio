@@ -450,7 +450,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       img.draggable = false;
       img.replaceWith(card);
       const label = document.createElement('span');
-      label.textContent = String(i + 1).padStart(2, '0') + ' / ' + img.dataset.title;
+      label.textContent = String(i + 1).padStart(2, '0');
       card.append(img, label);
       card.onclick = e => {
         // A pointer release can also generate a click, even after a short drag.
@@ -477,7 +477,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         else card.setAttribute('aria-label', card.firstChild.alt + '. Show next design');
       });
       const image = cards[current].firstChild;
-      nav.querySelector('em').textContent = image.dataset.title;
+      nav.querySelector('.slide-description').textContent = '. ' + image.dataset.title;
       nav.querySelector('span').textContent = (current + 1) + ' / ' + cards.length;
     }
 

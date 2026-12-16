@@ -54,7 +54,7 @@
         <dl class="sheet-facts">
           <div><dt>Timeline</dt><dd>Nov-Dec 2026</dd></div>
           <div><dt>Role</dt><dd>Design engineer</dd></div>
-          <div><dt>Skills</dt><dd><ul class="skills"><li>Product design</li><li>App development</li><li>Backend development</li><li>Branding</li></ul></dd></div>
+          <div><dt>Skills</dt><dd><ul class="skills"><li>Product design</li><li>Full-stack development</li><li>Branding</li></ul></dd></div>
           <div><dt>With</dt><dd>Ryan Saito<br>Kevin Chen</dd></div>
           <div><dt>Status</dt><dd>Beta, 70+ users</dd></div>
           <div class="dc-tools"><dt>Tools</dt><dd>Figma, Claude Code, Supabase, Cloudflare R2, Vercel</dd></div>
@@ -79,7 +79,7 @@
               <img src="/assets/dormant/home-initial.webp" width="600" height="1170" loading="lazy" alt="The original Home design puts Lock in below the streak and weekly hours.">
               <figcaption>Original</figcaption>
             </figure>
-            <figure>
+            <figure class="dc-dark">
               <img src="/assets/dormant/home.webp" width="600" height="1170" loading="lazy" alt="Setup adds a suggested building, topic and study partners above the Open and Focus options.">
               <figcaption>Final</figcaption>
             </figure>
@@ -104,7 +104,7 @@
           <figure class="dc-panel dc-player">
             <figcaption><span class="dc-caption">Session setup</span><span class="dc-sr" id="dc-setup-description">. Home switches from an open session to Focus and shows how to select a study topic.</span></figcaption>
             <div class="dc-stage dc-phones">
-              <button type="button" class="dc-demo" data-title="Session setup" aria-label="Play session setup" aria-describedby="dc-setup-description">
+              <button type="button" class="dc-demo dc-dark" data-title="Session setup" aria-label="Play session setup" aria-describedby="dc-setup-description">
                 <video muted playsinline loop preload="none" width="600" height="1170" aria-hidden="true"
                        poster="/assets/dormant/setup.webp" src="/assets/dormant/setup.mp4"></video>
               </button>
@@ -145,7 +145,7 @@
               <figcaption>Original</figcaption>
             </figure>
               <figure class="dc-player">
-                <button type="button" class="dc-demo" data-title="Friends visibility" aria-label="Play friends visibility" aria-describedby="dc-friends-description">
+                <button type="button" class="dc-demo dc-dark" data-title="Friends visibility" aria-label="Play friends visibility" aria-describedby="dc-friends-description">
                   <video muted playsinline loop preload="none" width="600" height="1170" aria-hidden="true"
                          poster="/assets/dormant/friends.webp" src="/assets/dormant/friends.mp4"></video>
                 </button>
@@ -239,7 +239,7 @@
           <figure class="dc-panel dc-player">
             <figcaption><span class="dc-caption">Pick a room</span><span class="dc-sr" id="dc-spot-description">. The suggested building opens a list of rooms. The chosen room appears on Home.</span></figcaption>
             <div class="dc-stage dc-phones">
-              <button type="button" class="dc-demo" data-title="Spot selection" aria-label="Play spot selection" aria-describedby="dc-spot-description">
+              <button type="button" class="dc-demo dc-dark" data-title="Spot selection" aria-label="Play spot selection" aria-describedby="dc-spot-description">
                 <video muted playsinline loop preload="none" width="600" height="1170" aria-hidden="true"
                        poster="/assets/dormant/spot.webp" src="/assets/dormant/spot.mp4"></video>
               </button>
@@ -279,7 +279,7 @@
           <figure class="dc-panel dc-player">
             <figcaption><span class="dc-caption">Profile</span> <span>Campus explorer</span><span class="dc-sr" id="dc-badges-description">. The profile badge grid opens the Campus explorer badge and its collection goal.</span></figcaption>
             <div class="dc-stage dc-phones">
-              <button type="button" class="dc-demo" data-title="Badge detail" aria-label="Play badge detail" aria-describedby="dc-badges-description">
+              <button type="button" class="dc-demo dc-dark" data-title="Badge detail" aria-label="Play badge detail" aria-describedby="dc-badges-description">
                 <video muted playsinline loop preload="none" width="600" height="1170" aria-hidden="true"
                        poster="/assets/dormant/badges.webp" src="/assets/dormant/badges.mp4"></video>
               </button>
@@ -299,7 +299,7 @@
         </section>
       </div>
     </main>
-    <a class="dc-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 12 12" width="16" height="16" aria-hidden="true"><path d="M6 10.500v-9M2.500 5 6 1.500 9.500 5"/></svg></a>
+    <a class="dc-top" hidden href="#top" aria-label="Back to top"><svg viewBox="0 0 12 12" width="16" height="16" aria-hidden="true"><path d="M6 10.500v-9M2.500 5 6 1.500 9.500 5"/></svg></a>
   </div>
   <footer>
     <div class="corner">
@@ -308,7 +308,7 @@
         <span class="clock-place">Philadelphia,&nbsp;PA / McLean,&nbsp;VA</span>
       </div>
     </div>
-    <div class="credit"><span>&lt;/&gt; Wrapped in my <span class="burrito"><i>burrito blanket</i><span class="burrito-pic" role="img" aria-label="Me wrapped in my burrito blanket, with headphones on"></span></span> <span class="sun">&nbsp;ོ☀︎</span></span><span class="updated"></span></div>
+    <div class="credit"><span>&lt; Wrapped in my <span class="burrito"><i>burrito blanket</i><span class="burrito-pic" role="img" aria-label="Me wrapped in my burrito blanket, with headphones on"></span></span> &gt;</span><span class="updated"></span></div>
     <div class="socials">
     <a href="https://www.linkedin.com/in/sophie-lii/" target="_blank" rel="noopener" aria-label="LinkedIn">
       <svg class="logo linkedin" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="5.75" cy="5.25" r="1.75"/><rect x="4.25" y="8.5" width="3" height="10.75" rx=".5"/><path d="M9.25 19.25v-5.5a5.25 5.25 0 0 1 10.5 0v5.5h-3v-5.5a2.25 2.25 0 0 0-4.5 0v5.5z"/></svg>
