@@ -329,7 +329,14 @@ main.construction {
 
 /* More cards per row as the screen grows, so each stays a comfortable size: two on an iPad or small laptop,
    three on a 14 or 16 inch MacBook Pro, four on a big monitor */
-@media (min-width: 1500px) { .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1500px) {
+  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* two rows fit here, so keep the space below them small enough for the footer to show without scrolling */
+  .split main.home { padding: 28px 0 12px; }
+  .side { padding-top: 20px; }
+  .projects { row-gap: 24px; }
+  footer { padding-block: 12px 20px; }
+}
 @media (min-width: 2100px) { .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .project { gap: 10px; animation: card-in 0.35s ease both; }
 @keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
