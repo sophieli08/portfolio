@@ -585,7 +585,8 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 
 /* Design galleries use the same sheet, type and corners as project write-ups. */
-.sheet-body:has(.gallery) { padding-top: 0; overflow-x: hidden; }
+.sheet-body:has(.gallery) { overflow-x: hidden; }
+.sheet-body:has(.gallery):not(:has(> .sheet-icon)) { padding-top: 0; }
 .gallery {
   display: grid; grid-template-columns: 1fr auto; align-items: center;
   margin: 0 0 48px; user-select: none; -webkit-user-select: none;
