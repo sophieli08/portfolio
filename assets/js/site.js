@@ -312,7 +312,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
 
 // Project sheet: clicking a card opens its write-up over the page at its own address
-// (/project/dormant), so it can be linked to directly; back, esc, the x, or clicking outside close it
+// (/project/penn-spark), so it can be linked to directly; back, esc, the x, or clicking outside close it
 (() => {
   const sheet = document.querySelector('.sheet');
   if (!sheet) return;
