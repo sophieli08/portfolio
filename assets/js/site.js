@@ -393,6 +393,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   if (!sheet) return;
   const backdrop = document.querySelector('.sheet-backdrop');
   const body = sheet.querySelector('.sheet-body');
+  // Move the live footer with its clock and blanket listener into the open sheet.
+  // Reserve its space so closing the sheet restores the homepage scroll position.
+  const footer = document.querySelector('body > footer');
+  const space = document.createElement('div');
   const closeBtn = sheet.querySelector('.sheet-close');
   const baseTitle = document.title;
   const slugOf = path => (path.match(/^\/project\/([\w-]+)\/?$/) || [])[1];
@@ -563,7 +567,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const tpl = document.querySelector(`template[data-project="${slug}"]`);
     if (!tpl) return false;
     clearTimeout(hideTimer);
-    body.replaceChildren(tpl.content.cloneNode(true));
+    if (!space.isConnected) {
+      space.style.height = footer.offsetHeight + 'px';
+      footer.replaceWith(space);
+    }
+    body.replaceChildren(tpl.content.cloneNode(true), footer);
     body.scrollTop = 0;
     restartLettering();
     const gallery = body.querySelector('.gallery');
@@ -586,6 +594,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     openSlug = null;
     handleGalleryKey = null;
     sheet.classList.remove('open'); backdrop.classList.remove('open');
+    space.replaceWith(footer);
     document.body.classList.remove('sheet-open');
     document.title = baseTitle;
     hideTimer = setTimeout(() => { sheet.hidden = backdrop.hidden = true; body.replaceChildren(); }, 500);

@@ -13,9 +13,10 @@
     ],
     'star-stargazing': [
       ['dock', 'Stargazing on a dock by a blue lake'],
-      ['night-sky', 'Faint stars scattered across a dark sky'],
+      ['lake-lights', 'Lights reflected on a lake at night'],
     ],
     'star-food': [
+      ['beli-stats', 'My 2026 restaurant stats on Beli'],
       ['friends', 'Sharing ramen and sushi with a friend'],
       ['hot-plate', 'Sizzling rice with beef, corn and kimchi'],
       ['cheese-pull', 'Pulling melted cheese from a hot skillet'],
@@ -27,7 +28,6 @@
       ['noodles', 'A Korean corn dog and noodles'],
       ['banh-mi', 'Bánh mì and an iced matcha'],
       ['beli-review', 'A pasta restaurant review on Beli'],
-      ['beli-stats', 'My 2026 restaurant stats on Beli'],
     ],
     'star-calligraphy': [
       ['rainbow', 'The word rainbow hand-lettered in eight colors in a spiral notebook'],

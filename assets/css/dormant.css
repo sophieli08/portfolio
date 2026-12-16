@@ -9,7 +9,7 @@
   margin-inline: auto;
   padding-inline: 32px;
 }
-.dormant-case.sheet-body { min-height: 0; padding: 32px 0 96px; overflow: visible; }
+.dormant-case.sheet-body { min-height: 0; padding: 32px 0 clamp(36px, 5vw, 64px); overflow: visible; }
 .dormant-case h1 { margin: 0 0 8px; color: var(--blue-deep); font-weight: 600; font-size: 40px; line-height: 46px; letter-spacing: -0.03em; }
 .dormant-case [id^="dc-"] { scroll-margin-top: 32px; }
 .dc-layout :focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; border-radius: 2px; }
@@ -219,9 +219,8 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-lost svg { display: block; width: 52px; height: 52px; margin: 0 auto 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .dc-lost .chip { fill: currentColor; stroke: none; }
 .dc-lost .lens { fill: #e8ece3; stroke: #e8ece3; stroke-width: 1; }
+.dc-reflection { margin-top: calc(var(--dc-gap) * .6); }
 .dc-page .dc-reflection .dc-label { margin: 2px 0 0; }
-.dc-page .dc-write h4 + p { margin-top: 8px; }
-.dc-write .sheet-link { margin: 0; overflow-wrap: anywhere; }
 
 .dc-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .dc-times dt { margin-bottom: 8px; }
@@ -250,12 +249,11 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-boot .word { display: block; font: 800 58px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -2px; }
 /* The logo on its own, beside the words about it */
 .dc-beside { display: grid; grid-template-columns: minmax(0, 66ch) auto; align-items: center; justify-content: space-between; gap: 32px; max-width: none; }
-.dc-logo { --ink: #183c30; display: flex; align-items: center; gap: 8px; color: var(--ink); }
-.dc-logo .mark { width: 36px; height: 36px; flex: none; }
+.dc-logo { --ink: #183c30; display: flex; align-items: center; color: var(--ink); }
+.dc-logo .mark { width: 40px; height: 40px; flex: none; }
 .dc-logo .house { fill: var(--ink); }
 .dc-logo .win { fill: #536f40; }
 .dc-logo :is(.moon, .sill) { fill: #fff; }
-.dc-logo .word { font: 800 31px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -1px; }
 @media (prefers-reduced-motion: no-preference) {
   .dc-boot.ready {
     --run: paused;
@@ -321,8 +319,16 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dc-rail li a { padding: 14px 4px 22px; text-align: center; white-space: nowrap; }
   .dc-rail li a::before { left: calc(50% - 3px); top: 39px; }
   .dc-rail li a[href] span { transform: none !important; }  /* the square sits under the words here, so they stay put */
-  .dormant-case.sheet-body { padding: 28px 0 calc(80px + env(safe-area-inset-bottom)); }
+  .dormant-case.sheet-body { padding: 28px 0 32px; }
   .dormant-case [id^="dc-"] { scroll-margin-top: 84px; }
 }
 @media (max-width: 640px) { .dormant-case h1 { font-size: 30px; line-height: 36px; } }
 @media (max-width: 359px) { .dc-rail { font-size: 12px; } .dc-rail ul { gap: 0; } .dc-rail li a { padding-inline: 2px; } }
+
+/* Keep the last link clear of the fixed back-to-top button. */
+@media (min-width: 641px) {
+  .dc-layout + footer { padding-right: calc(76px + env(safe-area-inset-right)); }
+}
+@media (max-width: 359px) {
+  .dc-layout + footer .socials { gap: 0; }
+}

@@ -245,8 +245,8 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 .piano-playing .piano-preview { clip-path: inset(0); }
 @media (prefers-reduced-motion: no-preference) {
   .piano-preview, .piano-score {
-    transition-duration: .5s;
-    transition-timing-function: cubic-bezier(.32,.6,.28,1);
+    transition-duration: .3s;
+    transition-timing-function: cubic-bezier(.22,.75,.25,1);
   }
   .piano-preview { transition-property: translate; }
   .piano-score { transition-property: opacity, clip-path; }
@@ -833,3 +833,15 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 :is(h1, h2) .ink.inked > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gallery .sheet-lede { max-width: 25em; margin: 8px 0 0; text-wrap: balance; }
 @media (max-width: 690px) { .gallery .sheet-lede { margin-inline: auto; } }
+
+/* Project footers scroll with the content, including on short sheets. */
+.sheet .sheet-body {
+  display: flex; flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sheet .sheet-body > * { flex: none; }
+.sheet .sheet-body > .sheet-link { align-self: start; }
+.sheet footer { margin-top: auto; padding: 24px 0; }
+@media (max-width: 940px) {
+  :is(.sheet, .dc-layout + footer) .credit { display: flex; grid-column: 1 / -1; order: 1; }
+}
