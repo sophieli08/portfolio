@@ -52,6 +52,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
   const DOT = 12;         // dot size
   const LINK = 22;        // dot size over a link or button
+  const surfaceRadius = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius'));
   const PAD = 8;          // space around a snapped element
   const PULL = 0.12;      // how much the highlight leans toward the pointer
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,7 +178,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         cy: cy + (mouseY - cy) * PULL,
         w: b.width + PAD * 2,
         h: b.height + PAD * 2,
-        r: vinyl ? (b.height + PAD * 2) / 2 : Math.min(14, (b.height + PAD * 2) / 2),
+        r: vinyl ? (b.height + PAD * 2) / 2 : Math.min(surfaceRadius, (b.height + PAD * 2) / 2),
       };
     } else {
       if (textStale) { text = link ? null : textLineAt(mouseX, mouseY); textStale = false; }

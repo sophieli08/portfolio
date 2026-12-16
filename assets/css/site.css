@@ -452,9 +452,8 @@ body.sheet-open { overflow: hidden; }
 }
 .sheet[hidden], .sheet-backdrop[hidden] { display: none; }
 
-/* one corner radius everywhere: cards, the burrito photo, the project sheet, its icon and media,
-   and the cursor's snap highlight (14px in site.js) all share it; no faint outlines on anything */
-:root { --radius: 14px; }
+/* Shared corners for portfolio surfaces and the cursor highlight. */
+:root { --radius: 6px; }
 .cover, .burrito-pic, .sheet-icon, .sheet-close { border-radius: var(--radius); box-shadow: none; }
 .sheet { border-radius: var(--radius) var(--radius) 0 0; }
 .filters button:focus-visible, .sheet-close:focus-visible { border-radius: var(--radius); }
