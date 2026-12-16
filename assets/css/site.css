@@ -1,20 +1,21 @@
 /* Shared styles for every page */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-/* typography: the hand-lettered calligraphy plus EB Garamond for everything else. The
-   script already slants, so the Garamond is mostly upright, with italics (never bold) for
-   emphasis, to contrast with the lettering instead of echoing it */
-:root { --serif: "EB Garamond", Garamond, "Times New Roman", serif; }
-/* one text size used everywhere (smaller on phones, see the phone section) */
-:root { --text: 17px; --text-lh: 22px; }
+:root {
+  --font-title: "EB Garamond", Garamond, "Times New Roman", serif;
+  --font-body: "Avenir Next", system-ui, sans-serif;
+  --text: 16px;
+  --text-lh: 23px;
+}
 html, body { overscroll-behavior-y: none; }  /* no rubber-band pull past the top or bottom, which tore the pinned header away */
 body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background: #fff;
-  font-family: var(--serif);
-  font-variant-numeric: lining-nums;  /* Garamond's old-style figures bounce around; keep digits even */
+  font-family: var(--font-body);
 }
+button { font-family: inherit; }
+.project-title, .sheet-body h2 { font-family: var(--font-title); }
 /* highlighted text: a soft wash of the logo color, with the text going a deeper blue */
 ::selection { background: rgba(147, 171, 227, 0.28); color: var(--logo-hover); }
 header {
@@ -154,7 +155,6 @@ footer {
   /* top: smaller name + intro, nav lined up with the top */
   header { padding: 16px 16px 12px; }
   .hello img { width: 108px; }
-  :root { --text: 15px; --text-lh: 19px; }
   .intro { max-width: 190px; }
   .intro-lead { white-space: normal; }  /* phones: let it wrap */
   .intro-wrap { flex: none; }
@@ -246,7 +246,6 @@ main.construction {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: inherit;        /* buttons don't pick up the page font on their own */
   font-size: var(--text);
   font-style: italic;
   text-transform: lowercase;
@@ -271,11 +270,11 @@ main.construction {
 }
 .cursor-label.page-link::after {
   content: "↗"; display: inline-block; margin-left: 7px;
-  font: 13px/1 sans-serif;
+  font: 13px/1 var(--font-body);
 }
 .cursor-label {
   flex: none;
-  font-family: var(--serif); font-style: italic; font-size: var(--text); color: #fff;
+  font-style: italic; font-size: var(--text); color: #fff;
   opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease;
 }
 .cursor.labeled.pressed .cursor-label { transform: scale(0.9); }  /* the words press in with the pill */
@@ -316,7 +315,7 @@ main.construction {
 .filters { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: var(--text); line-height: var(--text-lh); }
 .filters button {
   all: unset; cursor: pointer;
-  font-family: var(--serif); color: var(--logo); transition: color 0.2s;
+  color: var(--logo); transition: color 0.2s;
 }
 .filters button:hover { color: var(--logo-hover); }
 .filters button .count { opacity: 0.6; font-size: inherit; }
@@ -702,8 +701,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 @media (max-width: 940px) {
   :root {
     --gutter: clamp(16px, 5vw, 32px);
-    --text: 17px;
-    --text-lh: 22px;
     --logo: #718ac3;
     --logo-hover: #526fb6;
   }
