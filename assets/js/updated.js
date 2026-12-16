@@ -1,5 +1,5 @@
 // Fills the footer's middle line with when the site was last changed, e.g.
-// "last updated oct 23, 4:23 am" (east coast time, like the clock), linking to the commit history.
+// "Last updated Oct 23, 4:23 AM" (east coast time, like the clock), linking to the commit history.
 // Data comes from /api/last-updated (see api/last-updated.js). If anything fails, the line stays empty.
 
 (async function showLastUpdated() {
@@ -25,9 +25,9 @@
   link.href = info.url;
   link.target = '_blank';
   link.rel = 'noopener';
-  const label = document.createElement('em');  // italic label, like "interested in:"
-  label.textContent = 'last updated';
-  link.append(label, ` ${day}, ${time}`.toLowerCase());
+  const label = document.createElement('em');  // italic label, like "Interested in:"
+  label.textContent = 'Last updated';
+  link.append(label, ` ${day}, ${time}`);
   slot.appendChild(link);
   requestAnimationFrame(() => slot.classList.add('loaded'));  // fade in
 })();

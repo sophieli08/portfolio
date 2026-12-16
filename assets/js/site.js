@@ -1,11 +1,11 @@
 // Shared scripts for the footer and custom cursor
 
-// East coast clock in the footer, e.g. "3:42:07 pm"
+// East coast clock in the footer, e.g. "3:42:07 PM"
 const clock = document.getElementById('clock');
 const clockFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit' });
 function tick() {
   if (!clock) return;  // pages without the footer (the playground)
-  clock.textContent = clockFormat.format(new Date()).toLowerCase();
+  clock.textContent = clockFormat.format(new Date());
   setTimeout(tick, 1000 - Date.now() % 1000);  // update right on the second
 }
 tick();
@@ -16,11 +16,11 @@ if (blanket) {
   const card = blanket.querySelector('.burrito-pic');
   const photos = [
     ['', card.getAttribute('aria-label')],
-    ['/assets/burrito-tennis.webp', 'sharing my burrito blanket by the tennis courts'],
-    ['/assets/burrito-couch.webp', 'wrapped in my burrito blanket on the couch', '0 40%', '128%'],  // closer in, with my face in the middle
-    ['/assets/burrito-headphones.webp', 'laughing in my burrito blanket with headphones on'],
-    ['/assets/burrito-bus.webp', 'hiding under my burrito blanket on the bus'],
-    ['/assets/burrito-window.webp', 'asleep in my burrito blanket by the bus window'],
+    ['/assets/burrito-tennis.webp', 'Sharing my burrito blanket by the tennis courts'],
+    ['/assets/burrito-couch.webp', 'Wrapped in my burrito blanket on the couch', '0 40%', '128%'],  // closer in, with my face in the middle
+    ['/assets/burrito-headphones.webp', 'Laughing in my burrito blanket with headphones on'],
+    ['/assets/burrito-bus.webp', 'Hiding under my burrito blanket on the bus'],
+    ['/assets/burrito-window.webp', 'Asleep in my burrito blanket by the bus window'],
   ];
   let next = 0;
   blanket.addEventListener('pointerenter', () => {

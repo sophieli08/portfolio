@@ -74,7 +74,7 @@
     let retries = 4;
 
     function label() {
-      const action = video.paused ? 'play' : 'pause';
+      const action = video.paused ? 'Play' : 'Pause';
       button.setAttribute('aria-label', action + ' ' + button.dataset.title);
     }
     function sync() {
