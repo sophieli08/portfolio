@@ -128,7 +128,6 @@ footer {
 .corner { justify-self: start; display: flex; align-items: flex-end; gap: 12px; }
 .clock { display: flex; flex-direction: column; }
 .clock-time { font-variant-numeric: lining-nums tabular-nums; }
-.clock-place { font-style: italic; }
 /* the credit, with "last updated ..." under it (filled by assets/js/updated.js) */
 .credit { justify-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .credit i { font-style: italic; }
@@ -590,11 +589,14 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 
 /* Design galleries use the same sheet, type and corners as project write-ups. */
-.sheet-body:has(.gallery) { overflow-x: hidden; }
-.sheet-body:has(.gallery):not(:has(> .sheet-icon)) { padding-top: 0; }
+.sheet-body:has(.gallery) {
+  overflow-x: hidden;
+  padding-block: 8px calc(24px + env(safe-area-inset-bottom));
+}
+.sheet-body > .spark-sheet-icon { margin-bottom: 16px; }
 .gallery {
   display: grid; grid-template-columns: 1fr auto; align-items: center;
-  margin: 0 0 48px; user-select: none; -webkit-user-select: none;
+  user-select: none; -webkit-user-select: none;
 }
 .gallery h2 { margin: 0; }
 .gallery .sheet-facts + .gallery-modes { grid-area: 1 / 2; }
@@ -775,15 +777,14 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 
 /* Share the label treatment while retaining each context's color and weight. */
 .filters button, .gallery-modes button, .project-meta, .sheet-facts dt,
-.dc-label, .sheet-body .dc-times dt, .split + footer .clock-place {
+.dc-label, .sheet-body .dc-times dt, .clock-place {
   font-size: 13px;
   line-height: 23px;
   letter-spacing: .105em;
   text-transform: uppercase;
 }
-.split + footer .clock-place { font-style: normal; }
 @media (max-width: 480px) {
-  .filters button, .split + footer .clock-place { font-size: 12px; letter-spacing: .065em; }
+  .filters button, .clock-place { font-size: 12px; letter-spacing: .065em; }
 }
 @container (max-width: 400px) {
   .project-meta { font-size: 12px; letter-spacing: .065em; }

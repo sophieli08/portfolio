@@ -374,6 +374,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         if (indexed) {
           current = i;
           setView('layered');
+          deck.scrollIntoView({ block: 'center', behavior: 'instant' });
           if (e.detail === 0) card.focus({ preventScroll: true });
         } else if (i === current) {
           advance(1, direction, e.detail === 0);
@@ -404,7 +405,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         button.setAttribute('aria-pressed', String(button.dataset.view === view));
       }
       render();
-      body.scrollTop = 0;
     }
 
     function advance(step, side, keyboard = false) {

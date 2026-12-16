@@ -295,15 +295,13 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
     & .trace { animation: boot-trace 2.1s linear both var(--run); }
     & .moon { animation: boot-spin 2.1s cubic-bezier(.3, 1.5, .5, 1) both var(--run); }
     & .sill { animation: boot-click 2.1s both var(--run); }
-    & #dc-tagline { animation: boot-tagline .4s ease-out 2.1s both var(--run); }
-    & .word { animation: boot-word 2.1s cubic-bezier(.2, .8, .2, 1) both var(--run); }
+    & :is(.word, #dc-tagline) { animation: boot-word 2.1s cubic-bezier(.2, .8, .2, 1) both var(--run); }
   }
   @keyframes boot-trace { 0% { stroke-dashoffset: 0; opacity: 1 } 54% { stroke-dashoffset: -200; opacity: 1 } 60%, 100% { stroke-dashoffset: -200; opacity: 0 } }
   @keyframes boot-spin { 0%, 54% { transform: rotate(180deg) } 71%, 100% { transform: rotate(0deg) } }
   @keyframes boot-click { 0%, 70% { transform: scaleX(.77) } 74% { transform: scaleX(1.12) } 79%, 100% { transform: scaleX(1) } }
   @keyframes boot-pulse { 0%, 67% { transform: scale(1.7) } 74% { transform: scale(.94) } 80%, 100% { transform: scale(1) } }
   @keyframes boot-lock { 0%, 80% { transform: translateX(var(--slide, 116.5px)) } 97%, 100% { transform: translateX(0) } }
-  @keyframes boot-tagline { from { opacity: 0; } to { opacity: 1; } }
   @keyframes boot-word { 0%, 81% { transform: translateX(-110%); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
 }
 @media (max-width: 690px) {
@@ -336,6 +334,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* Phones and small tablets: the rail turns sideways and stays at the top. */
 @media (max-width: 940px) {
   .dc-layout { display: block; padding-inline: var(--gutter); }
+  .dc-hero .dc-org { grid-area: 3 / 2; }
   .dc-side { display: contents; }
   .dc-home-link { min-height: 44px; margin-top: calc(6px + env(safe-area-inset-top)); font-size: 14px; }
   .dc-rail {
