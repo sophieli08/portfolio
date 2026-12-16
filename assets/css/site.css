@@ -1,8 +1,8 @@
 /* Shared styles for every page */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-  --font-title: "EB Garamond", Garamond, "Times New Roman", serif;
-  --font-body: "Avenir Next", system-ui, sans-serif;
+  --font-title: "EB Garamond", Garamond, "Times New Roman", serif;  /* project names only */
+  --font-body: "Figtree", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --text: 16px;
   --text-lh: 23px;
 }
