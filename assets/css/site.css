@@ -373,31 +373,40 @@ main.construction {
    it at rest, slides over to whichever other one is hovered or focused, then comes back. */
 .filters { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: var(--text); line-height: var(--text-lh); }
 .filters button { all: unset; position: relative; cursor: pointer; color: var(--blue); transition: color 0.2s; }
-.filters button .f { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
+/* Preview one choice without changing the selected button or moving keyboard focus.
+   As on the Dormant rail, hover takes priority over focus, then selection. */
+:is(.filters, .gallery-modes, .artworks) button {
+  --indicator: 0;
+}
+:is(.filters, .gallery-modes, .artworks):not(:has(button:focus-visible)) button:is([aria-pressed="true"], [aria-current="true"]),
+:is(.filters, .gallery-modes, .artworks) button:focus-visible {
+  --indicator: 1;
+}
+@media (hover: hover) {
+  :is(.filters, .gallery-modes, .artworks) button:hover { --indicator: 1; color: var(--blue-deep); }
+  :is(.filters, .gallery-modes, .artworks):has(button:hover) button:not(:hover) { --indicator: 0; }
+}
+.filters button::before, .filters button .f::after, .gallery-modes button::after,
+[data-view="index"] .artworks button span::before {
+  opacity: var(--indicator);
+  transform: scale(calc(.4 + .6 * var(--indicator)));
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.filters button .f {
+  display: inline-block; transform: translateX(calc(14px * var(--indicator)));
+  transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
 .filters button::before {
   content: ""; position: absolute; left: 0; top: 50%;
   width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
   background: var(--blue-deep);
-  opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
 .filters button[aria-pressed="true"] { color: var(--blue-deep); font-weight: 600; }
 .filters button { padding-right: 14px; }  /* room for the words after they step right */
-.filters:not(:has(button:focus-visible)) [aria-pressed="true"], .filters button:focus-visible {
-  & .f { transform: translateX(14px); }
-  &::before { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .filters button .f, .filters button::before, .filters button .f::after, .gallery-modes button::after,
+  [data-view="index"] .artworks button span::before { transition: none; }
 }
-@media (hover: hover) {
-  .filters button:hover {
-    color: var(--blue-deep);
-    & .f { transform: translateX(14px); }
-    &::before { opacity: 1; transform: none; }
-  }
-  .filters:has(button:hover) button:not(:hover) {
-    & .f { transform: none; }
-    &::before { opacity: 0; transform: scale(0.4); }
-  }
-}
-@media (prefers-reduced-motion: reduce) { .filters button .f, .filters button::before { transition: none; } }
 .filters button:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; border-radius: var(--radius); }
 /* the label pill gets the same little square, in white, before its words */
 .cursor-label::before {
@@ -660,9 +669,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .gallery-modes button::after {
   content: ""; position: absolute; bottom: 2px; left: calc(50% - 2.5px);
   width: 5px; height: 5px; border-radius: 1.5px; background: currentColor;
-  opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
-.gallery-modes button[aria-pressed="true"]::after { opacity: 1; transform: none; }
 .gallery-nav { grid-column: 1 / -1; }
 .gallery-nav button { width: 44px; }
 .gallery-nav svg { width: 26px; height: 20px; }
@@ -728,7 +735,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 [data-view="index"] .artworks img { margin-bottom: 10px; transition: transform 220ms; }
 [data-view="index"] .artworks button:hover img { transform: translateY(-3px); }
 [data-view="index"] button[aria-current="true"] span { font-style: italic; color: var(--blue-deep); }
-[data-view="index"] button[aria-current="true"] span::before {
+[data-view="index"] .artworks button span::before {
   content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0;
   width: 6px; height: 6px; border-radius: 1.5px; background: currentColor;
 }
@@ -772,7 +779,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .filters button .f { position: relative; }
   .filters button[data-filter] .f { transform: none !important; }  /* the square sits under the words here, so they stay put */
   .filters button::before { display: none; }
-  .filters button[aria-pressed="true"] .f::after {
+  .filters button .f::after {
     content: ""; position: absolute; bottom: -7px; left: calc(50% - 2.5px);
     width: 5px; height: 5px; border-radius: 1.5px; background: currentColor;
   }
