@@ -325,7 +325,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   .cover:hover { transform: scale(1.01); }
 }
 /* hovering a card turns its title blue; the little square is kept for "you are here" in the lists */
-.project-title { transition: color 0.2s; }
+.project-title { font-size: 18px; font-style: italic; transition: color 0.2s; }
 .project[href="/piano"] .project-title::after { content: " ♪" / ""; font-size: 17px; }
 .project:is(:hover, :focus-visible) .project-title { color: var(--blue-deep); }
 .project:focus-visible .cover { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
@@ -745,7 +745,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .split main.home { flex: 1; padding: 0 var(--gutter) 44px; scroll-margin-top: 88px; }
   .projects { gap: 26px 18px; }
   .project { gap: 10px; }
-  .project-title, .sheet-body :is(h3, h4, .sheet-subhead) { font-size: 18px; }
+  .sheet-body :is(h3, h4, .sheet-subhead) { font-size: 18px; }
   footer {
     grid-template-columns: 1fr auto; align-items: center; gap: 12px;
     padding: 16px var(--gutter) calc(18px + env(safe-area-inset-bottom));
@@ -777,14 +777,17 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 
 /* Share the label treatment while retaining each context's color and weight. */
 .filters button, .gallery-modes button, .project-meta, .sheet-facts dt,
-.dc-label, .sheet-body .dc-times dt {
+.dc-label, .sheet-body .dc-times dt, .split + footer .clock-place {
   font-size: 13px;
   line-height: 23px;
   letter-spacing: .105em;
   text-transform: uppercase;
 }
+.split + footer .clock-place { font-style: normal; }
+.project-meta { letter-spacing: .055em; }
 @media (max-width: 480px) {
-  .filters button, .project-meta { font-size: 12px; letter-spacing: .065em; }
+  .filters button, .split + footer .clock-place { font-size: 12px; letter-spacing: .065em; }
+  .project-meta { font-size: 12px; }
 }
 
 /* Hand-lettered titles (ink.js). --ink is the height of a lowercase letter, the same for every title so they
