@@ -118,8 +118,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   background: #e8ece3; color: #183c30; text-align: center;
 }
 .dormant-case .dc-page .dc-statement :is(h3, .dc-big) { font-size: clamp(24px, 4vw, 34px); line-height: 1.25; letter-spacing: -0.025em; font-weight: 500; color: inherit; }
-.dc-statement em { color: #4f7038; }
-.dc-statement .dc-label { margin-bottom: 14px; color: #4b6639; }
+.dc-statement .dc-label { margin-bottom: 14px; color: inherit; }
 
 .dc-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .dc-times dt { margin-bottom: 8px; }
