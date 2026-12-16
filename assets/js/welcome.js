@@ -7,91 +7,60 @@
       || !Element.prototype.getAnimations || !('inert' in HTMLElement.prototype)) return
 
   const root = document.documentElement
-  root.classList.add('autograph')
+  root.classList.add('autograph', 'awaiting-signature')
   document.addEventListener('DOMContentLoaded', () => {
+    // Leave the finished, replayable signature in the masthead.
     const name = document.querySelector('.name-replay')
-    const art = name.querySelector('svg')
-    const writing = name.getAnimations({ subtree: true })
+    name.getAnimations({ subtree: true }).forEach(animation => animation.finish())
+
+    const overlay = document.createElement('div')
+    overlay.className = 'signature-intro'
+    overlay.setAttribute('aria-hidden', 'true')
+    const art = name.querySelector('svg').cloneNode(true)
+    art.querySelector('#pen-soft').id = 'intro-pen-soft'
+    art.querySelector('#pen').id = 'intro-pen'
+    art.querySelector('[filter]').setAttribute('filter', 'url(#intro-pen-soft)')
+    art.querySelector('[mask]').setAttribute('mask', 'url(#intro-pen)')
+    overlay.append(art)
+    document.body.append(overlay)
+    root.classList.remove('awaiting-signature')
+
     const background = document.querySelectorAll('.split, body > footer')
-    const content = document.querySelectorAll('.filters, .intro-wrap, .interests, .star-map, body > footer')
-    const fades = []
     const events = new AbortController()
     const options = { signal: events.signal }
-    let done = false
-    let revealing = false
-
-    function center() {
-      if (revealing || done) return
-      name.style.transform = ''
-      const rect = name.getBoundingClientRect()
-      const r = art.getBoundingClientRect()
-      const w = root.clientWidth
-      const h = innerHeight
-      const scale = Math.min(366, w * .76, h * .82) / r.width
-      const x = w / 2 - rect.left - (r.left - rect.left + r.width / 2) * scale
-      const y = h * .49 - rect.top - (r.top - rect.top + r.height / 2) * scale
-      name.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')'
-    }
+    const fallback = setTimeout(finish, 5400)
 
     function finish() {
-      if (done) return
-      done = true
+      if (events.signal.aborted) return
       clearTimeout(fallback)
       events.abort()
-      writing.forEach(a => {
-        a.playbackRate = 1
-        a.finish()
-      })
-      fades.forEach(a => a.cancel())
-      name.style.transform = ''
-      root.classList.remove('autograph', 'show-ink')
+      overlay.remove()
+      root.classList.remove('autograph')
       background.forEach(el => el.inert = false)
     }
 
-    function fade(el, opacity, duration, delay, easing = 'cubic-bezier(.38,0,.50,1)') {
-      const animation = el.animate({ opacity }, { duration, delay, easing, fill: 'both' })
-      fades.push(animation)
-      return animation
-    }
-
-    async function reveal() {
-      if (done) return
-      revealing = true
-      // Return the signature to its corner only while completely transparent.
-      const leave = fade(name, [1, 0], 425, 0)
-      for (const el of content) fade(el, [0, 1], 540, 90)
-      fade(document.querySelector('main.home'), [0, 1], 535, 160)
-      await Promise.allSettled([leave.finished])
-      if (done) return
-      name.style.transform = ''
-      fade(name, [0, 1], 270, 0, 'cubic-bezier(.28,0,.22,1)')
-      await Promise.allSettled(fades.map(a => a.finished))
-      finish()
-    }
-
-    const fallback = setTimeout(finish, 5400)
     background.forEach(el => el.inert = true)
-    addEventListener('resize', center, options)
     addEventListener('pagehide', finish, options)
     addEventListener('keydown', e => {
       if (['Tab', 'Escape', 'Enter', ' '].includes(e.key)) finish()
     }, options)
     addEventListener('pointerdown', finish, options)
     quiet.addEventListener('change', finish, options)
-    document.fonts.ready.then(center)
+
     const img = new Image()
-    img.src = name.querySelector('image').getAttribute('href')
-    img.decode().then(() => requestAnimationFrame(now => {
-      if (done) return
-      center()
-      root.classList.add('show-ink')
-      for (const a of writing) {
-        a.playbackRate = 1.18
-        a.currentTime = 0
-        a.play()
-        a.startTime = now
+    img.src = art.querySelector('image').getAttribute('href')
+    img.decode().then(async () => {
+      if (events.signal.aborted) return
+      const writing = art.getAnimations({ subtree: true })
+      for (const animation of writing) {
+        animation.playbackRate = 1.18
+        animation.play()
       }
-      Promise.allSettled(writing.map(a => a.finished)).then(() => setTimeout(reveal, 100))
-    }), finish)
+      await Promise.all(writing.map(animation => animation.finished))
+      if (events.signal.aborted) return
+      await overlay.animate({ opacity: [1, 0] }, {
+        delay: 100, duration: 540, easing: 'cubic-bezier(.38,0,.50,1)', fill: 'forwards'
+      }).finished
+    }).then(finish, finish)
   })
 })()
