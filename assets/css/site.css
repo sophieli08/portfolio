@@ -599,7 +599,11 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   font: inherit; color: inherit; border: none; background: transparent;
   border-radius: var(--radius); cursor: pointer;
 }
-.gallery button:focus-visible { outline: 2px solid var(--logo); outline-offset: 4px; }
+.gallery[data-view="layered"] .artworks button { outline: none; }
+.gallery button:focus-visible,
+.gallery[data-view="layered"] .artworks button:focus-visible:not(.dragging) img {
+  outline: 2px solid var(--logo); outline-offset: 4px;
+}
 .gallery svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .gallery-modes, .gallery-nav { display: flex; align-items: center; justify-content: center; gap: 20px; }
 .gallery-modes button, .gallery-nav button {

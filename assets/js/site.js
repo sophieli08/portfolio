@@ -360,9 +360,9 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         if (indexed) {
           current = i;
           setView('layered');
-          card.focus({ preventScroll: true });
+          if (e.detail === 0) card.focus({ preventScroll: true });
         } else if (i === current) {
-          advance(1, direction);
+          advance(1, direction, e.detail === 0);
         }
       };
       return card;
@@ -394,10 +394,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       body.scrollTop = 0;
     }
 
-    function advance(step, side) {
+    function advance(step, side, keyboard = false) {
       if (indexed || drag) return;
       const top = cards[current];
-      const focused = document.activeElement === top;
+      // Only carry keyboard focus between slides. A swipe can also focus the old button.
+      const moveFocus = keyboard && document.activeElement === top;
       // Animate a copy so the original can immediately rejoin even a two-card stack.
       if (!reduced.matches) {
         const outgoing = top.cloneNode(true);
@@ -415,7 +416,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       direction = -side;
       current = (current + step + cards.length) % cards.length;
       render();
-      if (focused) cards[current].focus({ preventScroll: true });
+      if (moveFocus) cards[current].focus({ preventScroll: true });
     }
 
     modes.onclick = e => {
@@ -445,6 +446,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     deck.onpointerdown = e => {
       const top = cards[current];
       if (indexed || !e.isPrimary || e.button !== 0 || !top.contains(e.target)) return;
+      // A short drag on a keyboard-focused card can otherwise leave its ring visible.
+      if (document.activeElement === top) top.blur();
       wasDragged = false;
       drag = { id: e.pointerId, start: e.clientX, width: top.firstChild.offsetWidth };
       top.setPointerCapture(e.pointerId);
@@ -473,7 +476,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
         const step = e.key === 'ArrowLeft' ? -1 : 1;
-        advance(step, -step);
+        advance(step, -step, true);
       }
     };
   }
