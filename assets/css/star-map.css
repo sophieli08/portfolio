@@ -8,6 +8,7 @@
 @media (min-width: 941px) {
   .side { min-height: 100svh; padding-bottom: 28px; }
   .interests { order: 3; margin-top: -12px; }
+  .socials { order: 4; }
   .star-map { order: 2; margin-top: auto; height: 146px; --offset: 18px; }
 }
 @media (min-width: 941px) and (max-height: 640px) {

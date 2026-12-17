@@ -117,7 +117,7 @@ main {
 }
 footer {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: end;            /* everything sits on one shared bottom line */
   gap: 16px;
   padding: 24px 28px;          /* same side margin as the header, so the edges line up */
@@ -126,17 +126,21 @@ footer {
   color: var(--blue);
 }
 .corner { justify-self: start; display: flex; align-items: flex-end; gap: 12px; }
-.clock { display: flex; flex-direction: column; }
+.clock { display: flex; flex-direction: column; gap: 2px; }
 .clock-time { font-variant-numeric: lining-nums tabular-nums; }
 /* the credit, with "last updated ..." under it (filled by assets/js/updated.js) */
-.credit { justify-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.credit { justify-self: end; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .credit i { font-style: italic; }
-.updated { display: block; min-height: var(--text-lh); opacity: 0; transition: opacity 0.6s ease; }  /* holds its row even before it loads */
+.updated {
+  display: block; min-height: var(--text-lh);  /* holds its row even before it loads */
+  margin-right: -.105em;       /* cancels the spacing after the last letter, so both lines end together */
+  opacity: 0; transition: opacity 0.6s ease;
+}
 .updated.loaded { opacity: 1; }
 .updated a { color: inherit; text-decoration: none; transition: color 0.2s; }
 .updated a:hover { color: var(--blue-deep); }
 /* hovering "burrito blanket" pops up the photo: a rounded card (same corners as the cursor
-   highlight) that springs up out of the words. Desktop only; phones hide the credit */
+   highlight) that springs up out of the words */
 .burrito { position: relative; }
 .burrito-pic {
   position: absolute;
@@ -159,13 +163,8 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .burrito-pic { transition: opacity 0.2s ease; transform: translateX(-50%) rotate(-2deg); }
 }
-.socials {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-bottom: 4px;          /* icons rest on the text baseline, not below it */
-}
+/* home: under the interests in the sidebar */
+.socials { display: flex; align-items: center; gap: 22px; }
 /* phones */
 @media (max-width: 640px) {
   /* top: smaller name + intro, nav lined up with the top */
@@ -176,11 +175,6 @@ footer {
   .intro-wrap { flex: none; }
   .nav { gap: 16px; }
   main { padding: 32px 16px; }
-
-  /* bottom: one compact row hugging the bottom edge - clock on the left, icons on the right */
-  footer { grid-template-columns: 1fr auto; align-items: end; padding: 0 16px 10px; }
-  .credit { display: none; }  /* no room for the credit on a phone */
-  .socials { gap: 10px; margin-bottom: 3px; }  /* icon bottoms sit on the text baseline */
 }
 /* one outline icon set: same 24-unit grid (art sits in 3-21), same line weight, round ends.
    negative margins trim the empty 3-unit border so the gaps measure between the drawings */
@@ -196,11 +190,11 @@ footer {
   stroke-linejoin: round;
   transition: stroke 0.2s;
 }
-footer a { display: block; }
-footer a:hover .logo { stroke: var(--blue-deep); }
+.socials a { display: block; }
+.socials a:hover .logo { stroke: var(--blue-deep); }
 /* cosign's mark is made of dots, and the "in" reads better filled, so both stay solid instead of outlined */
 .logo.cosign, .logo.linkedin { fill: var(--blue); stroke: none; transition: fill 0.2s; }
-footer a:hover .logo.cosign, footer a:hover .logo.linkedin { fill: var(--blue-deep); stroke: none; }  /* no outline on hover, which would thicken them */
+.socials a:hover .logo.cosign, .socials a:hover .logo.linkedin { fill: var(--blue-deep); stroke: none; }  /* no outline on hover, which would thicken them */
 /* optical sizing: --s scales an icon so they all look about the same size (the big github cat and the
    wide envelope come down a bit); the gaps between drawings stay even because the margins scale too */
 .logo.github { --s: 0.9; }
@@ -746,11 +740,10 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .project { gap: 10px; }
   .sheet-body :is(h3, h4, .sheet-subhead) { font-size: 18px; }
   footer {
-    grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+    gap: 12px;
     padding: 16px var(--gutter) calc(18px + env(safe-area-inset-bottom));
   }
-  .credit { display: none; }
-  .socials { gap: 0; margin: 0 -10px 0 0; }
+  .socials { gap: 6px; margin: -12px calc(var(--gutter) - 11px) 20px; }  /* the first icon lines up with the words above */
   .socials a { display: grid; place-items: center; width: 44px; height: 44px; }
   .socials .logo { width: calc(28px * var(--s, 1)); height: calc(28px * var(--s, 1)); margin: 0; }
   .sheet { top: max(12px, env(safe-area-inset-top)); width: 100%; }
@@ -764,9 +757,9 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .projects { grid-template-columns: minmax(0, 1fr); }
   .filters button .count { display: none; }
   footer { grid-template-columns: 1fr; justify-items: center; gap: 6px; }
-  .corner, .socials { justify-self: center; }
-  .clock { align-items: center; font-size: 16px; }
-  .socials { order: -1; margin: 0; gap: 6px; }
+  .corner, .credit { justify-self: center; text-align: center; }
+  .clock, .credit { align-items: center; }
+  .updated { margin-right: 0; }
 }
 @media (max-width: 359px) {
   .filters button { padding-inline: 6px; }
@@ -774,14 +767,14 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 
 /* Share the label treatment while retaining each context's color and weight. */
 .filters button, .gallery-modes button, .project-meta, .sheet-facts dt,
-.dc-label, .sheet-body .dc-times dt, .clock-place {
+.dc-label, .sheet-body .dc-times dt, .clock-place, .updated {
   font-size: 13px;
   line-height: 23px;
   letter-spacing: .105em;
   text-transform: uppercase;
 }
 @media (max-width: 480px) {
-  .filters button, .clock-place { font-size: 12px; letter-spacing: .065em; }
+  .filters button, .clock-place, .updated { font-size: 12px; letter-spacing: .065em; }
 }
 @container (max-width: 400px) {
   .project-meta { font-size: 12px; letter-spacing: .065em; }
@@ -807,7 +800,3 @@ button.ink:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 
 :is(h1, h2) .ink.inked > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gallery .sheet-lede { max-width: 25em; margin: 8px 0 0; text-wrap: balance; }
 @media (max-width: 690px) { .gallery .sheet-lede { margin-inline: auto; } }
-
-@media (max-width: 940px) {
-  .dc-layout + footer .credit { display: flex; grid-column: 1 / -1; order: 1; }
-}

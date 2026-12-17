@@ -17,18 +17,14 @@ if (blanket) {
   const photos = [
     ['', card.getAttribute('aria-label')],
     ['/assets/burrito-tennis.webp', 'Sharing my burrito blanket by the tennis courts'],
-    ['/assets/burrito-couch.webp', 'Wrapped in my burrito blanket on the couch', '0 40%', '128%'],  // closer in, with my face in the middle
     ['/assets/burrito-headphones.webp', 'Laughing in my burrito blanket with headphones on'],
     ['/assets/burrito-bus.webp', 'Hiding under my burrito blanket on the bus'],
     ['/assets/burrito-window.webp', 'Asleep in my burrito blanket by the bus window'],
   ];
   let next = 0;
   blanket.addEventListener('pointerenter', () => {
-    const [src, description, position = '', size = ''] = photos[next];
+    const [src, description] = photos[next];
     card.style.backgroundImage = src ? `url("${src}")` : '';
-    // photos fill the card as set in the CSS, unless they have their own framing above
-    card.style.backgroundPosition = position;
-    card.style.backgroundSize = size;
     card.setAttribute('aria-label', description);
     next = (next + 1) % photos.length;
     // Warm the next photo only once someone has found the blanket.
