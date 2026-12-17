@@ -243,29 +243,17 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   function sync() {
     const enabled = !reduced.matches && !document.hidden && !document.body.classList.contains('sheet-open');
     for (const cover of covers) {
-      const active = enabled && visible.has(cover) && (touch.matches || cover === (focused || hovered));
-      if (active === cover.classList.contains('preview-active')) continue;
+      const shown = enabled && visible.has(cover);
+      const active = shown && (touch.matches || cover === (focused || hovered));
       cover.classList.toggle('preview-active', active);
       for (const video of cover.querySelectorAll('video')) {
-        if (active) play(video);
-        else {
-          video.pause();
-          if (video.classList.contains('piano-preview')) {
-            cover.classList.remove('piano-playing');
-            if (video.currentTime) video.currentTime = 0;
-          }
-        }
+        // the piano's keys play whenever the card is on screen; other videos only while previewing
+        const run = video.classList.contains('piano-preview') ? shown : active;
+        if (run && video.paused) play(video);
+        else if (!run && !video.paused) video.pause();
       }
     }
   }
-
-  // Reveal the full video only once it plays and the keys have finished sliding.
-  const piano = grid.querySelector('.piano-preview');
-  piano?.addEventListener('playing', () => {
-    Promise.all(piano.getAnimations().map(a => a.finished)).then(() => {
-      if (!piano.paused) piano.closest('.cover').classList.add('piano-playing');
-    }).catch(() => {});  // Reversing the slide cancels the transition.
-  });
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -361,6 +349,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     let current = 0, direction = -1, indexed = false, drag = null;
     let wasDragged = false;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    // Website pages sit in a little window you can scroll, so clicking one doesn't flip to the next.
+    const pages = gallery.classList.contains('site-pages');
     const cards = [...deck.querySelectorAll('img')].map((img, i) => {
       const card = document.createElement('button');
       card.type = 'button';
@@ -368,7 +358,12 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       img.replaceWith(card);
       const label = document.createElement('span');
       label.textContent = String(i + 1).padStart(2, '0');
-      card.append(img, label);
+      if (pages) {
+        const view = document.createElement('span');
+        view.className = 'page-window';
+        view.append(img);
+        card.append(view, label);
+      } else card.append(img, label);
       card.onclick = e => {
         // A pointer release can also generate a click, even after a short drag.
         if (e.detail && wasDragged && !indexed) return;
@@ -377,7 +372,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
           setView('layered');
           deck.scrollIntoView({ block: 'center', behavior: 'instant' });
           if (e.detail === 0) card.focus({ preventScroll: true });
-        } else if (i === current) {
+        } else if (i === current && (!pages || e.detail === 0)) {
           advance(1, direction, e.detail === 0);
         }
       };
@@ -391,10 +386,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         card.hidden = !indexed && depth > 2;
         card.inert = !indexed && depth !== 0;
         card.setAttribute('aria-current', String(depth === 0));
+        if (pages && (indexed || depth !== 0)) card.firstChild.scrollTop = 0;  // each page starts back at its top
         if (indexed) card.removeAttribute('aria-label');
-        else card.setAttribute('aria-label', card.firstChild.alt + '. Show next design');
+        else card.setAttribute('aria-label', card.querySelector('img').alt + (pages ? '' : '. Show next design'));
       });
-      const image = cards[current].firstChild;
+      const image = cards[current].querySelector('img');
       nav.querySelector('.slide-description').textContent = '. ' + image.dataset.title;
       nav.querySelector('span').textContent = (current + 1) + ' / ' + cards.length;
     }

@@ -209,24 +209,15 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
 }
 .cover video, .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* The bottom edge of the score follows the keys in both directions. Both use the
-   same easing so even a quick reversal keeps the fade and slide together. */
+/* Piano: the video plays at rest cropped to the keys; hovering opens the crop to show the score above them. */
 .piano-preview {
   pointer-events: none;
   background: url(/assets/piano/city-of-stars.webp) center / cover;  /* Safari can drop the poster before the first frame */
   clip-path: inset(62.5% 5% 5.9%); translate: 0 -28.2%;
 }
-.cover .piano-score { opacity: 0; clip-path: inset(0 0 65.7%); }
-.preview-active .piano-preview { translate: 0 0; }
-.cover.preview-active .piano-score { opacity: 1; clip-path: inset(0 0 37.5%); }
-.piano-playing .piano-preview { clip-path: inset(0); }
+.preview-active .piano-preview { translate: 0 0; clip-path: inset(0); }
 @media (prefers-reduced-motion: no-preference) {
-  .piano-preview, .piano-score {
-    transition-duration: .3s;
-    transition-timing-function: cubic-bezier(.22,.75,.25,1);
-  }
-  .piano-preview { transition-property: translate; }
-  .piano-score { transition-property: opacity, clip-path; }
+  .piano-preview { transition: translate .3s, clip-path .3s; transition-timing-function: cubic-bezier(.22,.75,.25,1); }
 }
 .project-title, .sheet-body :is(h3, h4, .sheet-subhead) { font-weight: 600; font-size: 17px; line-height: 24px; letter-spacing: -0.01em; color: var(--blue-deep); }
 @media (max-width: 640px) {
@@ -468,8 +459,23 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 
 /* Each cover has a still composition. Only animate the visible ones. */
 .cover.dormant { background: #e8ece3; container-type: size; }
-/* the case study's logo, sized to the card */
 .cover .dc-boot { display: grid; height: 100%; background: none; }
+/* Dormant: little z's drift up off the roof while the card rests */
+.cover .doze { display: none; fill: #577546; font: italic 34px var(--font-body); }
+@media (prefers-reduced-motion: no-preference) {
+  .cover .doze { display: inline; }
+  .doze text { transform-origin: center; animation: drift-up 5s ease-in-out infinite both; }
+  .doze text:nth-child(2) { animation-delay: .45s; }
+  .doze text:nth-child(3) { animation-delay: .9s; }
+  body.sheet-open .doze text { animation-play-state: paused; }
+  @keyframes drift-up {
+    0%, 72%, 100% { opacity: 0; transform: translate(-6px, 10px) scale(.65); }
+    22% { opacity: .92; transform: none; }
+    48% { opacity: .72; transform: translate(2px, -5px); }
+    71% { opacity: 0; transform: translate(7px, -17px) scale(.8); }
+  }
+}
+/* the case study's logo, sized to the card */
 .cover .dc-boot .lock { scale: .8; scale: calc(100cqw / 410px); }  /* tan(atan2()) blows up and flips in Safari 26 */
 .cover.signal { background: #e5f0fa; display: grid; place-items: center; }
 .cover.signal img { position: relative; width: 28%; height: auto; z-index: 1; }
@@ -668,6 +674,23 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 [data-view="layered"] .artworks [data-depth="2"] { z-index: 1; transform: translate(-7%, 1%) rotate(-6deg) scale(.94); }
 .landscape[data-view="layered"] .artworks:not(:has([data-depth="2"])) [data-depth="1"]:first-child { transform: translate(-6%, -1%) rotate(-5deg) scale(.96); }
 [data-view="layered"] .artworks button.dragging { transition: none; }
+/* The Signal: each slide is one page of the site in a laptop-shaped window that scrolls */
+.gallery .artworks .page-window {
+  display: block; aspect-ratio: 16 / 10; width: 100%; overflow: hidden;
+  border-radius: var(--radius); background: #fff;
+  box-shadow: 0 2px 6px #3548810a, 0 10px 28px #35488115;
+}
+.gallery[data-view="layered"] .artworks .page-window {
+  width: auto; height: 100%; max-width: 100%;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; cursor: auto;
+}
+.gallery .artworks .page-window img {
+  width: 100%; height: auto; max-width: none; max-height: none; margin: 0;
+  border-radius: 0; box-shadow: none; transform: none;
+}
+.gallery[data-view="layered"] .artworks button:focus-visible:not(.dragging) .page-window { outline: 2px solid var(--blue-deep); outline-offset: 4px; }
+[data-view="index"] .artworks .page-window { margin-bottom: 10px; transition: transform 220ms; }
+[data-view="index"] .artworks button:hover .page-window { transform: translateY(-3px); }
 [data-view="layered"] .artworks button.outgoing { z-index: 4; pointer-events: none; }
 
 [data-view="index"] .gallery-nav, [data-view="index"] .outgoing { display: none; }
