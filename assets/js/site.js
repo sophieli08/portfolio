@@ -1,15 +1,5 @@
 // Shared scripts for the footer and custom cursor
 
-// East coast clock in the footer, e.g. "3:42:07 PM"
-const clock = document.getElementById('clock');
-const clockFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit' });
-function tick() {
-  if (!clock) return;  // pages without the footer (the playground)
-  clock.textContent = clockFormat.format(new Date());
-  setTimeout(tick, 1000 - Date.now() % 1000);  // update right on the second
-}
-tick();
-
 // Show one photo per visit to the words, starting with the original CSS background.
 const blanket = document.querySelector('.burrito');
 if (blanket) {
@@ -504,7 +494,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.title = tpl.content.querySelector('h2').textContent.trim() + ' / ' + baseTitle;
     sheet.hidden = backdrop.hidden = false;
     document.querySelector('.split').inert = true;
-    document.querySelector('footer').inert = true;
     document.body.classList.add('sheet-open');
     if (!animate) sheet.style.transition = backdrop.style.transition = 'none';
     sheet.offsetWidth;  // start from the closed state so it slides in
@@ -521,7 +510,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     handleGalleryKey = null;
     sheet.classList.remove('open'); backdrop.classList.remove('open');
     document.querySelector('.split').inert = false;
-    document.querySelector('footer').inert = false;
     document.body.classList.remove('sheet-open');
     document.title = baseTitle;
     hideTimer = setTimeout(() => {
