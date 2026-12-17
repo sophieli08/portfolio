@@ -460,21 +460,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 /* Each cover has a still composition. Only animate the visible ones. */
 .cover.dormant { background: #e8ece3; container-type: size; }
 .cover .dc-boot { display: grid; height: 100%; background: none; }
-/* Dormant: little z's drift up off the roof while the card rests */
-.cover .doze { display: none; fill: #577546; font: italic 34px var(--font-body); }
-@media (prefers-reduced-motion: no-preference) {
-  .cover .doze { display: inline; }
-  .doze text { transform-origin: center; animation: drift-up 5s ease-in-out infinite both; }
-  .doze text:nth-child(2) { animation-delay: .45s; }
-  .doze text:nth-child(3) { animation-delay: .9s; }
-  body.sheet-open .doze text { animation-play-state: paused; }
-  @keyframes drift-up {
-    0%, 72%, 100% { opacity: 0; transform: translate(-6px, 10px) scale(.65); }
-    22% { opacity: .92; transform: none; }
-    48% { opacity: .72; transform: translate(2px, -5px); }
-    71% { opacity: 0; transform: translate(7px, -17px) scale(.8); }
-  }
-}
 /* the case study's logo, sized to the card */
 .cover .dc-boot .lock { scale: .8; scale: calc(100cqw / 410px); }  /* tan(atan2()) blows up and flips in Safari 26 */
 .cover.signal { background: #e5f0fa; display: grid; place-items: center; }

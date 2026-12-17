@@ -252,24 +252,14 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-boot .trace { fill: none; stroke: var(--moon); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24 76; opacity: 0; }
 .dc-boot .clip { overflow: hidden; }
 .dc-boot .word { display: block; font: 800 58px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -2px; }
-/* Only the case study has a tagline. Center the house alone before revealing both lines. */
+/* The case study's logo grows with the page. The house starts alone in the middle, then slides over for the word. */
 .dc-hero .dc-boot .lock {
   --house: 1.14em;
   --slide: calc((100% - var(--house)) / 2);
-  align-items: stretch; gap: .24em; scale: none; font-size: min(16cqw, 87px);
+  gap: .24em; scale: none; font-size: min(16cqw, 87px);
 }
 .dc-hero .mark { width: var(--house); height: var(--house); }
-.dc-hero .clip {
-  display: flex; flex-direction: column; justify-content: space-between;
-  text-align: left; width: 3.78em; padding-bottom: .027em;
-}
-.dc-hero .word { font-size: 1em; line-height: .8; letter-spacing: -.034em; }
-#dc-tagline { font-size: .21em; font-style: italic; line-height: 1.1; text-wrap: balance; padding-left: .12em; }
-@container (max-width: 380px) {
-  .dc-hero .dc-boot .lock { --house: 1.52em; }
-  .dc-hero .word { line-height: .86; }
-  #dc-tagline { font-size: .265em; }
-}
+.dc-hero .word { font-size: 1em; letter-spacing: -.034em; }
 /* Reserve the final width so the words never rewrap during the entrance. */
 .dc-identity-title {
   --house: clamp(54px, 8vw, 72px);
@@ -295,7 +285,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
     & .trace { animation: boot-trace 2.1s linear both var(--run); }
     & .moon { animation: boot-spin 2.1s cubic-bezier(.3, 1.5, .5, 1) both var(--run); }
     & .sill { animation: boot-click 2.1s both var(--run); }
-    & :is(.word, #dc-tagline) { animation: boot-word 2.1s cubic-bezier(.2, .8, .2, 1) both var(--run); }
+    & .word { animation: boot-word 2.1s cubic-bezier(.2, .8, .2, 1) both var(--run); }
   }
   @keyframes boot-trace { 0% { stroke-dashoffset: 0; opacity: 1 } 54% { stroke-dashoffset: -200; opacity: 1 } 60%, 100% { stroke-dashoffset: -200; opacity: 0 } }
   @keyframes boot-spin { 0%, 54% { transform: rotate(180deg) } 71%, 100% { transform: rotate(0deg) } }

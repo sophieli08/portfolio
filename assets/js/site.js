@@ -235,6 +235,16 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const visible = new Set();
   let hovered, focused;
+  // Dormant's logo builds itself like the case study's opening, each time it comes into view or back from a hover.
+  const boot = grid.querySelector('.cover .dc-boot');
+  const bootCover = boot?.closest('.cover');
+  let bootShown = false;
+  boot?.classList.add('ready');
+  function replayBoot() {
+    boot.classList.remove('ready', 'go');
+    boot.getBoundingClientRect();  // restart from the first frame
+    boot.classList.add('ready', 'go');
+  }
 
   function play(video) {
     video.muted = true;
@@ -246,6 +256,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       const shown = enabled && visible.has(cover);
       const active = shown && (touch.matches || cover === (focused || hovered));
       cover.classList.toggle('preview-active', active);
+      if (cover === bootCover) {
+        const resting = shown && !active;
+        if (resting && !bootShown) replayBoot();
+        bootShown = resting;
+      }
       for (const video of cover.querySelectorAll('video')) {
         // the piano's keys play whenever the card is on screen; other videos only while previewing
         const run = video.classList.contains('piano-preview') ? shown : active;
