@@ -483,19 +483,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 @media (prefers-reduced-motion: no-preference) {
   .cover { --motion: paused; }
   body:not(.sheet-open) .cover.preview-active { --motion: running; }
-
-  .signal::before, .signal::after {
-    content: ""; position: absolute; width: 28%; aspect-ratio: 1; border-radius: 50%;
-    background: #96c5ec; opacity: 0; animation: 4.8s ease-out infinite both var(--motion);
-  }
-  .signal::after { animation-delay: .72s; }
-  .signal.preview-active {
-    &::before, &::after { animation-name: broadcast; }
-  }
-  @keyframes broadcast {
-    0% { transform: scale(.98); opacity: .65; }
-    76%, 100% { transform: scale(2.45); opacity: 0; }
-  }
 }
 
 /* Scroll on touch screens, hover or focus on desktop. */
@@ -556,6 +543,19 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .spark-board { background-image: url(/assets/penn-spark/previews/board.webp); }
   .spark-nishat { background-image: url(/assets/penn-spark/previews/nishat.webp); }
   .spark-sophie { background-image: url(/assets/penn-spark/previews/sophie.webp); }
+  /* The Signal: the whole of thesign.al in a window, read from top to bottom and back. */
+  .site-scroll {
+    position: absolute; top: 8%; left: 13%; width: 74%; height: 84%;
+    border-radius: var(--radius); box-shadow: 0 5px 14px #35488120;
+    background: #fff url(/assets/signal/previews/site.webp) 50% 0 / 100% auto no-repeat;
+    animation: site-scroll 9s cubic-bezier(.45,0,.35,1) infinite paused;
+  }
+  .cover.preview-active .site-scroll { animation-play-state: var(--motion); }
+  @keyframes site-scroll {
+    0%, 12% { background-position-y: 0; }
+    70%, 82% { background-position-y: 100%; }
+    100% { background-position-y: 0; }
+  }
   .rsf .preview-strip { --slides: 7; }
   .camp-1 { background-image: url(/assets/rising-star-fund/previews/camp-1.webp); }
   .camp-2 { background-image: url(/assets/rising-star-fund/previews/camp-2.webp); }
