@@ -361,9 +361,3 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 @media (min-width: 641px) {
   .dc-layout:has(.dc-top) + footer { padding-right: calc(76px + env(safe-area-inset-right)); }
 }
-
-/* Signal shares the case-study layout, with a longer handwritten title. */
-.signal-layout { flex: 1; }
-.signal-case h1 .ink { --ink: clamp(18px, 6vw, 28px); }
-.signal-case h1 { margin-bottom: 8px; }
-.signal-case .sheet-facts { margin-bottom: clamp(28px, 4vw, 44px); }

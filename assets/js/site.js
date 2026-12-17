@@ -11,15 +11,30 @@ if (blanket) {
     ['/assets/burrito-bus.webp', 'Hiding under my burrito blanket on the bus'],
     ['/assets/burrito-window.webp', 'Asleep in my burrito blanket by the bus window'],
   ];
-  let next = 0;
-  blanket.addEventListener('pointerenter', () => {
+  let next = 0, shown = '';
+  function show() {
+    if (blanket.classList.contains('on')) return;
+    blanket.classList.add('on');
     const [src, description] = photos[next];
-    card.style.backgroundImage = src ? `url("${src}")` : '';
+    const url = src ? `url("${src}")` : '';
+    // the last photo stays underneath, so the card is never empty while a new one loads
+    card.style.backgroundImage = [url, shown].filter(Boolean).join(', ');
+    shown = url || 'url("/assets/burrito.jpg")';
     card.setAttribute('aria-label', description);
     next = (next + 1) % photos.length;
     // Warm the next photo only once someone has found the blanket.
     if (next) new Image().src = photos[next][0];
-  });
+  }
+  const hide = () => blanket.classList.remove('on');
+  blanket.addEventListener('pointerenter', show);
+  blanket.addEventListener('pointerleave', hide);
+  // Safari doesn't notice the words scrolling under a still pointer until it moves, so check by hand.
+  let px = -1, py = -1;
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });
+  addEventListener('scroll', () => {
+    if (px < 0) return;
+    blanket.contains(document.elementFromPoint(px, py)) ? show() : hide();
+  }, { passive: true, capture: true });
 }
 
 // Custom cursor (mouse/trackpad only; touch devices keep their normal behavior).
