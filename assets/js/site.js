@@ -352,7 +352,55 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const slugOf = path => (path.match(/^\/project\/([\w-]+)\/?$/) || [])[1];
   let openSlug = null, hideTimer;
 
+  // A website: one window you scroll, with a tab for each page above it.
+  function setupPages(gallery) {
+    const deck = gallery.querySelector('.artworks');
+    const images = [...deck.querySelectorAll('img')];
+    const tabs = document.createElement('div');
+    tabs.className = 'gallery-modes page-tabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', 'Pages');
+    const view = document.createElement('div');
+    view.className = 'page-window';
+    view.tabIndex = 0;  // so the keyboard can scroll it
+    view.setAttribute('role', 'tabpanel');
+    images.forEach(img => { img.draggable = false; view.append(img); });
+    deck.replaceChildren(view);
+    deck.before(tabs);
+    let current = 0;
+    const buttons = images.map((img, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('role', 'tab');
+      button.textContent = img.dataset.title;
+      button.onclick = () => select(i);
+      tabs.append(button);
+      return button;
+    });
+    function select(i) {
+      current = i;
+      images.forEach((img, j) => { img.hidden = j !== i; });
+      buttons.forEach((button, j) => {
+        button.setAttribute('aria-selected', String(j === i));
+        button.setAttribute('aria-pressed', String(j === i));
+        button.tabIndex = j === i ? 0 : -1;
+      });
+      view.setAttribute('aria-label', images[i].alt);
+      view.scrollTop = 0;  // each page opens at its top
+    }
+    select(0);
+    return e => {
+      if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const i = (current + (e.key === 'ArrowLeft' ? -1 : 1) + images.length) % images.length;
+      select(i);
+      if (tabs.contains(document.activeElement)) buttons[i].focus();
+    };
+  }
+
   function setupGallery(gallery) {
+    if (gallery.classList.contains('site-pages')) return setupPages(gallery);
     const deck = gallery.querySelector('.artworks');
     const controls = document.querySelector('#gallery-controls').content.cloneNode(true);
     const modes = controls.querySelector('.gallery-modes');
@@ -364,8 +412,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     let current = 0, direction = -1, indexed = false, drag = null;
     let wasDragged = false;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    // Website pages sit in a little window you can scroll, so clicking one doesn't flip to the next.
-    const pages = gallery.classList.contains('site-pages');
     const cards = [...deck.querySelectorAll('img')].map((img, i) => {
       const card = document.createElement('button');
       card.type = 'button';
@@ -373,12 +419,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       img.replaceWith(card);
       const label = document.createElement('span');
       label.textContent = String(i + 1).padStart(2, '0');
-      if (pages) {
-        const view = document.createElement('span');
-        view.className = 'page-window';
-        view.append(img);
-        card.append(view, label);
-      } else card.append(img, label);
+      card.append(img, label);
       card.onclick = e => {
         // A pointer release can also generate a click, even after a short drag.
         if (e.detail && wasDragged && !indexed) return;
@@ -387,7 +428,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
           setView('layered');
           deck.scrollIntoView({ block: 'center', behavior: 'instant' });
           if (e.detail === 0) card.focus({ preventScroll: true });
-        } else if (i === current && (!pages || e.detail === 0)) {
+        } else if (i === current) {
           advance(1, direction, e.detail === 0);
         }
       };
@@ -401,9 +442,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         card.hidden = !indexed && depth > 2;
         card.inert = !indexed && depth !== 0;
         card.setAttribute('aria-current', String(depth === 0));
-        if (pages && (indexed || depth !== 0)) card.firstChild.scrollTop = 0;  // each page starts back at its top
         if (indexed) card.removeAttribute('aria-label');
-        else card.setAttribute('aria-label', card.querySelector('img').alt + (pages ? '' : '. Show next design'));
+        else card.setAttribute('aria-label', card.querySelector('img').alt + '. Show next design');
       });
       const image = cards[current].querySelector('img');
       nav.querySelector('.slide-description').textContent = '. ' + image.dataset.title;
