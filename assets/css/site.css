@@ -661,21 +661,17 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 [data-view="layered"] .artworks button.dragging { transition: none; }
 [data-view="layered"] .artworks button.outgoing { z-index: 4; pointer-events: none; }
 
-/* The Signal: the site in one laptop-shaped window you scroll, with a tab for each page */
-.gallery .gallery-modes.page-tabs { grid-area: auto; grid-column: 1 / -1; flex-wrap: wrap; gap: 0 22px; margin-top: 36px; }
-@media (max-width: 480px) {
-  .gallery .gallery-modes.page-tabs { gap: 0 10px; }
-  .gallery .page-tabs button { font-size: 12px; letter-spacing: .065em; }  /* the four tabs fit on one row, like the filters */
-}
-.gallery .page-window {
-  aspect-ratio: 16 / 10; width: 100%; max-height: calc(100svh - 140px); margin: 14px 0 8px;
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
-  border-radius: var(--radius); background: #fff;
+/* The Signal: short recordings of the site being used, each with a caption */
+.site-clips { grid-column: 1 / -1; display: grid; gap: 44px; margin: 40px 0 8px; }
+.site-clips figure { margin: 0; }
+.site-clips button {
+  display: block; width: 100%; padding: 0; overflow: hidden;
   box-shadow: 0 2px 6px #3548810a, 0 10px 28px #35488115;
 }
-.gallery .page-window:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; }
-.gallery .page-window img { border-radius: 0; box-shadow: none; }
-.gallery .page-window img[hidden] { display: none; }
+.site-clips video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.site-clips figcaption { margin-top: 14px; text-align: left; }
+.site-clips :is(h3, p) { margin: 0; }
+
 [data-view="index"] .gallery-nav, [data-view="index"] .outgoing { display: none; }
 [data-view="index"] .artworks {
   grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px;

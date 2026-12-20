@@ -352,55 +352,30 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const slugOf = path => (path.match(/^\/project\/([\w-]+)\/?$/) || [])[1];
   let openSlug = null, hideTimer;
 
-  // A website: one window you scroll, with a tab for each page above it.
-  function setupPages(gallery) {
-    const deck = gallery.querySelector('.artworks');
-    const images = [...deck.querySelectorAll('img')];
-    const tabs = document.createElement('div');
-    tabs.className = 'gallery-modes page-tabs';
-    tabs.setAttribute('role', 'tablist');
-    tabs.setAttribute('aria-label', 'Pages');
-    const view = document.createElement('div');
-    view.className = 'page-window';
-    view.tabIndex = 0;  // so the keyboard can scroll it
-    view.setAttribute('role', 'tabpanel');
-    images.forEach(img => { img.draggable = false; view.append(img); });
-    deck.replaceChildren(view);
-    deck.before(tabs);
-    let current = 0;
-    const buttons = images.map((img, i) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('role', 'tab');
-      button.textContent = img.dataset.title;
-      button.onclick = () => select(i);
-      tabs.append(button);
-      return button;
+  // Recordings of a website: each loops while it is on screen, and clicking one pauses or plays it.
+  function setupClips(clips) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    clips.querySelectorAll('button').forEach(button => {
+      const video = button.querySelector('video');
+      video.muted = true;
+      let inView = false, wanted = !reduced.matches;  // with reduced motion, only a click starts it
+      const sync = () => {
+        if (inView && wanted) video.play().catch(() => {});  // keep the poster if the browser blocks autoplay
+        else video.pause();
+      };
+      const label = () => button.setAttribute('aria-label', (video.paused ? 'Play ' : 'Pause ') + button.dataset.title + ' recording');
+      label();
+      video.addEventListener('play', label);
+      video.addEventListener('pause', label);
+      button.onclick = () => { wanted = video.paused; inView = true; sync(); };
+      new IntersectionObserver(entries => {
+        inView = entries.at(-1).intersectionRatio >= .25;
+        sync();
+      }, { threshold: [0, .25] }).observe(button);
     });
-    function select(i) {
-      current = i;
-      images.forEach((img, j) => { img.hidden = j !== i; });
-      buttons.forEach((button, j) => {
-        button.setAttribute('aria-selected', String(j === i));
-        button.setAttribute('aria-pressed', String(j === i));
-        button.tabIndex = j === i ? 0 : -1;
-      });
-      view.setAttribute('aria-label', images[i].alt);
-      view.scrollTop = 0;  // each page opens at its top
-    }
-    select(0);
-    return e => {
-      if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      e.preventDefault();
-      const i = (current + (e.key === 'ArrowLeft' ? -1 : 1) + images.length) % images.length;
-      select(i);
-      if (tabs.contains(document.activeElement)) buttons[i].focus();
-    };
   }
 
   function setupGallery(gallery) {
-    if (gallery.classList.contains('site-pages')) return setupPages(gallery);
     const deck = gallery.querySelector('.artworks');
     const controls = document.querySelector('#gallery-controls').content.cloneNode(true);
     const modes = controls.querySelector('.gallery-modes');
@@ -555,7 +530,9 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     body.replaceChildren(tpl.content.cloneNode(true));
     body.scrollTop = 0;
     const gallery = body.querySelector('.gallery');
-    handleGalleryKey = gallery ? setupGallery(gallery) : null;
+    const clips = body.querySelector('.site-clips');
+    if (clips) setupClips(clips);
+    handleGalleryKey = gallery && !clips ? setupGallery(gallery) : null;
     body.querySelectorAll('h2 .ink').forEach(title => ink.write(title, animate ? 250 : 0));
     document.title = tpl.content.querySelector('h2').textContent.trim() + ' / ' + baseTitle;
     sheet.hidden = backdrop.hidden = false;
