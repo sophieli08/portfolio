@@ -169,8 +169,16 @@
 }
 .dc-panel > figcaption > span:not(.dc-sr) { display: block; }
 .dc-caption { font-weight: 400; }
-/* 44px buttons, pulled out so their 20px drawings line up with the caption and the inset */
-.dc-controls { z-index: 1; grid-area: 1 / 2; align-self: start; display: flex; margin: calc(var(--inset) - var(--space-3)) calc(var(--inset) - var(--space-3)) 0 0; }
+/* On the panel's columns, like the Layered and Index switch: play starts the second-to-last column and replay the
+   last, each drawing (not its 44px button) on the column's edge, level with the caption */
+.dc-controls {
+  z-index: 1; grid-area: 1 / 1 / 2 / -1; align-self: start; pointer-events: none;
+  display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); column-gap: var(--grid-gap);
+  margin-top: calc(var(--inset) - (44px - 20px) / 2);  /* off-scale: centers the 20px drawing in its 44px tap target */
+}
+.dc-controls button:first-child { grid-column: -3; }
+.dc-controls button:last-child { grid-column: -2; }
+.dc-controls button { pointer-events: auto; margin-left: calc((20px - 44px) / 2); }  /* off-scale: the drawing, not the button, starts on the column */
 .dc-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: color 0.2s; }
 .dc-controls button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
 @media (hover: hover) { .dc-controls button:hover { color: var(--dc-leaf); } }
@@ -236,16 +244,18 @@
 }
 .dormant-case .dc-page .dc-statement h2 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; font-weight: 600; color: inherit; }
 .dc-statement .dc-label { margin-bottom: var(--space-2); color: inherit; }
-/* What a new user couldn't find: the sentence starts on the left and finishes in the app's own onboarding symbols */
+/* What a new user couldn't find: the sentence, centered, then the app's own onboarding symbols on the panel's
+   columns, one centered on each pair of columns 2-3, 4-5 and 6-7 */
 .dc-lost {
-  display: grid; grid-template-columns: auto minmax(0, 420px); align-items: center; justify-content: space-between; gap: var(--space-5);
-  padding: var(--space-5) var(--space-6); border-radius: var(--radius); background: var(--dc-sage); color: var(--dc-green);
+  display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--space-5);
+  padding: var(--space-6) 0; text-align: center; border-radius: var(--radius); background: var(--dc-sage); color: var(--dc-green);
 }
 .dc-lost p { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
 .dc-lost p span { display: block; }
-.dc-lost ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); list-style: none; }
+.dc-lost > * { grid-column: 2 / -2; }
+.dc-lost ul { display: grid; grid-template-columns: subgrid; list-style: none; }
+.dc-lost li { grid-column: span 2; }
 .dc-lost li { text-align: center; font-size: var(--fs-label); line-height: var(--lh-label); text-wrap: balance; }
-@media (min-width: 801px) { .dc-lost { grid-template-columns: auto auto; } .dc-lost ul { grid-template-columns: repeat(3, auto); gap: var(--space-5); } .dc-lost li { white-space: nowrap; } }
 .dc-lost svg { display: block; width: 52px; height: 52px; margin: 0 auto var(--space-2); fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .dc-lost .chip { fill: currentColor; stroke: none; }
 .dc-lost .lens { fill: var(--dc-sage); stroke: var(--dc-sage); stroke-width: 1; }
@@ -320,8 +330,10 @@
   .dc-pair { --p: 38; --g: 7; }
   .dc-steps.dc-phones { --phone: 38%; grid-template-columns: repeat(2, var(--phone)); gap: var(--space-4) 6%; padding-block: var(--space-4); }
   .dc-steps { font-size: var(--fs-label); line-height: var(--lh-label); }
-  .dc-lost { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-5) var(--space-3) var(--space-4); text-align: center; }
-  .dc-lost ul { gap: var(--space-2); }
+  .dc-lost { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-5) var(--space-3) var(--space-4); }
+  .dc-lost > * { grid-column: 1; }
+  .dc-lost ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+  .dc-lost li { grid-column: auto; }
   .dc-boot .lock { scale: .85; }
 }
 
