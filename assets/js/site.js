@@ -11,20 +11,32 @@ if (clock) {
 }
 
 // Custom cursor (mouse/trackpad only; touch devices keep their normal behavior).
-// A small circle that follows the pointer and always stays the same size.
+// A small translucent circle that follows the pointer. Over a project it unrolls to the
+// right into a little pill that says what the project is.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const dot = document.createElement('div');
   dot.className = 'cursor';
   dot.setAttribute('aria-hidden', 'true');
+  const labelClip = document.createElement('span');
+  labelClip.className = 'cursor-label-clip';
+  const labelEl = document.createElement('span');  // the text when it turns into a label pill
+  labelEl.className = 'cursor-label';
+  labelClip.appendChild(labelEl);
+  dot.appendChild(labelClip);
   document.body.appendChild(dot);
   document.body.classList.add('has-cursor');
 
-  const DOT = 12;  // the cursor's size, everywhere
+  const DOT = 12;  // the cursor's size when it isn't a pill
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // how much of the remaining distance to cover per 60fps frame (1 = instant)
-  const FOLLOW = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.75;
+  const FOLLOW = reduceMotion ? 1 : 0.75;  // position
+  const PILL = reduceMotion ? 1 : 0.28;    // the label pill unrolling
 
-  let mouseX = 0, mouseY = 0, x = 0, y = 0, link = false;
+  let mouseX = 0, mouseY = 0, target = null, link = false;
+  const cur = { cx: 0, cy: 0, w: DOT, h: DOT };  // tracked by center
+  const shown = {};  // what was last written to the page, so unchanged styles aren't rewritten
   let last = 0, running = false;
+  let labelWidth = 0, pillWidth = 0, pillOut = false;
 
   // The loop only runs while the dot has somewhere to go, so an idle page does no work.
   function wake() {
@@ -33,9 +45,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     last = performance.now();
     requestAnimationFrame(frame);
   }
+  // Preview animations don't control the label. Keep it until the pointer leaves the cover.
   function track(element) {
-    const onLink = !!element?.closest('a, button');
-    if (onLink !== link) dot.classList.toggle('link', link = onLink);  // softer over a link, same size
+    target = document.body.classList.contains('dragging') ? null : element?.closest('[data-cursor]');
+    link = !target && !!element?.closest('a, button');
   }
 
   addEventListener('mousemove', e => {
@@ -43,27 +56,76 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     mouseY = e.clientY;
     track(e.target);
     if (!dot.classList.contains('visible')) {
-      x = mouseX; y = mouseY;
+      cur.cx = mouseX; cur.cy = mouseY;
       dot.classList.add('visible');
     }
     wake();
   }, { passive: true });
-  // Scrolling can move a link under a stationary pointer without firing mousemove.
-  addEventListener('scroll', () => {
-    if (dot.classList.contains('visible')) track(document.elementFromPoint(mouseX, mouseY));
-  }, { passive: true, capture: true });
+  // Scrolling can move a new cover under a stationary pointer without firing mousemove.
+  let retarget = false;
+  const moved = () => {
+    if (!dot.classList.contains('visible')) return;
+    retarget = true;
+    wake();
+  };
+  addEventListener('scroll', moved, { passive: true, capture: true });
+  addEventListener('resize', moved);
   document.addEventListener('mouseleave', () => dot.classList.remove('visible'));
 
   function frame(now) {
     // per-frame easing scaled by elapsed time, so it feels the same at 60Hz and 120Hz
     const dt = Math.min(now - last, 100) / (1000 / 60);
     last = now;
-    const k = 1 - Math.pow(1 - FOLLOW, dt);
-    x += (mouseX - x) * k;
-    y += (mouseY - y) * k;
-    const settled = Math.abs(mouseX - x) < 0.05 && Math.abs(mouseY - y) < 0.05;
-    if (settled) { x = mouseX; y = mouseY; }
-    dot.style.transform = `translate(${x - DOT / 2}px, ${y - DOT / 2}px)`;
+    const step = base => 1 - Math.pow(1 - base, dt);
+    if (retarget) {
+      retarget = false;
+      track(document.elementFromPoint(mouseX, mouseY));
+    }
+    const label = target && target.dataset.cursor;
+    const arrow = !!label && !!target.closest('a[target="_blank"]');
+    const rightEdge = document.documentElement.clientWidth - 12;
+    let goal;
+    if (label) {
+      if (label !== shown.label || arrow !== shown.arrow) {
+        labelEl.textContent = label;
+        labelEl.classList.toggle('page-link', arrow);
+        shown.arrow = arrow;
+        labelWidth = labelEl.offsetWidth + 24;  // measured once per new label
+      }
+      // grows rightward from the pointer, which sits on the little dot
+      goal = { cx: mouseX - 15 + labelWidth / 2, cy: mouseY, w: labelWidth, h: 32 };
+      goal.cx = Math.min(goal.cx, rightEdge - goal.w / 2);
+    } else {
+      goal = { cx: mouseX, cy: mouseY, w: DOT, h: DOT };
+    }
+    // the pill grows and shrinks a little slower, so the words unfold instead of popping
+    const move = step(FOLLOW), morph = step(label || pillOut ? PILL : FOLLOW);
+    let settled = true;
+    for (const key of ['cx', 'cy', 'w', 'h']) {
+      const k = key === 'cx' || key === 'cy' ? move : morph;
+      cur[key] += (goal[key] - cur[key]) * k;
+      if (Math.abs(goal[key] - cur[key]) < 0.05) cur[key] = goal[key];  // close enough: land exactly
+      else settled = false;
+    }
+    // while it is (or was just) a pill, pin its left edge to the pointer instead of easing the
+    // center, so it unrolls to the right from the dot and rolls back into it, never sliding
+    if (label) pillWidth = labelWidth;
+    pillOut = !label && cur.w > DOT + 0.5 && pillWidth > DOT;
+    if (label || pillOut) {
+      const t = Math.max(0, Math.min(1, (cur.w - DOT) / (pillWidth - DOT)));
+      cur.cx = mouseX - (DOT / 2 + 9 * t) + cur.w / 2;
+      if (label) cur.cx = Math.min(cur.cx, rightEdge - cur.w / 2);
+      cur.cy = mouseY;
+    }
+    const x = cur.cx - cur.w / 2, y = cur.cy - cur.h / 2;
+    if (x !== shown.x || y !== shown.y) dot.style.transform = `translate(${x}px, ${y}px)`;
+    // size changes cost a layout, so they're only written while the shape is morphing
+    if (cur.w !== shown.w) dot.style.width = cur.w + 'px';
+    if (cur.h !== shown.h) dot.style.height = cur.h + 'px';
+    const labeled = !!label, onLink = link;
+    if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
+    if (onLink !== shown.onLink) dot.classList.toggle('link', onLink);
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, labeled, onLink, label: label || shown.label });
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }

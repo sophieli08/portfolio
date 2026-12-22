@@ -94,15 +94,15 @@ main {
   padding: 48px 28px;          /* same side margin as the header and footer */
 }
 
-/* custom cursor: a small solid circle in the logo color, the same size over everything */
+/* custom cursor: a small translucent circle in the logo color; over a project it becomes a label pill */
 :root { --cursor: rgba(147, 171, 227, 0.45); }
 .cursor {
   position: fixed;
   top: 0;
   left: 0;
-  width: 12px; height: 12px;   /* always this size */
-  border-radius: 50%;          /* a circle, like the little dot markers */
-  background: rgb(147, 171, 227);  /* solid, not see-through */
+  width: 12px; height: 12px;
+  border-radius: 6px;          /* a circle at 12px, and the previews' rounding once it's a pill */
+  background: var(--cursor);
   pointer-events: none;
   z-index: 1000;
   opacity: 0;
@@ -110,6 +110,30 @@ main {
   will-change: transform;      /* keep it on its own layer so moving it is cheap */
 }
 .cursor.visible { opacity: 1; }
+.cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: the same circle, softer */
+
+/* cursor label: over a project the dot becomes a little pill that says what it is */
+.cursor-label-clip {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  overflow: hidden; border-radius: inherit; white-space: nowrap;
+}
+.cursor-label.page-link::after {
+  content: "↗︎"; display: inline-block; margin-left: 7px;
+  font: 13px/1 var(--font-body);
+}
+.cursor-label {
+  flex: none;
+  font-style: italic; font-size: var(--text); color: #fff;
+  opacity: 0; transition: opacity 0.15s ease;
+}
+/* the label starts with the same little dot, in white */
+.cursor-label::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 6px; height: 6px; border-radius: 50%; margin: -2px 8px 0 0;
+  background: #fff;
+}
+.cursor.labeled { background: rgba(111, 143, 214, 0.9); }
+.cursor.labeled .cursor-label { opacity: 1; transition: opacity 0.2s ease 0.06s; }  /* the words fade in once the pill has room */
 @media (hover: hover) and (pointer: fine) {
   body.has-cursor, body.has-cursor * { cursor: none; }
 }
