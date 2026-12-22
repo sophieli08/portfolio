@@ -31,6 +31,22 @@ def level(out, base, grow):
     out[out[..., 0] < 1] = 0
     return out, pad
 
+# The d of dormant rises in a tall, narrow loop. Above the lowercase letters, squash it toward them and widen it a
+# little, fading both out toward the stem and the letters beside it. Then trim the rows it no longer reaches.
+LOOP = {'dormant': dict(line=70, x0=12, x1=86, cx=49, squash=.78, widen=1.15, crop=14)}
+
+def loop(out, k):
+    H, W = out.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    across = np.clip(np.minimum(xx - k['x0'], k['x1'] - xx) / 14, 0, 1)  # 0 outside the d, 1 over its loop
+    up = np.clip((k['line'] - yy) / 20, 0, 1)                            # 0 at the lowercase height, 1 well above it
+    sy = np.where(yy < k['line'], k['line'] - (k['line'] - yy) * (1 + (1 / k['squash'] - 1) * across), yy)
+    sx = k['cx'] + (xx - k['cx']) / (1 + (k['widen'] - 1) * across * up)
+    fit = lambda m, order: ni.map_coordinates(m, [sy, sx], order=order, mode='constant')
+    out = np.dstack([fit(out[..., 0], 1), fit(out[..., 1], 0), fit(out[..., 2], 0)])[k['crop']:]
+    out[out[..., 0] < 1] = 0
+    return out, -k['crop']
+
 # Strokes in the order they are written, as points along the middle of the brush. A new string is a pen lift.
 DORMANT = """347,189 325,172 305,185 290,215 288,240 300,270 315,262 330,230 345,192
 370,168 395,130 407,80 400,48 385,45 365,90 357,150 358,210 370,260 385,278 400,250
@@ -183,6 +199,8 @@ for name, pieces in TITLES.items():
     pad = 0
     if name in LEVEL:
         out, pad = level(out, round(up * X) + 2, LEVEL[name]); H += pad
+    if name in LOOP:
+        out, trim = loop(out, LOOP[name]); pad += trim; H += trim
     Image.fromarray(np.rint(out).astype(np.uint8)).save(f'assets/titles/{name}.webp', lossless=True, exact=True, method=6)
     print(f'{name}: --w:{W / X:.2f};--h:{H / X:.2f};--up:{up + (2 + pad) / X:.2f}   {W}x{H}, {clock:.0f} letter heights of pen travel')
 
