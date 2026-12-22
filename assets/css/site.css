@@ -94,7 +94,7 @@ main {
   padding: 48px 28px;          /* same side margin as the header and footer */
 }
 
-/* custom cursor: a small translucent square in the logo color, the same size over everything */
+/* custom cursor: a small solid square in the logo color, the same size over everything */
 :root { --cursor: rgba(147, 171, 227, 0.45); }
 .cursor {
   position: fixed;
@@ -102,7 +102,7 @@ main {
   left: 0;
   width: 12px; height: 12px;   /* always this size */
   border-radius: 3px;          /* a little rounded square, like the filter markers */
-  background: var(--cursor);
+  background: rgb(147, 171, 227);  /* solid, not see-through */
   pointer-events: none;
   z-index: 1000;
   opacity: 0;
@@ -403,7 +403,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   width: 6px; height: 6px; margin-top: -1px;  /* centered on the lowercase letters, which sit low in the line */ border-radius: 1.5px;
   background: var(--blue-deep);
 }
-.cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: the same square, softer */
 
 /* Each cover has a still composition. Only animate the visible ones. */
 .cover.dormant { background: #e8ece3; container-type: size; }
