@@ -100,6 +100,7 @@ Project pages may use their own product's colors inside their own panels, the wa
 
 - **Text column:** write-ups and project sheets use 8 columns (`--content-cols`), or 4 on phones.
 - **Facts:** each fact takes 2 columns, so four fit across a sheet and two on phones.
+- **Controls on columns** are centered, one to a column: the Layered / Index switch.
 - **Edges:** every block starts and ends on a column line. Text stops before its block ends: a description is capped at about 25em so lines stay readable.
 
 ## A project page, in order

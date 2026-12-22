@@ -617,9 +617,9 @@ img.sheet-logo { object-fit: contain; border-radius: 0; }
 .gallery > div:first-child { grid-column: 1 / span 6; }
 .gallery h2 { margin: 0; }
 @media (min-width: 691px) {
-  /* top right, beside the title: Layered on the seventh column, Index on the eighth, each starting at its column's edge */
+  /* top right, beside the title: Layered on the seventh column, Index on the eighth, each centered in its column */
   .gallery > .gallery-modes { grid-area: 1 / 7 / 2 / -1; }
-  .gallery > .gallery-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gap); justify-items: start; }  /* beats the centered row below */
+  .gallery > .gallery-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gap); justify-items: center; }  /* beats the centered row below */
   .gallery-modes button { white-space: nowrap; }
 }
 .gallery .sheet-facts {
