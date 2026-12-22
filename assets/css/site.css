@@ -790,7 +790,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 @media (max-width: 480px) {
   .filters button, .place { letter-spacing: .05em; }
 }
-@container (max-width: 400px) {
+@container (max-width: 310px) {  /* only Rising Star Fund's label would wrap, below about 300px */
   .project-meta { letter-spacing: .05em; }
 }
 @container (max-width: 287px) {
