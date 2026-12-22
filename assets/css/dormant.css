@@ -139,7 +139,8 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dormant-case figcaption { font-style: italic; color: var(--blue); }
 .dc-label { margin-bottom: var(--space-2); color: var(--blue); }
 .dc-num { font-variant-numeric: tabular-nums; color: var(--blue-deep); }
-.dc-solution, .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
+.dc-chapter, .dc-part { margin-top: var(--dc-gap); }
+.dc-solution { margin-top: var(--dc-part-gap); }  /* part of the intro, so closer to the brief than a chapter is */
 .dc-chapter > .dc-part + .dc-part, .dc-identity { margin-top: var(--dc-part-gap); }
 .dc-chapter > h3 + .dc-part { margin-top: var(--space-5); }
 .dormant-case figcaption { margin-top: var(--space-2); }
