@@ -11,188 +11,59 @@ if (clock) {
 }
 
 // Custom cursor (mouse/trackpad only; touch devices keep their normal behavior).
-// Over a button or link it morphs into a rounded
-// highlight around it, and over text into a slim vertical bar the height of the line, like
-// the iPad pointer.
+// A small rounded square that follows the pointer and always stays the same size.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const dot = document.createElement('div');
   dot.className = 'cursor';
   dot.setAttribute('aria-hidden', 'true');
-  const labelClip = document.createElement('span');
-  labelClip.className = 'cursor-label-clip';
-  const labelEl = document.createElement('span');  // the text when it turns into a label pill
-  labelEl.className = 'cursor-label';
-  labelClip.appendChild(labelEl);
-  dot.appendChild(labelClip);
   document.body.appendChild(dot);
   document.body.classList.add('has-cursor');
 
-  const DOT = 12;         // dot size
-  const CORNER = 0.25;    // the small dot is the site's little rounded square (6px with 1.5px corners), not a circle;
-                          // the bigger shapes (label pill, highlight) round like the previews, at --radius
-  const surfaceRadius = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius'));
-  const PAD = 8;          // space around a snapped element
-  const PULL = 0.12;      // how much the highlight leans toward the pointer
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // how much of the remaining distance to cover per 60fps frame (1 = instant): the free dot
-  // keeps up with the pointer almost exactly, snapping on/off a button glides a little
-  const FOLLOW = reduceMotion ? 1 : 0.75;  // position while free
-  const SNAP = reduceMotion ? 1 : 0.3;     // position while snapped, and all shape changes
-  const PILL = reduceMotion ? 1 : 0.28;    // the label pill unrolling
+  const DOT = 12;  // the cursor's size, everywhere
+  // how much of the remaining distance to cover per 60fps frame (1 = instant)
+  const FOLLOW = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.75;
 
-  let mouseX = 0, mouseY = 0, target = null, pressed = false, link = false;
-  let text = null;  // { cy, h } of the line of text under the pointer, if any
-
-  // the line of text right under the pointer: only over actual letters, not the empty space
-  // around them (so the bar shows exactly where you can start a selection)
-  function textLineAt(x, y) {
-    let node;
-    if (document.caretPositionFromPoint) node = document.caretPositionFromPoint(x, y)?.offsetNode;
-    else if (document.caretRangeFromPoint) node = document.caretRangeFromPoint(x, y)?.startContainer;
-    if (!node || node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return null;
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    for (const line of range.getClientRects()) {
-      if (x >= line.left - 1 && x <= line.right + 1 && y >= line.top && y <= line.bottom) {
-        const size = parseFloat(getComputedStyle(node.parentElement).fontSize);
-        return { cy: line.top + line.height / 2, h: Math.round(size * 1.15) };
-      }
-    }
-    return null;
-  }
-  const cur = { cx: 0, cy: 0, w: DOT, h: DOT, r: DOT * CORNER };  // tracked by center, so it morphs around the pointer
-  const shown = {};       // what was last written to the page, so unchanged styles aren't rewritten
+  let mouseX = 0, mouseY = 0, x = 0, y = 0, link = false;
   let last = 0, running = false;
-  let textStale = true;
-  let labelWidth = 0, pillWidth = 0, pillOut = false;   // the text lookup forces a layout, so it only reruns after the pointer or page moves
 
-  // The loop only runs while the dot has somewhere to go and stops once it settles, so an idle
-  // page does no work (it used to run, and force a layout, on every frame forever).
+  // The loop only runs while the dot has somewhere to go, so an idle page does no work.
   function wake() {
     if (running) return;
     running = true;
     last = performance.now();
     requestAnimationFrame(frame);
   }
-
-  // Preview animations don't control the label. Keep it until the pointer leaves the cover.
   function track(element) {
-    target = document.body.classList.contains('dragging') ? null : element?.closest('[data-cursor]');
-    link = !target && !!element?.closest('a, button');
-    textStale = true;
+    const onLink = !!element?.closest('a, button');
+    if (onLink !== link) dot.classList.toggle('link', link = onLink);  // softer over a link, same size
   }
 
   addEventListener('mousemove', e => {
-    pressed = (e.buttons & 1) !== 0;
     mouseX = e.clientX;
     mouseY = e.clientY;
     track(e.target);
     if (!dot.classList.contains('visible')) {
-      cur.cx = mouseX; cur.cy = mouseY;
+      x = mouseX; y = mouseY;
       dot.classList.add('visible');
     }
     wake();
   }, { passive: true });
-  // Scrolling can move a new cover under a stationary pointer without firing mousemove.
-  let retarget = false;
-  const moved = () => {
-    if (!dot.classList.contains('visible')) return;
-    retarget = true;
-    wake();
-  };
-  addEventListener('scroll', moved, { passive: true, capture: true });
-  addEventListener('resize', moved);
+  // Scrolling can move a link under a stationary pointer without firing mousemove.
+  addEventListener('scroll', () => {
+    if (dot.classList.contains('visible')) track(document.elementFromPoint(mouseX, mouseY));
+  }, { passive: true, capture: true });
   document.addEventListener('mouseleave', () => dot.classList.remove('visible'));
-  addEventListener('mousedown', e => { pressed = (e.buttons & 1) !== 0; wake(); });
-  addEventListener('mouseup', e => { pressed = (e.buttons & 1) !== 0; wake(); });
-  addEventListener('blur', () => { pressed = false; wake(); });
 
   function frame(now) {
     // per-frame easing scaled by elapsed time, so it feels the same at 60Hz and 120Hz
     const dt = Math.min(now - last, 100) / (1000 / 60);
     last = now;
-    const step = base => 1 - Math.pow(1 - base, dt);
-    if (retarget) {
-      retarget = false;
-      track(document.elementFromPoint(mouseX, mouseY));
-    }
-    let goal;
-    const label = target && target.dataset.cursor;
-    const arrow = !!label && !!target.closest('a[target="_blank"]');
-    const rightEdge = label ? document.documentElement.clientWidth - 12 : Infinity;
-    if (label) {
-      // a pill with the label, following the pointer like the free dot
-      if (label !== shown.label || arrow !== shown.arrow) {
-        labelEl.textContent = label;
-        labelEl.classList.toggle('page-link', arrow);
-        shown.arrow = arrow;
-        labelWidth = labelEl.offsetWidth + 24;  // measured once per new label
-      }
-      goal = { cx: mouseX - 15 + labelWidth / 2, cy: mouseY, w: labelWidth, h: 32, r: surfaceRadius };  // grows rightward from the pointer, which sits on the little square
-    } else if (target) {
-      // the Spotify vinyl snaps as a circle; everything else gets a rounded box
-      const vinyl = target.classList.contains('vinyl');
-      let b = target.getBoundingClientRect();
-      const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-      if (vinyl) {  // the disc spins, which inflates its bounding box; use its real size around the same center
-        const size = target.offsetWidth;
-        b = { left: cx - size / 2, top: cy - size / 2, width: size, height: size };
-      }
-      goal = {
-        cx: cx + (mouseX - cx) * PULL,
-        cy: cy + (mouseY - cy) * PULL,
-        w: b.width + PAD * 2,
-        h: b.height + PAD * 2,
-        r: vinyl ? (b.height + PAD * 2) / 2 : Math.min(surfaceRadius, (b.height + PAD * 2) / 2),
-      };
-    } else {
-      if (textStale) { text = link ? null : textLineAt(mouseX, mouseY); textStale = false; }
-      // text: a slim bar that follows the pointer sideways but sits centered on the line
-      goal = text ? { cx: mouseX, cy: text.cy, w: 2.5, h: text.h, r: 1.25 }
-                  : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT * CORNER };  // links and buttons too: it never grows
-    }
-    if (pressed) {
-      const scale = label ? 0.9 : 2 / 3;  // a label pill only dips a little, so its text still fits
-      goal.w *= scale;
-      goal.h *= scale;
-      goal.r *= scale;
-    }
-    if (label) goal.cx = Math.min(goal.cx, rightEdge - goal.w / 2);
-    // the label pill grows and shrinks a little slower, so the words unfold instead of popping
-    const growing = label || pillOut;
-    const move = step(target && !label ? SNAP : FOLLOW), morph = step(growing ? PILL : SNAP);
-    let settled = true;
-    for (const key of ['cx', 'cy', 'w', 'h', 'r']) {
-      const k = key === 'cx' || key === 'cy' ? move : morph;
-      cur[key] += (goal[key] - cur[key]) * k;
-      if (Math.abs(goal[key] - cur[key]) < 0.05) cur[key] = goal[key];  // close enough: land exactly
-      else settled = false;
-    }
-    // while it is (or was just) a pill, pin its left edge to the pointer instead of easing the
-    // center, so it unrolls to the right from the dot and rolls back into it, never sliding
-    if (label) pillWidth = labelWidth;
-    if (target && !label) pillWidth = 0;  // snapped onto a button: no pill to roll back, so the box centers on it
-    pillOut = !label && !target && cur.w > DOT + 0.5 && pillWidth > DOT;
-    if (label || pillOut) {
-      const t = Math.max(0, Math.min(1, (cur.w - DOT) / (pillWidth - DOT)));
-      cur.cx = mouseX - (DOT / 2 + 9 * t) + cur.w / 2;  // the dot's own left edge, easing out to the little square
-      if (label) cur.cx = Math.min(cur.cx, rightEdge - cur.w / 2);
-      cur.cy = mouseY;
-    }
-    const x = cur.cx - cur.w / 2, y = cur.cy - cur.h / 2;
-    if (x !== shown.x || y !== shown.y) dot.style.transform = `translate(${x}px, ${y}px)`;
-    // size changes cost a layout, so they're only written while the shape is morphing
-    if (cur.w !== shown.w) dot.style.width = cur.w + 'px';
-    if (cur.h !== shown.h) dot.style.height = cur.h + 'px';
-    if (cur.r !== shown.r) dot.style.borderRadius = cur.r + 'px';
-    const snapped = !!target && !label, onText = !target && !!text, labeled = !!label;
-    if (snapped !== shown.snapped) dot.classList.toggle('snapped', snapped);
-    if (onText !== shown.onText) dot.classList.toggle('text', onText);
-    const onLink = !target && link;
-    if (onLink !== shown.onLink) dot.classList.toggle('link', onLink);
-    if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
-    if (pressed !== shown.pressed) dot.classList.toggle('pressed', pressed);
-    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, snapped, onText, onLink, labeled, pressed, label: label || shown.label });
+    const k = 1 - Math.pow(1 - FOLLOW, dt);
+    x += (mouseX - x) * k;
+    y += (mouseY - y) * k;
+    const settled = Math.abs(mouseX - x) < 0.05 && Math.abs(mouseY - y) < 0.05;
+    if (settled) { x = mouseX; y = mouseY; }
+    dot.style.transform = `translate(${x - DOT / 2}px, ${y - DOT / 2}px)`;
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }

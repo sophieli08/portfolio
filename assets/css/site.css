@@ -94,13 +94,13 @@ main {
   padding: 48px 28px;          /* same side margin as the header and footer */
 }
 
-/* custom cursor: a translucent dot in the logo color that snaps into a rounded highlight
-   around buttons and links, like the iPad pointer */
-:root { --cursor: rgba(147, 171, 227, 0.45); --cursor-snap: rgba(147, 171, 227, 0.16); }
+/* custom cursor: a small translucent square in the logo color, the same size over everything */
+:root { --cursor: rgba(147, 171, 227, 0.45); }
 .cursor {
   position: fixed;
   top: 0;
   left: 0;
+  width: 12px; height: 12px;   /* always this size */
   border-radius: 3px;          /* a little rounded square, like the filter markers */
   background: var(--cursor);
   pointer-events: none;
@@ -110,8 +110,6 @@ main {
   will-change: transform;      /* keep it on its own layer so moving it is cheap */
 }
 .cursor.visible { opacity: 1; }
-.cursor.snapped { background: var(--cursor-snap); }
-.cursor.text { background: rgba(147, 171, 227, 0.85); }  /* the thin text bar needs to be stronger to show */
 @media (hover: hover) and (pointer: fine) {
   body.has-cursor, body.has-cursor * { cursor: none; }
 }
@@ -200,24 +198,6 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   main.home { padding-top: 0; }
   header { padding-left: 16px; padding-right: 16px; }
 }
-
-/* cursor label: over a project the dot becomes a little pill that says what clicking does */
-.cursor-label-clip {
-  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
-  overflow: hidden; border-radius: inherit; white-space: nowrap;
-}
-.cursor-label.page-link::after {
-  content: "↗︎"; display: inline-block; margin-left: 7px;
-  font: 13px/1 var(--font-body);
-}
-.cursor-label {
-  flex: none;
-  font-style: italic; font-size: var(--text); color: #fff;
-  opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease;
-}
-.cursor.labeled.pressed .cursor-label { transform: scale(0.9); }  /* the words press in with the pill */
-.cursor.labeled { background: rgba(111, 143, 214, 0.9); }
-.cursor.labeled .cursor-label { opacity: 1; transition: opacity 0.2s ease 0.06s, transform 0.15s ease; }  /* the words fade in once the pill has room */
 
 /* work page: a sticky sidebar (name, bio, nav) on the left, projects scrolling on the right */
 .split {
@@ -320,12 +300,6 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   [data-view="index"] .artworks button span::before { transition: none; }
 }
 .filters button:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; border-radius: var(--radius); }
-/* the label pill gets the same little square, in white, before its words */
-.cursor-label::before {
-  content: ""; display: inline-block; vertical-align: middle;
-  width: 6px; height: 6px; border-radius: 1.5px; margin: -2px 8px 0 0;
-  background: #fff;
-}
 
 /* the name writes itself on: each mask path draws from start to end (pathLength 1 via dasharray),
    timed one after another like a pen; the full image fades in at the end to fill any edges */
@@ -407,7 +381,7 @@ body.sheet-open { overflow: hidden; }
 }
 .sheet[hidden], .sheet-backdrop[hidden] { display: none; }
 
-/* Shared corners for portfolio surfaces and the cursor highlight. */
+/* Shared corners for portfolio surfaces. */
 :root { --radius: 6px; }
 .cover, .sheet-icon, .sheet-close { border-radius: var(--radius); box-shadow: none; }
 .sheet { border-radius: var(--radius) var(--radius) 0 0; }
