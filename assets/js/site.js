@@ -245,7 +245,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const backdrop = document.querySelector('.sheet-backdrop');
   const body = sheet.querySelector('.sheet-body');
   const closeBtn = sheet.querySelector('.sheet-close');
-  const baseTitle = document.title;
+  // The homepage's title. Not document.title: project/<slug>.html starts out with its project's.
+  const baseTitle = document.querySelector('meta[property="og:site_name"]').content;
   const slugOf = path => (path.match(/^\/project\/([\w-]+)\/?$/) || [])[1];
   let openSlug = null, hideTimer;
 
