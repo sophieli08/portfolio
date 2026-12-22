@@ -10,8 +10,6 @@
       ['street-lamp', 'A streetlamp under wispy pink clouds'],
       ['highways', 'A pink sky over the highway'],
       ['river-lamp', 'A glowing lamp by the river at sunset'],
-    ],
-    'star-stargazing': [
       ['dock', 'Stargazing on a dock by a blue lake'],
       ['lake-lights', 'Lights reflected on a lake at night'],
     ],
@@ -28,8 +26,12 @@
       ['noodles', 'A Korean corn dog and noodles'],
       ['banh-mi', 'Bánh mì and an iced matcha'],
     ],
-    'star-calligraphy': [
-      ['rainbow', 'The word rainbow hand-lettered in eight colors in a spiral notebook'],
+    'star-burrito': [
+      ['burrito', 'Wrapped up in my burrito blanket'],
+      ['burrito-tennis', 'Sharing my burrito blanket by the tennis courts'],
+      ['burrito-headphones', 'Laughing in my burrito blanket with headphones on'],
+      ['burrito-bus', 'Hiding under my burrito blanket on the bus'],
+      ['burrito-window', 'Asleep in my burrito blanket by the bus window'],
     ],
   };
   const next = new Map();

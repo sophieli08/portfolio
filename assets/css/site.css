@@ -689,7 +689,10 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     --blue: #718ac3;
     --blue-deep: #526fb6;
   }
-  .split, .side { display: contents; }
+  .side { display: contents; }
+  /* one column, except the last row: the socials on the left, the footer on the right */
+  .split { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: none; column-gap: 0; padding: 0; }
+  .split > *, .side > * { grid-column: 1 / -1; }
   .masthead {
     position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; justify-content: space-between;
@@ -717,7 +720,11 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   footer {
     padding: 16px var(--gutter) calc(18px + env(safe-area-inset-bottom));
   }
-  .socials { gap: 6px; margin: -12px calc(var(--gutter) - 11px) 20px; }  /* the first icon lines up with the words above */
+  .socials {
+    grid-column: 1; align-self: end; gap: 6px;
+    margin: 0 0 calc(18px + env(safe-area-inset-bottom) - (44px - var(--text-lh)) / 2) calc(var(--gutter) - 11px);  /* the first icon lines up with the words above; the icons sit level with the place line */
+  }
+  .split > footer { grid-column: 2; }
   .socials a { display: grid; place-items: center; width: 44px; height: 44px; }
   .socials .logo { width: calc(28px * var(--s, 1)); height: calc(28px * var(--s, 1)); margin: 0; }
   .sheet { top: max(12px, env(safe-area-inset-top)); width: 100%; }
@@ -731,6 +738,9 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .projects { grid-template-columns: minmax(0, 1fr); }
   .filters button .count { display: none; }
   footer { align-items: center; text-align: center; }
+  /* too narrow for both side by side: the icons sit centered just above the time */
+  .socials { grid-column: 1 / -1; justify-content: center; margin: 0 var(--gutter); }
+  .split > footer { grid-column: 1 / -1; padding-top: 6px; }
   .place { margin-right: 0; }
 }
 @media (max-width: 359px) {

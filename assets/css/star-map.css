@@ -15,7 +15,7 @@
   .side { position: static; gap: 14px; } /* let short windows scroll to the stars */
   .star-map { height: 124px; --offset: 0px; --frame: 96px; }
 }
-/* Phones and small tablets: the stars, interests and socials move below the projects, just above the footer */
+/* Phones and small tablets: the stars and interests move below the projects; the socials share the footer row */
 @media (max-width: 940px) {
   .star-map, .interests, .socials { order: 1; }
   .split > footer { order: 2; }
@@ -33,6 +33,7 @@
   transition: color 0.2s;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
+.map-star.empty { pointer-events: none; }  /* no photos yet: just a star */
 .map-star svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 .map-star[aria-expanded="true"] { color: var(--blue-deep); }
 @media (hover: hover) { .map-star:hover { color: var(--blue-deep); } }
