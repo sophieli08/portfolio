@@ -87,7 +87,6 @@
   .dc-top:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
 }
 
-img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* Whole phones, small, on a wide panel with plenty of room around them */
 .dc-identity .dc-boot { container-type: inline-size; }
 /* The logo above the lettered name, the size and spacing of the Penn Spark sheet's logo */
@@ -309,7 +308,6 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   @keyframes boot-word { 0%, 81% { transform: translateX(-110%); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
 }
 @media (max-width: 690px) {
-  img.spark-sheet-icon { margin-inline: auto; }
   .dc-phones { --phone: 40%; aspect-ratio: 11 / 10; }
   /* the caption is above the phone here, so the phone grows in place and stays whole instead of being cut off under it */
   .dc-zoom { --zoom: 1.5; }

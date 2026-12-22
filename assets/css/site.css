@@ -601,7 +601,10 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   overflow-x: hidden;
   padding-block: var(--space-2) calc(var(--space-4) + env(safe-area-inset-bottom));
 }
-.sheet-body > .spark-sheet-icon { margin-bottom: var(--space-3); }
+/* a project's own logo above its lettered title: fit whole into the 64px square, 16px above the title */
+img.sheet-logo { object-fit: contain; border-radius: 0; }
+.sheet-body > .sheet-logo { margin-bottom: var(--space-3); }
+@media (max-width: 690px) { img.sheet-logo { margin-inline: auto; } }
 .gallery {
   /* on the grid: the title and facts on the first six columns, the view switcher on the last two */
   display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: center;
