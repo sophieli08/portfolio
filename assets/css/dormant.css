@@ -132,17 +132,17 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-page { --dc-gap: clamp(64px, 7vw, 96px); --dc-part-gap: clamp(48px, 5vw, 64px); }  /* between chapters, and between parts of one */
 /* Prose shares the panel edges, in the body size like everything you read. */
 .dc-copy p + p { margin-top: var(--space-3); }
-.dc-copy :is(h3, h4) + p { margin-top: var(--space-2); }
-.dormant-case .dc-page :is(h3, h4) { font-weight: 600; text-wrap: balance; }
-.dormant-case .dc-page h3 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; }
-.dormant-case .dc-page h4 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
+.dc-copy :is(h2, h3) + p { margin-top: var(--space-2); }
+.dormant-case .dc-page :is(h2, h3) { margin: 0; font-weight: 600; text-wrap: balance; }
+.dormant-case .dc-page h2 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; }
+.dormant-case .dc-page h3 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
 .dormant-case figcaption { font-style: italic; color: var(--blue); }
 .dc-label { margin-bottom: var(--space-2); color: var(--blue); }
 .dc-num { font-variant-numeric: tabular-nums; color: var(--blue-deep); }
 .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
 .dc-solution { margin-top: var(--dc-part-gap); }  /* part of the intro, so closer to the brief than a chapter is */
 .dc-chapter > .dc-part + .dc-part, .dc-identity { margin-top: var(--dc-part-gap); }
-.dc-chapter > h3 + .dc-part { margin-top: var(--space-5); }
+.dc-chapter > h2 + .dc-part { margin-top: var(--space-5); }
 .dormant-case figcaption { margin-top: var(--space-2); }
 /* Every demo and comparison sits on the same flat pale green, lighter than the greens on the phones' own screens.
    Its caption is in the upper left corner and a demo's buttons are level with it in the upper right, both beside the phones. */
@@ -230,7 +230,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   border-radius: var(--radius);
   background: #e8ece3; color: #183c30; text-align: center;
 }
-.dormant-case .dc-page .dc-statement h3 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; font-weight: 500; color: inherit; }
+.dormant-case .dc-page .dc-statement h2 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; font-weight: 500; color: inherit; }
 .dc-statement .dc-label { margin-bottom: var(--space-2); color: inherit; }
 /* What a new user couldn't find: the sentence starts on the left and finishes in the app's own onboarding symbols */
 .dc-lost {
