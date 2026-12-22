@@ -231,13 +231,13 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 }
 /* On the grid: the sidebar takes the first columns and the projects the rest, and the cards split the rest
    evenly with the same gutter, so every card edge lands on a column edge.
-   Small laptops: sidebar 4 of 12, two cards of 4. MacBook Pros: sidebar 3 of 12, three cards of 3.
+   Small laptops (up to 1399px): sidebar 4 of 12, two cards of 4. From 1400px: sidebar 3 of 12, three cards of 3.
    Big monitors: sidebar 4 of 16, four cards of 3. */
 @media (min-width: 941px) {
   .side { grid-column: 1 / span 4; }
   .split > main.home, .split > footer { grid-column: 5 / -1; }
 }
-@media (min-width: 1500px) {
+@media (min-width: 1400px) {
   .side { grid-column: 1 / span 3; }
   .split > main.home, .split > footer { grid-column: 4 / -1; }
 }
@@ -263,7 +263,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 .side .intro-lead { white-space: normal; }  /* wrap inside the sidebar instead of spilling into the cards */
 /* "interested in…" starts its own line, except where the sidebar or phone is too narrow for the first part to
    fit on one line, which would leave "design," alone */
-@media (min-width: 941px) and (max-width: 1119px), (max-width: 420px) { .intro-lead br { display: none; } }
+@media (min-width: 941px) and (max-width: 1119px), (min-width: 1400px) and (max-width: 1499px), (max-width: 420px) { .intro-lead br { display: none; } }
 .side .intro-wrap { display: flex; flex-direction: column; gap: 22px; }  /* same space between the two lines as above the nav */
 .side .intro + .intro { margin-top: 0; }
 
@@ -271,7 +271,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 
 /* More cards per row as the screen grows, so each stays a comfortable size: two on an iPad or small laptop,
    three on a 14 or 16 inch MacBook Pro, four on a big monitor */
-@media (min-width: 1500px) {
+@media (min-width: 1400px) {
   .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* two rows fit here */
   .split main.home { padding: 28px 0 12px; }
