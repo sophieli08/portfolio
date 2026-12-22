@@ -31,11 +31,11 @@
 .page-part > h2 { margin-bottom: var(--space-4); }
 .page-copy { max-width: 36em; }
 .page-copy p + p { margin-top: var(--space-3); }
-.page-copy a, .page-links a {
+.page-copy a {
   color: inherit; text-decoration: underline; text-decoration-color: var(--cursor);
   text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.2s, text-decoration-color 0.2s;
 }
-.page-copy a:hover, .page-links a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
+.page-copy a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
 
 /* small, uppercase and spaced, like the fact labels */
 .page-label, .page-photos figcaption {
@@ -53,7 +53,6 @@
 .page-photos .wide { grid-column: span 2; }
 .page-photos .wide img { aspect-ratio: 3 / 2; }
 
-.page-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); list-style: none; margin-top: var(--space-3); }
 
 @media (max-width: 940px) {
   .side .hello img { width: clamp(108px, 32vw, 160px); }  /* the same size as the homepage's name in the pinned bar */
