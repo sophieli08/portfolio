@@ -44,15 +44,8 @@
     </div>
     <main class="sheet-body dormant-case">
       <section class="dc-hero" id="dc-overview" aria-labelledby="sheet-title">
-        <h1 id="sheet-title" class="dc-sr">Dormant</h1>
-        <button type="button" class="dc-stage dc-boot" aria-label="Replay the Dormant opening animation">
-          <span class="lock">
-            <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="boot-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><path class="trace" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z" pathLength="100"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#boot-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg>
-            <span class="clip">
-              <span class="word" aria-hidden="true">dormant</span>
-            </span>
-          </span>
-        </button>
+        <svg class="dc-icon" viewBox="0 0 100 100" aria-hidden="true"><mask id="icon-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><circle class="moon" cx="50" cy="62" r="10" mask="url(#icon-moon)"/><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg>
+        <h1 id="sheet-title"><button type="button" class="ink" aria-description="Replay lettering" data-ink="dormant" style="--w:5.91;--h:1.95;--up:1.77"><span>Dormant</span></button></h1>
         <p class="sheet-lede">An iOS and web app that makes studying on campus more social</p>
         <p class="sheet-links"><a class="sheet-link" href="https://trydormant.vercel.app" target="_blank" rel="noopener">Web ↗</a> / iOS (TestFlight)</p>
         <dl class="sheet-facts">
@@ -272,14 +265,17 @@
           </section>
 
           <section class="dc-part dc-identity">
+            <button type="button" class="dc-stage dc-boot" aria-label="Replay the Dormant opening animation">
+              <span class="lock">
+                <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="boot-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><path class="trace" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z" pathLength="100"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#boot-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg>
+                <span class="clip">
+                  <span class="word" aria-hidden="true">dormant</span>
+                </span>
+              </span>
+            </button>
             <div class="dc-copy">
-              <div class="dc-identity-title">
-                <div class="dc-logo" role="img" aria-label="The Dormant logo: a house with a moon in its arched window, above a windowsill"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="logo-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#logo-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg></div>
-                <div>
-                  <p class="dc-label"><span class="dc-num">04</span> <span aria-hidden="true">/</span> Identity</p>
-                  <h3>A more playful identity</h3>
-                </div>
-              </div>
+              <p class="dc-label"><span class="dc-num">04</span> <span aria-hidden="true">/</span> Identity</p>
+              <h3>A more playful identity</h3>
               <p>I kept Ryan’s original idea of green, but shifted his creamier palette to light green throughout and replaced the graduation cap logo with a house and windowsill. The mark plays on “dorm” in Dormant and the idea of night.</p>
               <p>I also added GitHub-inspired badges to encourage people to explore the app and collect achievements.</p>
             </div>
@@ -346,6 +342,7 @@
     <time class="clock" id="clock"></time>
     <span class="place">Philadelphia,&nbsp;PA / McLean,&nbsp;VA</span>
   </footer>
+  <script src="/assets/js/ink.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/dormant.js"></script>
 </body>

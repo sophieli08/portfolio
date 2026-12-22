@@ -54,16 +54,14 @@
     });
   }
 
-  // Reveal each comparison and the identity heading once as it enters view.
-  study.querySelectorAll('.dc-pair, .dc-identity-title').forEach((panel) => {
+  // Reveal each comparison once as it enters view.
+  study.querySelectorAll('.dc-pair').forEach((panel) => {
     panel.classList.add('ready');  // holds the first frame
-    // Wait until the whole heading is comfortably inside the viewport before the house slides in.
-    const heading = panel.classList.contains('dc-identity-title');
     const arrived = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || (heading && entry.intersectionRatio < 1)) return;
+      if (!entry.isIntersecting) return;
       panel.classList.add('go');
       arrived.disconnect();
-    }, heading ? { threshold: 1, rootMargin: '0px 0px -96px' } : { threshold: .6 });
+    }, { threshold: .6 });
     arrived.observe(panel);
   });
 
