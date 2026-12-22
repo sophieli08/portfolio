@@ -24,9 +24,9 @@
 /* :where keeps this below each element's own corners, so a rounded panel keeps its radius and the ring follows it */
 .dc-layout :where(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
-.dc-side { position: sticky; top: 0; align-self: start; padding-top: 28px; font-size: var(--fs-body); line-height: var(--lh-body); }
+.dc-side { position: sticky; top: 0; align-self: start; padding-top: var(--grid-margin); font-size: var(--fs-body); line-height: var(--lh-body); }
 .dc-side a { color: var(--gray); text-decoration: none; transition: color 0.2s; }
-.dc-home-link { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding-right: 14px; }
+.dc-home-link { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding-right: var(--indent); }
 /* Home works like the section list below it: on hover the dot appears, the word steps over and turns bold */
 .dc-home-link span { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
 .dc-home-link::before {
@@ -35,18 +35,18 @@
   background: var(--accent);
   opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
-.dc-home-link:focus-visible { & span { transform: translateX(14px); } &::before { opacity: 1; transform: none; } }
+.dc-home-link:focus-visible { & span { transform: translateX(var(--indent)); } &::before { opacity: 1; transform: none; } }
 @media (hover: hover) {
   .dc-side .dc-home-link:hover { color: var(--accent-deep); font-weight: 600;
-    & span { transform: translateX(14px); }
+    & span { transform: translateX(var(--indent)); }
     &::before { opacity: 1; transform: none; }
   }
 }
 /* The current section is always bold and blue. The dot marks it at rest, and slides over to whichever other
    item is hovered or focused, then comes back. */
 .dc-rail { margin-top: var(--space-5); font-size: var(--fs-body); line-height: var(--lh-body); }
-.dc-rail ul { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; list-style: none; }
-.dc-rail li a { position: relative; display: block; padding-right: 14px; }
+.dc-rail ul { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); list-style: none; }
+.dc-rail li a { position: relative; display: block; padding-right: var(--indent); }
 .dc-rail li span { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
 .dc-rail li a::before {
   content: ""; position: absolute; left: 0; top: 50%;
@@ -56,13 +56,13 @@
 }
 .dc-rail li a[aria-current] { color: var(--accent-deep); font-weight: 600; }
 .dc-rail:not(:has(li a:focus-visible)) [aria-current], .dc-rail li a:focus-visible {
-  & span { transform: translateX(14px); }
+  & span { transform: translateX(var(--indent)); }
   &::before { opacity: 1; transform: none; }
 }
 @media (hover: hover) {
   .dc-rail li a:not([aria-current]):hover { color: var(--accent-deep); font-weight: 600; }
   .dc-rail li a:hover {
-    & span { transform: translateX(14px); }
+    & span { transform: translateX(var(--indent)); }
     &::before { opacity: 1; transform: none; }
   }
   /* the pointer wins over both the current section and keyboard focus */
@@ -91,10 +91,10 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* Whole phones, small, on a wide panel with plenty of room around them */
 .dc-identity .dc-boot { container-type: inline-size; }
 /* The logo above the lettered name, the size and spacing of the Penn Spark sheet's logo */
-.dc-icon { display: block; width: 64px; height: 64px; margin-bottom: 16px; }
-.dc-icon .house { fill: #183c30; }
-.dc-icon .win { fill: #536f40; }
-.dc-icon :is(.moon, .sill) { fill: #fff; }
+.dc-icon { display: block; width: 64px; height: 64px; margin-bottom: var(--space-3); }
+.dc-icon .house { fill: var(--dc-green); }
+.dc-icon .win { fill: var(--dc-leaf); }
+.dc-icon :is(.moon, .sill) { fill: var(--white); }
 .dc-hero .dc-tools { grid-column: 1 / -1; }
 @media (min-width: 941px) {
   /* On the write-up's 8 grid columns, two each. Top row: timeline, role, skills, with;
@@ -112,7 +112,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-phones { aspect-ratio: 16 / 10; }
 .dc-phones { grid-template-columns: var(--phone); }
 /* Sage to white, for the logo */
-.dormant-case .dc-boot { background: linear-gradient(160deg, #c6d3b9, #e9eee3 55%, #fbfcfa); }
+.dormant-case .dc-boot { background: var(--dc-dawn); }
 /* Show only the device, bezel included, so it sits on the panel instead of its own backdrop. */
 .dc-phones :is(img, video) {
   -webkit-mask: url("/assets/dormant/phone-mask.webp") 0 0 / 100% 100% no-repeat;
@@ -134,7 +134,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 }
 
 /* One column: a heading, a few lines, then a full-width panel */
-.dc-page { --dc-gap: clamp(64px, 7vw, 96px); --dc-part-gap: clamp(48px, 5vw, 64px); }  /* between chapters, and between parts of one */
+.dc-page { --dc-gap: clamp(var(--space-7), 7vw, var(--space-8)); --dc-part-gap: clamp(var(--space-6), 5vw, var(--space-7)); }  /* between chapters, and between parts of one */
 /* Prose shares the panel edges, in the body size like everything you read. */
 .dc-copy p + p { margin-top: var(--space-3); }
 .dc-copy :is(h2, h3) + p { margin-top: var(--space-2); }
@@ -155,12 +155,12 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   --inset: 20px;
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
   border-radius: var(--radius);
-  background: #eef2e9; color: #183c30;
+  background: var(--dc-sage-light); color: var(--dc-green);
 }
 .dc-panel > .dc-stage { grid-area: 1 / 1 / 2 / -1; }
 .dc-page .dc-panel > figcaption {
   z-index: 1; grid-area: 1 / 1 / 2 / -1; place-self: start;
-  box-sizing: border-box; max-width: 29%; margin: 0; padding: var(--inset) 8px 0 var(--inset);
+  box-sizing: border-box; max-width: 29%; margin: 0; padding: var(--inset) var(--space-2) 0 var(--inset);
   color: inherit; font-size: var(--fs-body); line-height: var(--lh-body); text-wrap: balance;
 }
 /* Keep comparison titles in one line with clearance above the phones. */
@@ -171,10 +171,10 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-panel > figcaption > span:not(.dc-sr) { display: block; }
 .dc-caption { font-weight: 400; }
 /* 44px buttons, pulled out so their 20px drawings line up with the caption and the inset */
-.dc-controls { z-index: 1; grid-area: 1 / 2; align-self: start; display: flex; margin: calc(var(--inset) - 12px) calc(var(--inset) - 12px) 0 0; }
+.dc-controls { z-index: 1; grid-area: 1 / 2; align-self: start; display: flex; margin: calc(var(--inset) - var(--space-3)) calc(var(--inset) - var(--space-3)) 0 0; }
 .dc-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: color 0.2s; }
 .dc-controls button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
-@media (hover: hover) { .dc-controls button:hover { color: #536f40; } }
+@media (hover: hover) { .dc-controls button:hover { color: var(--dc-leaf); } }
 .dc-controls svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 /* No room beside the phones: the caption and buttons get a row of their own above */
 .dc-panel:has(> .dc-steps) > .dc-stage { grid-row: 2; }
@@ -188,7 +188,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-zoom { --zoom: 1.52; }
 .dc-song-caption {
   grid-area: 1 / 1 / 2 / -1; place-self: end; z-index: 1;
-  max-width: 29%; padding: 0 var(--inset) var(--inset) 8px;
+  max-width: 29%; padding: 0 var(--inset) var(--inset) var(--space-2);
   font-size: var(--fs-body); line-height: var(--lh-body); text-align: right; text-wrap: balance;
 }
 .dc-zoom .dc-demo { transform-origin: 50% 100%; }
@@ -233,14 +233,14 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   min-height: clamp(220px, 40vw, 340px);
   padding: var(--space-5) clamp(var(--space-4), 8vw, var(--space-8));
   border-radius: var(--radius);
-  background: #e8ece3; color: #183c30; text-align: center;
+  background: var(--dc-sage); color: var(--dc-green); text-align: center;
 }
 .dormant-case .dc-page .dc-statement h2 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; font-weight: 600; color: inherit; }
 .dc-statement .dc-label { margin-bottom: var(--space-2); color: inherit; }
 /* What a new user couldn't find: the sentence starts on the left and finishes in the app's own onboarding symbols */
 .dc-lost {
   display: grid; grid-template-columns: auto minmax(0, 420px); align-items: center; justify-content: space-between; gap: var(--space-5);
-  padding: var(--space-5) var(--space-6); border-radius: var(--radius); background: #e8ece3; color: #183c30;
+  padding: var(--space-5) var(--space-6); border-radius: var(--radius); background: var(--dc-sage); color: var(--dc-green);
 }
 .dc-lost p { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
 .dc-lost p span { display: block; }
@@ -249,7 +249,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 @media (min-width: 801px) { .dc-lost { grid-template-columns: auto auto; } .dc-lost ul { grid-template-columns: repeat(3, auto); gap: var(--space-5); } .dc-lost li { white-space: nowrap; } }
 .dc-lost svg { display: block; width: 52px; height: 52px; margin: 0 auto var(--space-2); fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .dc-lost .chip { fill: currentColor; stroke: none; }
-.dc-lost .lens { fill: #e8ece3; stroke: #e8ece3; stroke-width: 1; }
+.dc-lost .lens { fill: var(--dc-sage); stroke: var(--dc-sage); stroke-width: 1; }
 .dc-reflection { margin-top: var(--dc-gap); }  /* a chapter of its own, like Product flow and Design decisions */
 
 /* Week, month and all as a little table on the grid: the label on the first two columns, its text on the rest */
@@ -271,9 +271,9 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-boot {
   --ink: #183c30; --win: #536f40; --moon: #fff;
   place-items: center; height: clamp(180px, 28vw, 260px); overflow: hidden;
-  background: #e8ece3; color: var(--ink);
+  background: var(--dc-sage); color: var(--ink);
 }
-.dc-boot .lock { display: flex; align-items: center; gap: 16px; scale: 1.5; }
+.dc-boot .lock { display: flex; align-items: center; gap: var(--space-3); scale: 1.5; }
 .dc-boot .mark { width: 66px; height: 66px; flex: none; overflow: visible; position: relative; z-index: 1; }
 .dc-boot .mark * { transform-box: fill-box; }
 .dc-boot .house { fill: var(--ink); }
@@ -281,12 +281,12 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-boot :is(.moon, .sill) { fill: var(--moon); transform-origin: 50% 50%; }
 .dc-boot .trace { fill: none; stroke: var(--moon); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24 76; opacity: 0; }
 .dc-boot .clip { overflow: hidden; }
-.dc-boot .word { display: block; font: 800 58px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -2px; }
+.dc-boot .word { display: block; font: 800 58px/1 "Dormant Wordmark", -apple-system, BlinkMacSystemFont, sans-serif;  /* off-scale: the app's logotype, not text */ letter-spacing: -2px; }
 /* The case study's logo grows with the page. The house starts alone in the middle, then slides over for the word. */
 .dc-identity .dc-boot .lock {
   --house: 1.14em;
   --slide: calc((100% - var(--house)) / 2);
-  gap: .24em; scale: none; font-size: min(16cqw, 87px);
+  gap: .24em; scale: none; font-size: min(16cqw, 87px);  /* off-scale: the logotype grows with its panel */
 }
 .dc-identity .dc-boot .mark { width: var(--house); height: var(--house); }
 .dc-identity .dc-boot .word { font-size: 1em; letter-spacing: -.034em; }
@@ -333,19 +333,19 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 @media (max-width: 940px) {
   .dc-layout { display: block; padding-inline: var(--gutter); }
   .dc-side { display: contents; }
-  .dc-home-link { min-height: 44px; margin-top: calc(6px + env(safe-area-inset-top)); }
+  .dc-home-link { min-height: 44px; margin-top: calc(var(--space-2) + env(safe-area-inset-top)); }
   .dc-rail {
     position: sticky; top: 0; z-index: 10;
-    margin: 0 calc(-1 * var(--gutter)); padding: env(safe-area-inset-top) 8px 0;
-    background: rgb(255 255 255 / 93%);
+    margin: 0 calc(-1 * var(--gutter)); padding: env(safe-area-inset-top) var(--space-2) 0;
+    background: var(--frost-strong);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    font-size: var(--fs-label); line-height: 16px;
+    font-size: var(--fs-label); line-height: var(--lh-label);
   }
   .dc-rail ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; max-width: 620px; margin-inline: auto; }
   /* it sits over the page here, so it gets a little paper behind it */
   .dc-top::after { content: ""; position: absolute; inset: -4px; }  /* 44px tap target */
-  .dc-top { width: 36px; height: 36px; right: calc(4px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 82%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .dc-rail li a { padding: 14px 4px 22px; text-align: center; white-space: nowrap; }
+  .dc-top { width: 36px; height: 36px; right: calc(4px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); background: var(--frost-button); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .dc-rail li a { padding: var(--indent) var(--space-1) var(--space-4); text-align: center; white-space: nowrap; }
   .dc-rail li a::before { left: calc(50% - 3px); top: 39px; }
   .dc-rail li a[href] span { transform: none !important; }  /* the dot sits under the words here, so they stay put */
   .dormant-case.sheet-body { padding: var(--space-5) 0; }
@@ -361,5 +361,5 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 
 /* Keep the last link clear of the fixed back-to-top button. */
 @media (min-width: 641px) {
-  .dc-layout:has(.dc-top) + footer { padding-right: calc(76px + env(safe-area-inset-right)); }
+  .dc-layout:has(.dc-top) + footer { padding-right: calc(76px + env(safe-area-inset-right)); }  /* off-scale: clears the fixed back-to-top button */
 }

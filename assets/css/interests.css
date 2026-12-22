@@ -1,18 +1,18 @@
 .intro .illustrated { white-space: nowrap; }
 
 @media (min-width: 941px) {
-  .side { min-height: 100svh; padding-bottom: 28px; }
+  .side { min-height: 100svh; padding-bottom: var(--grid-margin); }
   .interests { order: 3; margin-top: auto; }  /* at the bottom of the sidebar, with room above it for a photo */
   .socials { order: 4; }
 }
 @media (min-width: 941px) and (max-height: 640px) {
-  .side { position: static; gap: 14px; }
+  .side { position: static; gap: var(--indent); }
 }
 /* Phones and small tablets: the interests move below the projects; the socials share the footer row */
 @media (max-width: 940px) {
   .interests, .socials { order: 1; }
   .split > footer { order: 2; }
-  .interests { margin: 0 var(--gutter) 28px; }
+  .interests { margin: 0 var(--gutter) var(--grid-margin); }
 }
 
 /* Each symbol opens a few photos of that interest, one at a time. */
@@ -24,7 +24,7 @@
   transition: color 0.2s;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
-@media (pointer: coarse) { .peek > button { padding: 10px; margin: -10px; } }  /* a bigger target for fingers, without moving the text */
+@media (pointer: coarse) { .peek > button { padding: var(--space-2); margin: calc(-1 * var(--space-2)); } }  /* a bigger target for fingers, without moving the text */
 .peek > button[aria-expanded="true"] { color: var(--accent-deep); }
 @media (hover: hover) { .peek > button:hover { color: var(--accent-deep); } }
 .peek > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; border-radius: var(--radius); }

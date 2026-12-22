@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stop a commit that breaks the design system (see scripts/check-design.py).
+exec python3 scripts/check-design.py
