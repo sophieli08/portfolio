@@ -110,7 +110,7 @@ main {
   will-change: transform;      /* keep it on its own layer so moving it is cheap */
 }
 .cursor.visible { opacity: 1; }
-.cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: the same circle, softer */
+.cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: a bigger, softer circle */
 .cursor.text { background: rgba(147, 171, 227, 0.85); }  /* the thin text bar needs to be stronger to show */
 
 @media (hover: hover) and (pointer: fine) {

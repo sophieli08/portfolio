@@ -11,8 +11,8 @@ if (clock) {
 }
 
 // Custom cursor (mouse/trackpad only; touch devices keep their normal behavior).
-// A small translucent circle that follows the pointer, and over text becomes a slim vertical
-// bar the height of the line, like the iPad pointer.
+// A small translucent circle that follows the pointer. Over a link or button it grows a little
+// and softens, and over text it becomes a slim vertical bar the height of the line, like the iPad pointer.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const dot = document.createElement('div');
   dot.className = 'cursor';
@@ -20,7 +20,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.body.appendChild(dot);
   document.body.classList.add('has-cursor');
 
-  const DOT = 12;  // the circle's size
+  const DOT = 12;   // the circle's size
+  const LINK = 22;  // its size over a link or button
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // how much of the remaining distance to cover per 60fps frame (1 = instant)
   const FOLLOW = reduceMotion ? 1 : 0.75;  // position
@@ -96,6 +97,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (textStale) { text = link ? null : textLineAt(mouseX, mouseY); textStale = false; }
     // text: a slim bar that follows the pointer sideways but sits centered on the line
     const goal = text ? { cx: mouseX, cy: text.cy, w: 2.5, h: text.h, r: 1.25 }
+                      : link ? { cx: mouseX, cy: mouseY, w: LINK, h: LINK, r: LINK / 2 }
                       : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT / 2 };
     const move = step(FOLLOW), morph = step(MORPH);
     let settled = true;
