@@ -102,7 +102,7 @@
           <section class="dc-part">
             <div class="dc-copy">
               <p class="dc-label"><span class="dc-num">01</span> <span aria-hidden="true">/</span> Home</p>
-              <h3>Your phone knows the building, not the room</h3>
+              <h3>Starting a session where you are</h3>
               <p>Home suggests the nearest building. If it has several study places, students choose the spot inside. They can add topics, tag study partners and choose an open session or a focus timer.</p>
             </div>
           <figure class="dc-panel dc-player">
@@ -139,7 +139,7 @@
           <section class="dc-part">
             <div class="dc-copy">
               <p class="dc-label"><span class="dc-num">03</span> <span aria-hidden="true">/</span> Friends</p>
-              <h3>Studying doesn’t have to be solitary</h3>
+              <h3>Studying with friends and groups</h3>
               <p>I added groups to make studying feel collaborative and fun. A group can see who is studying now, follow a streak, chat and compare activity on a leaderboard. A notifications view makes reactions, comments and tags visible.</p>
             </div>
             <figure class="dc-panel">
@@ -162,7 +162,7 @@
           <section class="dc-part">
             <div class="dc-copy">
               <p class="dc-label"><span class="dc-num">04</span> <span aria-hidden="true">/</span> Handoff</p>
-              <h3>A dead phone shouldn’t end your session</h3>
+              <h3>Continuing a session on another device</h3>
               <p>Unlike Latent, Dormant also works on a laptop. Some friends don’t have room to download another app on their phones, so they can use the web version instead.</p>
               <p>I added handoff so a session can continue on a laptop if a phone dies. It keeps the recordings made so far and adds what the laptop records, rather than replacing them.</p>
             </div>
@@ -248,7 +248,7 @@
           <section class="dc-part">
             <div class="dc-copy">
               <p class="dc-label"><span class="dc-num">03</span> <span aria-hidden="true">/</span> Sessions</p>
-              <h3>A month isn’t just a longer week</h3>
+              <h3>A calendar for the month view</h3>
               <p>The original Week, Month and All views used the same bar chart. That worked for comparing days in a week. For a month, I wanted to see which days I studied and be able to look back at one of them.</p>
             </div>
             <figure class="dc-panel">
@@ -318,7 +318,7 @@
           <section class="dc-part">
             <div class="dc-copy">
               <p class="dc-label"><span class="dc-num">02</span> <span aria-hidden="true">/</span> Timelapse</p>
-              <h3>A five-hour session has to fit in thirty seconds</h3>
+              <h3>Keeping long timelapses short</h3>
               <p>The web app takes 10 photos a second and the iPhone app takes one, saved on the device as the session goes. To keep a five-hour session as small as a short one, Dormant keeps at most 1,800 photos. When it fills up, it drops every other photo and starts taking them half as often. A finished timelapse runs from about 9 seconds for a 5-minute session to 30 seconds for three hours or more.</p>
               <p>Videos are made on the device, not on a server. The web app encodes an MP4 with the browser’s own video encoder and uploads it in pieces while it is still encoding. The iPhone app uses a small native module I wrote on top of Apple’s AVFoundation.</p>
             </div>
@@ -326,7 +326,7 @@
           <section class="dc-part">
             <div class="dc-copy">
               <p class="dc-label"><span class="dc-num">03</span> <span aria-hidden="true">/</span> Handoff</p>
-              <h3>The timer was easy. The photos weren’t.</h3>
+              <h3>How handoff works</h3>
               <p>The timer lives in the database, so every device works it out from the same session and follows a pause or an end as it happens. The photos are harder, because they live on the device that took them.</p>
               <p>Each of your devices joins a private live channel that only you can join. When a second device has Dormant open, the recording one uploads its new photos in bundles every 10 seconds. Tapping Continue on a laptop starts its camera first, so there’s no gap. The phone sends its last photos, and the laptop merges both sets in time order, dropping any overlap.</p>
               <p>If the phone doesn’t answer within 12 seconds because its battery died, the laptop carries on from what was already uploaded, losing at most the last 10 seconds.</p>
