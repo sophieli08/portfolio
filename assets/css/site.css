@@ -125,8 +125,7 @@ footer {
   color: var(--blue);
 }
 .place { margin-right: -.105em; }  /* cancels the spacing after the last letter, so both lines end together */
-/* hovering "burrito blanket" pops up the photo: a rounded card (same corners as the cursor
-   highlight) that springs up out of the words */
+/* hovering "burrito blanket" pops up the photo: a rounded card that springs up out of the words */
 .burrito { position: relative; }
 .burrito-pic {
   position: absolute;
@@ -135,7 +134,6 @@ footer {
   width: 176px;
   aspect-ratio: 4 / 5;
   background: url(/assets/burrito.jpg) center / cover no-repeat;  /* site.js swaps in the other photos */
-  border-radius: 14px;
   opacity: 0;
   transform: translateX(-50%) translateY(10px) scale(0.9) rotate(-3deg);
   transform-origin: 50% 100%;
@@ -202,7 +200,6 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 .project { display: flex; flex-direction: column; gap: 14px; }
 .cover {
   position: relative;
-  border-radius: 14px;          /* same corners as the cursor highlight and the burrito photo */
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: #eeeefb;           /* flat soft lavender */
@@ -288,7 +285,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 .project { gap: 10px; animation: card-in 0.35s ease both; }
 @keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .project { animation: none; } }
-.cover { border-radius: 10px; box-shadow: none; background: var(--tint, #eeeefb); }
+.cover { box-shadow: none; background: var(--tint, #eeeefb); }
 /* Keep the lower edge under the pointer as the image lifts. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 941px) {
   .cover { transform-origin: bottom; }
@@ -365,7 +362,6 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 
 
 .cover {
-  border-radius: 14px;
   background: linear-gradient(135deg, rgba(204, 208, 248, 0.55), rgba(240, 221, 242, 0.55));
 }
 /* project links */
@@ -382,7 +378,7 @@ body.sheet-open { overflow: hidden; }
   position: fixed; z-index: 901;
   top: 48px; bottom: 0; left: 50%;
   width: min(1100px, calc(100% - 56px));
-  background: #fff; border-radius: 24px 24px 0 0;
+  background: #fff;
   display: flex; flex-direction: column;
   opacity: 0; transform: translate(-50%, 40px);
   transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -390,7 +386,7 @@ body.sheet-open { overflow: hidden; }
 .sheet-backdrop.open { opacity: 1; }
 .sheet.open { opacity: 1; transform: translate(-50%, 0); }
 .sheet-bar { flex: none; padding: 18px 22px; }
-.sheet-close { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: var(--blue); }
+.sheet-close { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; color: var(--blue); }
 .sheet-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .sheet-close:hover { color: var(--blue-deep); }
 .sheet-close:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; }
@@ -400,7 +396,7 @@ body.sheet-open { overflow: hidden; }
   color: var(--blue); font-size: var(--text); line-height: var(--text-lh);
 }
 .sheet-icon {
-  width: 64px; height: 64px; border-radius: 16px; margin-bottom: 28px;
+  width: 64px; height: 64px; margin-bottom: 28px;
   background: linear-gradient(135deg, rgba(204, 208, 248, 0.9), rgba(240, 221, 242, 0.9));
 }
 .sheet-body h2 { font-weight: 600; font-size: 36px; line-height: 42px; letter-spacing: -0.03em; color: var(--blue-deep); margin: 0 0 40px; }
@@ -436,7 +432,6 @@ body.sheet-open { overflow: hidden; }
 :root { --radius: 6px; }
 .cover, .burrito-pic, .sheet-icon, .sheet-close { border-radius: var(--radius); box-shadow: none; }
 .sheet { border-radius: var(--radius) var(--radius) 0 0; }
-.sheet-close:focus-visible { border-radius: var(--radius); }
 img.sheet-icon { display: block; object-fit: cover; background: none; }
 
 /* The signature itself replays the handwriting. */
@@ -724,8 +719,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
        A backdrop filter makes that edge multicolored, even with a white overlay. */
     background: #fff;
   }
-  /* Keep the fixed grain below the bar so the top edge stays solid white. */
-  body:has(> .split)::after { z-index: 9; }
   .hello .name { width: clamp(108px, 32vw, 160px); }
   .filters { flex-direction: row; gap: 0; align-items: center; margin-right: -8px; }
   .filters button { padding: 0 8px; min-height: 44px; min-width: 28px; text-align: center; display: grid; place-items: center; }
