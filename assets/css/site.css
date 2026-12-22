@@ -40,6 +40,8 @@
   --dc-sage: #e8ece3;                                                                           /* Dormant: panels and cover */
   --dc-sage-light: #eef2e9;                                                                     /* Dormant: lighter panels */
   --dc-dawn: linear-gradient(160deg, #c6d3b9, #e9eee3 55%, #fbfcfa);                            /* Dormant: behind the logo animation */
+  --grid-show: rgba(255, 80, 80, 0.07);  /* the grid overlay's columns */
+  --grid-show-edge: rgba(255, 80, 80, 0.35);  /* and their edges */
   /* The layout grid every page sits on: equal columns with one gutter between them, inside the page margins.
      12 columns on desktop, 16 on very wide screens, 8 on tablets, 4 on phones (see the media queries below). */
   --grid-cols: 12;
@@ -838,3 +840,13 @@ button.ink:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px
 :is(h1, h2) .ink:not(.typed) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gallery .sheet-lede { max-width: 25em; margin: var(--space-2) 0 0; text-wrap: balance; }
 @media (max-width: 690px) { .gallery .sheet-lede { margin-inline: auto; } }
+
+/* The layout grid drawn over the page: the same columns, gutters and margins everything sits on (site.js) */
+.grid-overlay {
+  position: fixed; inset: 0; z-index: 999; pointer-events: none;
+  display: grid; grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr)); grid-auto-rows: 100%;
+  column-gap: var(--grid-gap); padding-inline: var(--grid-margin); overflow: hidden;
+}
+.grid-overlay[hidden] { display: none; }
+.grid-overlay > i { background: var(--grid-show); box-shadow: inset 1px 0 var(--grid-show-edge), inset -1px 0 var(--grid-show-edge); }
+body:has(.dc-layout) .grid-overlay { max-width: 1440px; margin-inline: auto; }  /* Dormant's page is capped, so its grid is too */

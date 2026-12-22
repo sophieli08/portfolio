@@ -510,3 +510,22 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     Promise.allSettled(strokes.map(a => a.finished)).then(() => btn.classList.remove('replaying'));
   });
 })();
+
+// ⌘G (Ctrl+G) shows the layout grid over the page, and hides it again
+(() => {
+  let overlay;
+  addEventListener('keydown', e => {
+    if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'g') return;
+    e.preventDefault();
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'grid-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.hidden = true;
+      for (let i = 0; i < 16; i++) overlay.append(document.createElement('i'));  // enough for the widest grid; extras wrap out of sight
+      document.body.append(overlay);
+    }
+    overlay.hidden = !overlay.hidden;
+  });
+})();
+
