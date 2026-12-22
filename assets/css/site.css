@@ -831,7 +831,9 @@ button.ink:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px
   width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink));
 }
 :is(h1, h2) .ink { --ink: clamp(20px, 6vw, 28px); }
-:is(h1, h2) .ink.inked { width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink)); vertical-align: top; }
-:is(h1, h2) .ink.inked > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The drawing's box is held from the start, so nothing below moves when the lettering arrives. Only if it can't
+   load (.typed) do the words show instead. */
+:is(h1, h2) .ink:not(.typed) { width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink)); vertical-align: top; }
+:is(h1, h2) .ink:not(.typed) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gallery .sheet-lede { max-width: 25em; margin: var(--space-2) 0 0; text-wrap: balance; }
 @media (max-width: 690px) { .gallery .sheet-lede { margin-inline: auto; } }
