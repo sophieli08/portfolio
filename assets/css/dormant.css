@@ -151,7 +151,7 @@
 /* Every demo and comparison sits on the same flat pale green, lighter than the greens on the phones' own screens.
    Its caption is in the upper left corner and a demo's buttons are level with it in the upper right, both beside the phones. */
 .dc-panel {
-  --inset: 20px;
+  --inset: var(--grid-gap);  /* everything inside sits one gutter in from the panel's edges */
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
   border-radius: var(--radius);
   background: var(--dc-sage-light); color: var(--dc-green);
@@ -169,16 +169,12 @@
 }
 .dc-panel > figcaption > span:not(.dc-sr) { display: block; }
 .dc-caption { font-weight: 400; }
-/* On the panel's columns, like the Layered and Index switch: play starts the second-to-last column and replay the
-   last, each drawing (not its 44px button) on the column's edge, level with the caption */
+/* Play and replay in the top right corner, mirroring the caption in the top left: their drawings one gutter in from
+   the panel's top and right edges. The 44px buttons reach past the drawings by (44 - 20) / 2 on each side. */
 .dc-controls {
-  z-index: 1; grid-area: 1 / 1 / 2 / -1; align-self: start; pointer-events: none;
-  display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); column-gap: var(--grid-gap);
-  margin-top: calc(var(--inset) - (44px - 20px) / 2);  /* off-scale: centers the 20px drawing in its 44px tap target */
+  z-index: 1; grid-area: 1 / 2; align-self: start; display: flex;
+  margin: calc(var(--inset) - (44px - 20px) / 2) calc(var(--inset) - (44px - 20px) / 2) 0 0;  /* off-scale: tap targets around the drawings */
 }
-.dc-controls button:first-child { grid-column: -3; }
-.dc-controls button:last-child { grid-column: -2; }
-.dc-controls button { pointer-events: auto; margin-left: calc((20px - 44px) / 2); }  /* off-scale: the drawing, not the button, starts on the column */
 .dc-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: color 0.2s; }
 .dc-controls button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
 @media (hover: hover) { .dc-controls button:hover { color: var(--dc-leaf); } }
@@ -324,7 +320,6 @@
   .dc-song-caption { grid-row: 3; max-width: none; }
   .dc-zoom .dc-stage { aspect-ratio: 4 / 5; }
   .dc-zoom .dc-demo { transform-origin: 50% 50%; }
-  .dc-panel { --inset: var(--space-3); }
   .dc-panel > .dc-stage { grid-row: 2; }
   .dc-page .dc-panel > figcaption, .dc-page .dc-panel:has(> .dc-pair) > figcaption { grid-column: 1; max-width: none; }
   .dc-pair { --p: 38; --g: 7; }
