@@ -16,6 +16,21 @@ from scipy.spatial import cKDTree
 
 X = 64  # height of a lowercase letter in the output, in px; every title shares it
 
+# The dormant lettering grows from left to right: its lowercase letters are about 51px tall at the d and 72px at
+# the n, on a flat baseline. Stretch each column about the baseline so they all stand X tall, like the other titles.
+LEVEL = {'dormant': (51, .085, 18)}  # height of a lowercase letter at the left edge, its growth per px, rows added on top
+
+def level(out, base, grow):
+    h0, slope, pad = grow
+    H, W = out.shape[:2]
+    out = np.concatenate([np.zeros((pad, W, 3)), out]); base += pad
+    yy, xx = np.mgrid[0:H + pad, 0:W].astype(float)
+    src = base + (yy - base) * (h0 + slope * xx) / X  # where each output pixel comes from
+    fit = lambda m, order: ni.map_coordinates(m, [src, xx], order=order, mode='constant')
+    out = np.dstack([fit(out[..., 0], 1), fit(out[..., 1], 0), fit(out[..., 2], 0)])
+    out[out[..., 0] < 1] = 0
+    return out, pad
+
 # Strokes in the order they are written, as points along the middle of the brush. A new string is a pen lift.
 DORMANT = """347,189 325,172 305,185 290,215 288,240 300,270 315,262 330,230 345,192
 370,168 395,130 407,80 400,48 385,45 365,90 357,150 358,210 370,260 385,278 400,250
@@ -165,8 +180,11 @@ for name, pieces in TITLES.items():
         piece = np.dstack([np.clip(c, 0, 1) * 255, fit(time, Image.NEAREST) / end * 255, np.clip(soft, 0, 1) * 255])
         out[y:y + h, x:x + w] = np.maximum(out[y:y + h, x:x + w], piece)
     out[out[..., 0] < 1] = 0
+    pad = 0
+    if name in LEVEL:
+        out, pad = level(out, round(up * X) + 2, LEVEL[name]); H += pad
     Image.fromarray(np.rint(out).astype(np.uint8)).save(f'assets/titles/{name}.webp', lossless=True, exact=True, method=6)
-    print(f'{name}: --w:{W / X:.2f};--h:{H / X:.2f};--up:{up + 2 / X:.2f}   {W}x{H}, {clock:.0f} letter heights of pen travel')
+    print(f'{name}: --w:{W / X:.2f};--h:{H / X:.2f};--up:{up + (2 + pad) / X:.2f}   {W}x{H}, {clock:.0f} letter heights of pen travel')
 
 if len(sys.argv) > 1:
     rows = []
