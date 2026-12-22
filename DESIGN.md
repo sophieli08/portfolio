@@ -18,10 +18,12 @@ The site uses four sizes and nothing else.
 
 | Role | Size / line height | Look | Used for |
 |---|---|---|---|
-| Label | `--fs-label` 13 / `--lh-body` 23px (`--lh-label` 18px when it wraps) | Regular, **uppercase**, letter spacing `.105em`, label gray | Fact names, card meta, filters, view switches, project links, footer place |
+| Label | `--fs-label` 13 / `--lh-body` 23px (`--lh-label` 18px when it wraps) | Regular, **uppercase**, letter spacing `.105em`, label gray | Fact names, card meta, filters, view switches, project links, captions, footer place |
 | Body | `--fs-body` 16 / `--lh-body` 23px | Regular, gray | Everything you read |
 | Title | `--fs-title` 18 / `--lh-title` 24px | Semibold, letter spacing `-0.01em`, dark | Card titles, subsection headings (h3) |
 | Heading | `--fs-heading` 24 / `--lh-heading` 30px | Semibold, letter spacing `-0.02em`, dark | Section and page headings (h2) |
+
+**Captions** under or beside pictures and videos are labels: small, uppercase and letter-spaced. They're label gray, or the panel's own color on a project's colored panel (Dormant's green).
 
 Card labels may tighten their letter spacing only when a card is too narrow to fit them on one line.
 

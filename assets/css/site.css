@@ -705,8 +705,7 @@ img.sheet-logo { object-fit: contain; border-radius: 0; }
   box-shadow: 0 2px 6px var(--shadow-near), 0 10px 28px var(--shadow-far);
 }
 .site-clips video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
-.site-clips figcaption { margin-top: var(--space-3); text-align: left; }
-.site-clips h3 { margin: 0; }
+.site-clips figcaption { margin-top: var(--space-3); text-align: left; color: var(--gray-label); }
 
 [data-view="index"] .gallery-nav, [data-view="index"] .outgoing { display: none; }
 /* The index is on the grid: posters take two columns (four across, two on phones), wide boards four (two across,
@@ -804,7 +803,8 @@ img.sheet-logo { object-fit: contain; border-radius: 0; }
 
 /* Share the label treatment while retaining each context's color and weight. */
 .filters button, .gallery-modes button, .project-meta, .sheet-facts dt,
-.dc-label, .sheet-body .dc-times dt, .place {
+.dc-label, .sheet-body .dc-times dt, .place,
+figcaption, .dc-song-caption {  /* captions too; on Dormant's panels they keep the panel's green */
   color: var(--gray-label);
   font-size: var(--fs-label);
   line-height: var(--lh-body);

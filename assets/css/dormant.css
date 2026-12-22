@@ -140,7 +140,7 @@
 .dormant-case .dc-page :is(h2, h3) { margin: 0; font-weight: 600; text-wrap: balance; color: var(--dark); }
 .dormant-case .dc-page h2 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; }
 .dormant-case .dc-page h3 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
-.dormant-case figcaption { color: var(--gray); }
+.dormant-case figcaption { color: var(--gray-label); }
 .dc-label { margin-bottom: var(--space-2); color: var(--gray-label); }
 .dc-num { font-variant-numeric: tabular-nums; color: var(--gray); }
 .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
@@ -160,7 +160,7 @@
 .dc-page .dc-panel > figcaption {
   z-index: 1; grid-area: 1 / 1 / 2 / -1; place-self: start;
   box-sizing: border-box; max-width: 29%; margin: 0; padding: var(--inset) var(--space-2) 0 var(--inset);
-  color: inherit; font-size: var(--fs-body); line-height: var(--lh-body); text-wrap: balance;
+  color: inherit; text-wrap: balance;
 }
 /* Keep comparison titles in one line with clearance above the phones. */
 .dc-page .dc-panel:has(> .dc-pair) > figcaption { max-width: none; }
@@ -196,7 +196,7 @@
 .dc-song-caption {
   grid-area: 1 / 1 / 2 / -1; place-self: end; z-index: 1;
   max-width: 29%; padding: 0 var(--inset) var(--inset) var(--space-2);
-  font-size: var(--fs-body); line-height: var(--lh-body); text-align: right; text-wrap: balance;
+  text-align: right; text-wrap: balance;
 }
 .dc-zoom .dc-demo { transform-origin: 50% 100%; }
 
