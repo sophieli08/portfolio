@@ -443,6 +443,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (animate) closeBtn.focus({ preventScroll: true });  // not on a direct visit, where it would just show a focus ring
     return true;
   }
+  let openedByPointer = false;  // opened with a click or tap, not the keyboard
   function hide() {
     if (!openSlug) return;
     const opener = document.querySelector(`a.project[href="/project/${openSlug}"]`);
@@ -456,7 +457,13 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       sheet.hidden = backdrop.hidden = true;
       body.replaceChildren();
     }, 500);
-    opener?.focus({ preventScroll: true });
+    // Focus goes back to the card either way. Only show its focus ring if the sheet was opened from the keyboard:
+    // after a click, closing with Esc would otherwise make the browser draw one.
+    if (opener && openedByPointer) {
+      opener.classList.add('quiet-focus');
+      opener.addEventListener('blur', () => opener.classList.remove('quiet-focus'), { once: true });
+    }
+    opener?.focus({ preventScroll: true, focusVisible: !openedByPointer });
   }
   function close() {
     if (!openSlug) return;
@@ -469,6 +476,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const slug = slugOf(card.pathname);
     if (!slug || !show(slug)) return;
+    openedByPointer = e.detail > 0;  // a keyboard Enter on a link reports 0 clicks
     e.preventDefault();
     history.pushState({ sheet: slug }, '', card.href);
   }));

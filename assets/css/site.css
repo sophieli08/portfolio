@@ -293,6 +293,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 .project[href="/piano"] .project-title::after { content: " ♪" / ""; }
 .project:is(:hover, :focus-visible) .project-title { color: var(--blue-deep); }
 .project:focus-visible .cover { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
+.project.quiet-focus:focus-visible .cover { outline: none; }  /* back from a sheet opened by a click (site.js) */
 .project-info {
   container-type: inline-size;
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px;
