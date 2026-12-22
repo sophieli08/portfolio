@@ -43,7 +43,7 @@
     image.alt = description;
     image.src = `/assets/stars/${name}.webp`;
 
-    // Preload just the next photo in this album, like the burrito blanket.
+    // Preload just the next photo in this album.
     const following = (index + 1) % photos.length;
     next.set(id, following);
     if (following) new Image().src = `/assets/stars/${photos[following][0]}.webp`;

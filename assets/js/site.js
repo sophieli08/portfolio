@@ -1,44 +1,17 @@
 // Shared scripts for the footer and custom cursor
 
-// Show one photo per visit to the words, starting with the original CSS background.
-const blanket = document.querySelector('.burrito');
-if (blanket) {
-  const card = blanket.querySelector('.burrito-pic');
-  const photos = [
-    ['', card.getAttribute('aria-label')],
-    ['/assets/burrito-tennis.webp', 'Sharing my burrito blanket by the tennis courts'],
-    ['/assets/burrito-headphones.webp', 'Laughing in my burrito blanket with headphones on'],
-    ['/assets/burrito-bus.webp', 'Hiding under my burrito blanket on the bus'],
-    ['/assets/burrito-window.webp', 'Asleep in my burrito blanket by the bus window'],
-  ];
-  let next = 0, shown = '';
-  function show() {
-    if (blanket.classList.contains('on')) return;
-    blanket.classList.add('on');
-    const [src, description] = photos[next];
-    const url = src ? `url("${src}")` : '';
-    // the last photo stays underneath, so the card is never empty while a new one loads
-    card.style.backgroundImage = [url, shown].filter(Boolean).join(', ');
-    shown = url || 'url("/assets/burrito.jpg")';
-    card.setAttribute('aria-label', description);
-    next = (next + 1) % photos.length;
-    // Warm the next photo only once someone has found the blanket.
-    if (next) new Image().src = photos[next][0];
-  }
-  const hide = () => blanket.classList.remove('on');
-  blanket.addEventListener('pointerenter', show);
-  blanket.addEventListener('pointerleave', hide);
-  // Safari doesn't notice the words scrolling under a still pointer until it moves, so check by hand.
-  let px = -1, py = -1;
-  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });
-  addEventListener('scroll', () => {
-    if (px < 0) return;
-    blanket.contains(document.elementFromPoint(px, py)) ? show() : hide();
-  }, { passive: true, capture: true });
+// East coast clock in the footer, e.g. "3:42:07 PM"
+const clock = document.getElementById('clock');
+if (clock) {
+  const clockFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  (function tick() {
+    clock.textContent = clockFormat.format(new Date());
+    setTimeout(tick, 1000 - Date.now() % 1000);  // update right on the second
+  })();
 }
 
 // Custom cursor (mouse/trackpad only; touch devices keep their normal behavior).
-// Over a button or link (or the burrito blanket, which shows a photo) it morphs into a rounded
+// Over a button or link it morphs into a rounded
 // highlight around it, and over text into a slim vertical bar the height of the line, like
 // the iPad pointer.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -104,7 +77,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   // Preview animations don't control the label. Keep it until the pointer leaves the cover.
   function track(element) {
     target = document.body.classList.contains('dragging') ? null : element?.closest('[data-cursor]');
-    link = !target && !!element?.closest('a, button, .burrito');
+    link = !target && !!element?.closest('a, button');
     textStale = true;
   }
 
