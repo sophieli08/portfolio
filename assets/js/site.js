@@ -29,7 +29,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
   const DOT = 12;         // dot size
   const LINK = 22;        // dot size over a link or button
-  const CORNER = 0.25;    // the dot is the site's little rounded square (6px with 1.5px corners), not a circle
+  const CORNER = 0.25;    // the small dot is the site's little rounded square (6px with 1.5px corners), not a circle;
+                          // the bigger shapes (link square, label pill, highlight) round like the previews, at --radius
   const surfaceRadius = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius'));
   const PAD = 8;          // space around a snapped element
   const PULL = 0.12;      // how much the highlight leans toward the pointer
@@ -128,7 +129,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         shown.arrow = arrow;
         labelWidth = labelEl.offsetWidth + 24;  // measured once per new label
       }
-      goal = { cx: mouseX - 15 + labelWidth / 2, cy: mouseY, w: labelWidth, h: 32, r: 16 };  // grows rightward from the pointer, which sits on the little square
+      goal = { cx: mouseX - 15 + labelWidth / 2, cy: mouseY, w: labelWidth, h: 32, r: surfaceRadius };  // grows rightward from the pointer, which sits on the little square
     } else if (target) {
       // the Spotify vinyl snaps as a circle; everything else gets a rounded box
       const vinyl = target.classList.contains('vinyl');
@@ -149,7 +150,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       if (textStale) { text = link ? null : textLineAt(mouseX, mouseY); textStale = false; }
       // text: a slim bar that follows the pointer sideways but sits centered on the line
       goal = text ? { cx: mouseX, cy: text.cy, w: 2.5, h: text.h, r: 1.25 }
-                  : link ? { cx: mouseX, cy: mouseY, w: LINK, h: LINK, r: LINK * CORNER }
+                  : link ? { cx: mouseX, cy: mouseY, w: LINK, h: LINK, r: surfaceRadius }
                   : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT * CORNER };
     }
     if (pressed) {
