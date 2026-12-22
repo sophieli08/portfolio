@@ -11,7 +11,7 @@ if (clock) {
 }
 
 // Custom cursor (mouse/trackpad only; touch devices keep their normal behavior).
-// A small rounded square that follows the pointer and always stays the same size.
+// A small circle that follows the pointer and always stays the same size.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const dot = document.createElement('div');
   dot.className = 'cursor';

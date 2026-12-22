@@ -20,7 +20,7 @@
 .dc-side .dc-home-link:hover { color: var(--blue-deep); }
 .dc-home-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; }
 .dc-home-link svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-/* The current section is always bold and blue. The square marks it at rest, and slides over to whichever other
+/* The current section is always bold and blue. The dot marks it at rest, and slides over to whichever other
    item is hovered or focused, then comes back. */
 .dc-rail { margin-top: 28px; font-size: var(--text); line-height: var(--text-lh); }
 .dc-rail ul { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; list-style: none; }
@@ -28,7 +28,7 @@
 .dc-rail li span { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
 .dc-rail li a::before {
   content: ""; position: absolute; left: 0; top: 50%;
-  width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
   background: var(--blue-deep);
   opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
@@ -339,7 +339,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dc-top { width: 36px; height: 36px; right: calc(4px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 82%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .dc-rail li a { padding: 14px 4px 22px; text-align: center; white-space: nowrap; }
   .dc-rail li a::before { left: calc(50% - 3px); top: 39px; }
-  .dc-rail li a[href] span { transform: none !important; }  /* the square sits under the words here, so they stay put */
+  .dc-rail li a[href] span { transform: none !important; }  /* the dot sits under the words here, so they stay put */
   .dormant-case.sheet-body { padding: 28px 0 32px; }
   .dormant-case [id^="dc-"] { scroll-margin-top: 84px; }
 }

@@ -94,14 +94,14 @@ main {
   padding: 48px 28px;          /* same side margin as the header and footer */
 }
 
-/* custom cursor: a small solid square in the logo color, the same size over everything */
+/* custom cursor: a small solid circle in the logo color, the same size over everything */
 :root { --cursor: rgba(147, 171, 227, 0.45); }
 .cursor {
   position: fixed;
   top: 0;
   left: 0;
   width: 12px; height: 12px;   /* always this size */
-  border-radius: 3px;          /* a little rounded square, like the filter markers */
+  border-radius: 50%;          /* a circle, like the little dot markers */
   background: rgb(147, 171, 227);  /* solid, not see-through */
   pointer-events: none;
   z-index: 1000;
@@ -250,7 +250,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   .cover { transform-origin: bottom; }
   .cover:hover { transform: scale(1.01); }
 }
-/* hovering a card turns its title blue; the little square is kept for "you are here" in the lists */
+/* hovering a card turns its title blue; the little dot is kept for "you are here" in the lists */
 .project-title { font-size: 18px; transition: color 0.2s; }
 .project[href="/piano"] .project-title::after { content: " ♪" / ""; font-size: 17px; }
 .project:is(:hover, :focus-visible) .project-title { color: var(--blue-deep); }
@@ -261,7 +261,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 }
 .project-meta { color: var(--blue); }
 
-/* Same behavior as the section rail on the Dormant page: the current filter is always bold and darker. The square marks
+/* Same behavior as the section rail on the Dormant page: the current filter is always bold and darker. The dot marks
    it at rest, slides over to whichever other one is hovered or focused, then comes back. */
 .filters { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: var(--text); line-height: var(--text-lh); }
 .filters button { all: unset; position: relative; cursor: pointer; color: var(--blue); transition: color 0.2s; }
@@ -290,7 +290,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 }
 .filters button::before {
   content: ""; position: absolute; left: 0; top: 50%;
-  width: 6px; height: 6px; margin-top: -3px; border-radius: 1.5px;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
   background: var(--blue-deep);
 }
 .filters button[aria-pressed="true"] { color: var(--blue-deep); font-weight: 600; }
@@ -395,12 +395,12 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .name-replay:disabled { opacity: 1; pointer-events: none; }
 .name-replay:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; border-radius: var(--radius); }
 
-/* skills on a project page: one per line, each with the little rounded square */
+/* skills on a project page: one per line, each with the little dot */
 .skills { list-style: none; margin: 0; padding: 0; }
 .skills li { position: relative; padding-left: 14px; }
 .skills li::before {
   content: ""; position: absolute; left: 0; top: calc(var(--text-lh) / 2);
-  width: 6px; height: 6px; margin-top: -1px;  /* centered on the lowercase letters, which sit low in the line */ border-radius: 1.5px;
+  width: 6px; height: 6px; margin-top: -1px;  /* centered on the lowercase letters, which sit low in the line */ border-radius: 50%;
   background: var(--blue-deep);
 }
 
@@ -557,12 +557,12 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   transition: color 180ms;
 }
 .gallery button:hover, .gallery button[aria-pressed="true"] { color: var(--blue-deep); }
-/* like the work filter on a phone: the current view is bold, with the little square underneath */
+/* like the work filter on a phone: the current view is bold, with the little dot underneath */
 .gallery-modes button { position: relative; }
 .gallery-modes button[aria-pressed="true"] { font-weight: 600; }
 .gallery-modes button::after {
   content: ""; position: absolute; bottom: 2px; left: calc(50% - 2.5px);
-  width: 5px; height: 5px; border-radius: 1.5px; background: currentColor;
+  width: 5px; height: 5px; border-radius: 50%; background: currentColor;
 }
 .gallery-nav { grid-column: 1 / -1; }
 .gallery-nav button { width: 44px; }
@@ -639,7 +639,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 [data-view="index"] button[aria-current="true"] span { font-style: italic; color: var(--blue-deep); }
 [data-view="index"] .artworks button span::before {
   content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0;
-  width: 6px; height: 6px; border-radius: 1.5px; background: currentColor;
+  width: 6px; height: 6px; border-radius: 50%; background: currentColor;
 }
 @media (max-width: 690px) {
   .gallery { grid-template-columns: 1fr; text-align: center; row-gap: 6px; }
@@ -678,11 +678,11 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .filters { flex-direction: row; gap: 0; align-items: center; margin-right: -8px; }
   .filters button { padding: 0 8px; min-height: 44px; min-width: 28px; text-align: center; display: grid; place-items: center; }
   .filters button .f { position: relative; }
-  .filters button[data-filter] .f { transform: none !important; }  /* the square sits under the words here, so they stay put */
+  .filters button[data-filter] .f { transform: none !important; }  /* the dot sits under the words here, so they stay put */
   .filters button::before { display: none; }
   .filters button .f::after {
     content: ""; position: absolute; bottom: -7px; left: calc(50% - 2.5px);
-    width: 5px; height: 5px; border-radius: 1.5px; background: currentColor;
+    width: 5px; height: 5px; border-radius: 50%; background: currentColor;
   }
   .side .intro-wrap { padding: 22px var(--gutter) 26px; gap: 10px; }
   .side .intro { max-width: 32em; text-wrap: pretty; }
