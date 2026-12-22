@@ -57,7 +57,7 @@
     if (following) new Image().src = `/assets/stars/${photos[following][0]}.webp`;
   }
 
-  let current = null, openedAt = 0;
+  let current = null, openedAt = 0, hoverTimer = 0;
   let hovered = false;  // opened by the mouse, so it closes when the mouse leaves
   let press = null;  // { type, wasOpen } from the pointerdown before a click; null when the click came from a key
 
@@ -77,12 +77,21 @@
   }
 
   for (const star of stars) {
-    star.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && current !== star) { show(star); hovered = true; } });
-    star.addEventListener('pointerleave', e => { if (hovered && current === star) show(null); });
+    // Wait a moment before opening, so passing over a symbol on the way somewhere else doesn't open it.
+    star.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || current === star) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => { show(star); hovered = true; }, 120);
+    });
+    star.addEventListener('pointerleave', () => {
+      clearTimeout(hoverTimer);
+      if (hovered && current === star) show(null);
+    });
     star.addEventListener('focus', () => { if (star.matches(':focus-visible')) show(star); });
     star.addEventListener('blur', () => { if (current === star) show(null); });
     star.addEventListener('pointerdown', e => { press = { type: e.pointerType, wasOpen: current === star }; });
     star.addEventListener('click', () => {
+      clearTimeout(hoverTimer);
       // A tap can focus the star first, so toggle from how it was before the tap. Keys and screen readers
       // send no pointerdown; for them, ignore a click that arrives together with the focus that opened it.
       const close = press ? press.type !== 'mouse' && press.wasOpen

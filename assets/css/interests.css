@@ -20,10 +20,11 @@
 @media (max-width: 940px) { .peek { --frame: 96px; } }
 .peek > button {
   font: inherit; color: inherit; border: 0; background: none; cursor: pointer;
-  padding: 10px; margin: -10px;  /* a bigger target without moving the text */
+  padding: 0;
   transition: color 0.2s;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
+@media (pointer: coarse) { .peek > button { padding: 10px; margin: -10px; } }  /* a bigger target for fingers, without moving the text */
 .peek > button[aria-expanded="true"] { color: var(--blue-deep); }
 @media (hover: hover) { .peek > button:hover { color: var(--blue-deep); } }
 .peek > button:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: -6px; border-radius: var(--radius); }
