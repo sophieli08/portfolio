@@ -94,7 +94,8 @@ main {
   padding: 48px 28px;          /* same side margin as the header and footer */
 }
 
-/* custom cursor: a small translucent circle in the logo color; over a project it becomes a label pill */
+/* custom cursor: a small translucent circle in the logo color; over a project it becomes a label pill,
+   and over text a slim bar the height of the line */
 :root { --cursor: rgba(147, 171, 227, 0.45); }
 .cursor {
   position: fixed;
@@ -111,6 +112,7 @@ main {
 }
 .cursor.visible { opacity: 1; }
 .cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: the same circle, softer */
+.cursor.text { background: rgba(147, 171, 227, 0.85); }  /* the thin text bar needs to be stronger to show */
 
 /* cursor label: over a project the dot becomes a little pill that says what it is */
 .cursor-label-clip {
@@ -124,16 +126,17 @@ main {
 .cursor-label {
   flex: none;
   font-style: italic; font-size: var(--text); color: #fff;
-  opacity: 0; transition: opacity 0.15s ease;
+  opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease;
 }
-/* the label starts with the same little dot, in white */
+.cursor.labeled.pressed .cursor-label { transform: scale(0.9); }  /* the words press in with the pill */
+/* the label pill gets the little rounded square, in white, before its words */
 .cursor-label::before {
   content: ""; display: inline-block; vertical-align: middle;
-  width: 6px; height: 6px; border-radius: 50%; margin: -2px 8px 0 0;
+  width: 6px; height: 6px; border-radius: 1.5px; margin: -2px 8px 0 0;
   background: #fff;
 }
 .cursor.labeled { background: rgba(111, 143, 214, 0.9); }
-.cursor.labeled .cursor-label { opacity: 1; transition: opacity 0.2s ease 0.06s; }  /* the words fade in once the pill has room */
+.cursor.labeled .cursor-label { opacity: 1; transition: opacity 0.2s ease 0.06s, transform 0.15s ease; }  /* the words fade in once the pill has room */
 @media (hover: hover) and (pointer: fine) {
   body.has-cursor, body.has-cursor * { cursor: none; }
 }

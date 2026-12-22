@@ -12,7 +12,8 @@ if (clock) {
 
 // Custom cursor (mouse/trackpad only; touch devices keep their normal behavior).
 // A small translucent circle that follows the pointer. Over a project it unrolls to the
-// right into a little pill that says what the project is.
+// right into a little pill that says what the project is, and over text it becomes a slim
+// vertical bar the height of the line, like the iPad pointer.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const dot = document.createElement('div');
   dot.className = 'cursor';
@@ -31,9 +32,30 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   // how much of the remaining distance to cover per 60fps frame (1 = instant)
   const FOLLOW = reduceMotion ? 1 : 0.75;  // position
   const PILL = reduceMotion ? 1 : 0.28;    // the label pill unrolling
+  const MORPH = reduceMotion ? 1 : 0.3;    // other shape changes, like into and out of the text bar
 
-  let mouseX = 0, mouseY = 0, target = null, link = false;
-  const cur = { cx: 0, cy: 0, w: DOT, h: DOT };  // tracked by center
+  let mouseX = 0, mouseY = 0, target = null, link = false, pressed = false;
+  let text = null;  // { cy, h } of the line of text under the pointer, if any
+  let textStale = true;  // the text lookup forces a layout, so it only reruns after the pointer or page moves
+
+  // the line of text right under the pointer: only over actual letters, not the empty space
+  // around them (so the bar shows exactly where you can start a selection)
+  function textLineAt(x, y) {
+    let node;
+    if (document.caretPositionFromPoint) node = document.caretPositionFromPoint(x, y)?.offsetNode;
+    else if (document.caretRangeFromPoint) node = document.caretRangeFromPoint(x, y)?.startContainer;
+    if (!node || node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return null;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const line of range.getClientRects()) {
+      if (x >= line.left - 1 && x <= line.right + 1 && y >= line.top && y <= line.bottom) {
+        const size = parseFloat(getComputedStyle(node.parentElement).fontSize);
+        return { cy: line.top + line.height / 2, h: Math.round(size * 1.15) };
+      }
+    }
+    return null;
+  }
+  const cur = { cx: 0, cy: 0, w: DOT, h: DOT, r: DOT / 2 };  // tracked by center, so it morphs around the pointer
   const shown = {};  // what was last written to the page, so unchanged styles aren't rewritten
   let last = 0, running = false;
   let labelWidth = 0, pillWidth = 0, pillOut = false;
@@ -49,9 +71,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   function track(element) {
     target = document.body.classList.contains('dragging') ? null : element?.closest('[data-cursor]');
     link = !target && !!element?.closest('a, button');
+    textStale = true;
   }
 
   addEventListener('mousemove', e => {
+    pressed = (e.buttons & 1) !== 0;
     mouseX = e.clientX;
     mouseY = e.clientY;
     track(e.target);
@@ -71,6 +95,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('scroll', moved, { passive: true, capture: true });
   addEventListener('resize', moved);
   document.addEventListener('mouseleave', () => dot.classList.remove('visible'));
+  // the pill dips a little while pressed, like before
+  addEventListener('mousedown', e => { pressed = (e.buttons & 1) !== 0; wake(); });
+  addEventListener('mouseup', e => { pressed = (e.buttons & 1) !== 0; wake(); });
+  addEventListener('blur', () => { pressed = false; wake(); });
 
   function frame(now) {
     // per-frame easing scaled by elapsed time, so it feels the same at 60Hz and 120Hz
@@ -93,15 +121,19 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         labelWidth = labelEl.offsetWidth + 24;  // measured once per new label
       }
       // grows rightward from the pointer, which sits on the little dot
-      goal = { cx: mouseX - 15 + labelWidth / 2, cy: mouseY, w: labelWidth, h: 32 };
+      goal = { cx: mouseX - 15 + labelWidth / 2, cy: mouseY, w: labelWidth, h: 32, r: DOT / 2 };
+      if (pressed) { goal.w *= 0.9; goal.h *= 0.9; }  // only dips a little, so its text still fits
       goal.cx = Math.min(goal.cx, rightEdge - goal.w / 2);
     } else {
-      goal = { cx: mouseX, cy: mouseY, w: DOT, h: DOT };
+      if (textStale) { text = link ? null : textLineAt(mouseX, mouseY); textStale = false; }
+      // text: a slim bar that follows the pointer sideways but sits centered on the line
+      goal = text ? { cx: mouseX, cy: text.cy, w: 2.5, h: text.h, r: 1.25 }
+                  : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT / 2 };
     }
     // the pill grows and shrinks a little slower, so the words unfold instead of popping
-    const move = step(FOLLOW), morph = step(label || pillOut ? PILL : FOLLOW);
+    const move = step(FOLLOW), morph = step(label || pillOut ? PILL : MORPH);
     let settled = true;
-    for (const key of ['cx', 'cy', 'w', 'h']) {
+    for (const key of ['cx', 'cy', 'w', 'h', 'r']) {
       const k = key === 'cx' || key === 'cy' ? move : morph;
       cur[key] += (goal[key] - cur[key]) * k;
       if (Math.abs(goal[key] - cur[key]) < 0.05) cur[key] = goal[key];  // close enough: land exactly
@@ -122,10 +154,14 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // size changes cost a layout, so they're only written while the shape is morphing
     if (cur.w !== shown.w) dot.style.width = cur.w + 'px';
     if (cur.h !== shown.h) dot.style.height = cur.h + 'px';
-    const labeled = !!label, onLink = link;
+    if (cur.r !== shown.r) dot.style.borderRadius = cur.r + 'px';
+    const onText = !label && !!text;
+    if (onText !== shown.onText) dot.classList.toggle('text', onText);
+    const labeled = !!label, onLink = link, pressedPill = labeled && pressed;
     if (labeled !== shown.labeled) dot.classList.toggle('labeled', labeled);
+    if (pressedPill !== shown.pressedPill) dot.classList.toggle('pressed', pressedPill);
     if (onLink !== shown.onLink) dot.classList.toggle('link', onLink);
-    Object.assign(shown, { x, y, w: cur.w, h: cur.h, labeled, onLink, label: label || shown.label });
+    Object.assign(shown, { x, y, w: cur.w, h: cur.h, r: cur.r, onText, labeled, onLink, pressedPill, label: label || shown.label });
     if (settled) running = false;
     else requestAnimationFrame(frame);
   }
