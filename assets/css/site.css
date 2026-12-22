@@ -1,12 +1,8 @@
 /* Shared styles for every page */
-/* Figtree (SIL Open Font License), served from this site: one variable file each for upright and italic, 400 to 600 */
+/* Figtree (SIL Open Font License), served from this site: one variable file, 400 to 600. The site has no italics. */
 @font-face {
   font-family: "Figtree"; font-style: normal; font-weight: 400 600; font-display: swap;
   src: url("/assets/fonts/figtree-latin-roman.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Figtree"; font-style: italic; font-weight: 400 600; font-display: swap;
-  src: url("/assets/fonts/figtree-latin-italic.woff2") format("woff2");
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
@@ -57,7 +53,8 @@ body::after {
 }
 @media (prefers-contrast: more), print { body::after { content: none; } }
 button { font-family: inherit; }
-/* highlighted text: deep navy on a clear, light blue, so it reads the same on body text, italics and links */
+em, i, cite, dfn, var, address { font-style: normal; }  /* no italics anywhere; emphasis comes from color or weight */
+/* highlighted text: blue on a clear, light blue, so it reads the same on body text and links */
 ::selection { background: #cbdafc; color: var(--accent-deep); }  /* highlighted text turns blue, like everything you interact with */
 header {
   display: flex;
@@ -92,14 +89,13 @@ header::after {
 .nav { display: flex; gap: 22px; font-size: var(--fs-body); line-height: var(--lh-body); position: relative; top: -2px; }  /* same size as the bio; nudged up because lowercase reads low against the tall lettering */
 .nav a { color: inherit; text-decoration: none; transition: color 0.2s; }
 .nav a:hover { color: var(--accent-deep); }
-.nav a[aria-current="page"] { font-style: italic; color: var(--accent-deep); }  /* the page you're on: italic and darker */
+.nav a[aria-current="page"] { color: var(--accent-deep); }  /* the page you're on: blue */
 .hello img { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }  /* the lettering is art, not text to select or drag */
 .intro-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .hello img { display: block; width: 134px; height: auto; margin-left: -2px; }  /* hand-lettered name, sized to sit with the nav */
 .intro { max-width: 360px; font-size: var(--fs-body); line-height: var(--lh-body); }
 .intro-lead { white-space: nowrap; }  /* desktop: the first sentence stays on one line */
 .intro + .intro { margin-top: -6px; }  /* cancel the column gap so the intro lines are evenly spaced */
-.intro em { font-style: italic; }
 .intro .star { width: 1em; height: 1em; vertical-align: -0.16em; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .intro a {  /* links in the intro: same color, with a faint underline that darkens on hover */
   color: inherit;
@@ -696,7 +692,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 [data-view="index"] .artworks button { text-align: left; animation: card-in 280ms ease both; }
 [data-view="index"] .artworks img { margin-bottom: 10px; transition: transform 220ms; }
 [data-view="index"] .artworks button:hover img { transform: translateY(-3px); }
-[data-view="index"] button[aria-current="true"] span { font-style: italic; color: var(--accent-deep); }
+[data-view="index"] button[aria-current="true"] span { color: var(--accent-deep); }
 [data-view="index"] .artworks button span::before {
   content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0;
   width: 6px; height: 6px; border-radius: 50%; background: var(--accent);

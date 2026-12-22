@@ -141,7 +141,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dormant-case .dc-page :is(h2, h3) { margin: 0; font-weight: 600; text-wrap: balance; color: var(--dark); }
 .dormant-case .dc-page h2 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; }
 .dormant-case .dc-page h3 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
-.dormant-case figcaption { font-style: italic; color: var(--gray); }
+.dormant-case figcaption { color: var(--gray); }
 .dc-label { margin-bottom: var(--space-2); color: var(--gray-label); }
 .dc-num { font-variant-numeric: tabular-nums; color: var(--gray); }
 .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
@@ -189,7 +189,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-song-caption {
   grid-area: 1 / 1 / 2 / -1; place-self: end; z-index: 1;
   max-width: 29%; padding: 0 var(--inset) var(--inset) 8px;
-  font-size: var(--fs-body); line-height: var(--lh-body); font-style: italic; text-align: right; text-wrap: balance;
+  font-size: var(--fs-body); line-height: var(--lh-body); text-align: right; text-wrap: balance;
 }
 .dc-zoom .dc-demo { transform-origin: 50% 100%; }
 
@@ -242,7 +242,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   display: grid; grid-template-columns: auto minmax(0, 420px); align-items: center; justify-content: space-between; gap: var(--space-5);
   padding: var(--space-5) var(--space-6); border-radius: var(--radius); background: #e8ece3; color: #183c30;
 }
-.dc-lost p { font-weight: 600; font-style: italic; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
+.dc-lost p { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
 .dc-lost p span { display: block; }
 .dc-lost ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); list-style: none; }
 .dc-lost li { text-align: center; font-size: var(--fs-label); line-height: var(--lh-label); text-wrap: balance; }
