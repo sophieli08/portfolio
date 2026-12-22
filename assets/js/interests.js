@@ -1,8 +1,13 @@
-// Star map: one photo at a time, opened by hovering, focusing or tapping its star.
+// Interests: one photo at a time, opened by hovering, focusing or tapping an interest's symbol.
 (() => {
-  const stars = [...document.querySelectorAll('.star-map .map-star')];
+  const stars = [...document.querySelectorAll('.interests .peek > button')];
   const albums = {
-    'star-sunsets': [
+    'peek-stargazing': [
+      ['night-sky', 'Stars over a dark night sky'],
+      ['dock', 'Stargazing on a dock by a blue lake'],
+      ['lake-lights', 'Lights reflected on a lake at night'],
+    ],
+    'peek-sunsets': [
       ['pink-river', 'Pink sunset clouds reflected in the river'],
       ['skyline', 'The Philadelphia skyline under a pastel sky'],
       ['traffic-light', 'Red traffic lights against a purple sunset'],
@@ -10,10 +15,8 @@
       ['street-lamp', 'A streetlamp under wispy pink clouds'],
       ['highways', 'A pink sky over the highway'],
       ['river-lamp', 'A glowing lamp by the river at sunset'],
-      ['dock', 'Stargazing on a dock by a blue lake'],
-      ['lake-lights', 'Lights reflected on a lake at night'],
     ],
-    'star-food': [
+    'peek-food': [
       ['beli-stats', 'My 2026 restaurant stats on Beli'],
       ['friends', 'Sharing ramen and sushi with a friend'],
       ['hot-plate', 'Sizzling rice with beef, corn and kimchi'],
@@ -26,7 +29,10 @@
       ['noodles', 'A Korean corn dog and noodles'],
       ['banh-mi', 'Bánh mì and an iced matcha'],
     ],
-    'star-burrito': [
+    'peek-calligraphy': [
+      ['rainbow', 'The word rainbow brush-lettered eight times, in each color of the rainbow'],
+    ],
+    'peek-creative': [
       ['burrito', 'Wrapped up in my burrito blanket'],
       ['burrito-tennis', 'Sharing my burrito blanket by the tennis courts'],
       ['burrito-headphones', 'Laughing in my burrito blanket with headphones on'],
@@ -64,11 +70,10 @@
     stars.forEach(s => s.setAttribute('aria-expanded', s === star));
   }
 
-  // On a short phone screen, scroll just enough to bring the whole photo into view.
+  // On a phone, scroll just enough to bring the whole photo into view above its symbol.
   function reveal(photo) {
-    const bottom = photo.offsetParent.getBoundingClientRect().top + photo.offsetTop + photo.offsetHeight + 12;
-    const hidden = bottom - document.documentElement.clientHeight;
-    if (hidden > 0) scrollBy({ top: hidden, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const top = photo.getBoundingClientRect().top - 12;
+    if (top < 0) scrollBy({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   for (const star of stars) {
@@ -92,7 +97,7 @@
   }
   // pointerup rather than pointerdown, so scrolling by touch leaves the photo open
   document.addEventListener('pointerup', e => {
-    if (e.target.closest('.star-map .map-star')) return;
+    if (e.target.closest('.interests .peek > button')) return;
     press = null;
     show(null);
   });
