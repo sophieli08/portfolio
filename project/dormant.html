@@ -267,34 +267,41 @@
               <div><dt class="sheet-subhead">All</dt><dd>Totals, streaks, session lengths, favorite spot and topics come together in one view.</dd></div>
             </dl>
           </section>
+
+          <section class="dc-part dc-identity">
+            <div class="dc-copy">
+              <div class="dc-identity-title">
+                <div class="dc-logo" role="img" aria-label="The Dormant logo: a house with a moon in its arched window, above a windowsill"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="logo-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#logo-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg></div>
+                <div>
+                  <p class="dc-label"><span class="dc-num">04</span> <span aria-hidden="true">/</span> Identity</p>
+                  <h4>A more playful identity</h4>
+                </div>
+              </div>
+              <p>I kept Ryan’s original idea of green, but shifted his creamier palette to light green throughout and replaced the graduation cap logo with a house and windowsill. The mark plays on “dorm” in Dormant and the idea of night.</p>
+              <p>I also added GitHub-inspired badges to encourage people to explore the app and collect achievements.</p>
+            </div>
+            <figure class="dc-panel dc-player">
+              <figcaption><span class="dc-caption">Profile badges</span><span class="dc-sr" id="dc-badges-description">. The profile badge grid opens the Campus explorer badge and its collection goal.</span></figcaption>
+              <div class="dc-stage dc-phones">
+                <button type="button" class="dc-demo dc-dark" data-title="Badge detail" aria-label="Play badge detail" aria-describedby="dc-badges-description">
+                  <video muted playsinline loop preload="none" width="600" height="1170" aria-hidden="true"
+                         poster="/assets/dormant/badges.webp" src="/assets/dormant/badges.mp4"></video>
+                </button>
+              </div>
+            </figure>
+          </section>
+          <section class="dc-part">
+            <div class="dc-copy">
+              <p class="dc-label"><span class="dc-num">05</span> <span aria-hidden="true">/</span> Storage</p>
+              <h4>Real users filled our free storage</h4>
+              <p>Kevin created the initial Supabase setup. I built on it, working on email code verification and initially restricting sign-up to Penn emails to avoid accounts made with arbitrary addresses.</p>
+              <p>I later opened sign-up to students at other universities, adding their email domains one by one.</p>
+              <p>At first, I thought Supabase’s free plan would be enough for storage. I underestimated how much space photos and videos would take up as more people joined, and they filled it.</p>
+              <p>I wanted to keep everything free, so I moved photo and video storage to Cloudflare R2. Verification and user storage stayed in Supabase. By mid-December, students at Penn and other schools were using the beta.</p>
+            </div>
+          </section>
         </section>
 
-        <section class="dc-part dc-identity">
-          <div class="dc-copy">
-            <div class="dc-identity-title">
-              <div class="dc-logo" role="img" aria-label="The Dormant logo: a house with a moon in its arched window, above a windowsill"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><mask id="logo-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="55.5" cy="57" r="8.5" fill="#000"/></mask><path class="house" d="M44.4 6.2 Q50 2 55.6 6.2 L91.6 33.2 Q98 38 98 46 L98 92 Q98 98 92 98 L8 98 Q2 98 2 92 L2 46 Q2 38 8.4 33.2 Z"/><path class="win" d="M30 84 V58 A20 20 0 0 1 70 58 V84 Z"/><g class="moon"><circle cx="50" cy="62" r="10" mask="url(#logo-moon)"/></g><rect class="sill" x="24" y="82" width="52" height="7" rx="3.5"/></svg></div>
-              <h3>A more playful identity</h3>
-            </div>
-            <p>I kept Ryan’s original idea of green, but shifted his creamier palette to light green throughout and replaced the graduation cap logo with a house and windowsill. The mark plays on “dorm” in Dormant and the idea of night.</p>
-            <p>I also added GitHub-inspired badges to encourage people to explore the app and collect achievements.</p>
-          </div>
-          <figure class="dc-panel dc-player">
-            <figcaption><span class="dc-caption">Profile badges</span><span class="dc-sr" id="dc-badges-description">. The profile badge grid opens the Campus explorer badge and its collection goal.</span></figcaption>
-            <div class="dc-stage dc-phones">
-              <button type="button" class="dc-demo dc-dark" data-title="Badge detail" aria-label="Play badge detail" aria-describedby="dc-badges-description">
-                <video muted playsinline loop preload="none" width="600" height="1170" aria-hidden="true"
-                       poster="/assets/dormant/badges.webp" src="/assets/dormant/badges.mp4"></video>
-              </button>
-            </div>
-          </figure>
-        </section>
-        <section class="dc-part dc-copy">
-          <h3>Real users filled our free storage</h3>
-          <p>Kevin created the initial Supabase setup. I built on it, working on email code verification and initially restricting sign-up to Penn emails to avoid accounts made with arbitrary addresses.</p>
-          <p>I later opened sign-up to students at other universities, adding their email domains one by one.</p>
-          <p>At first, I thought Supabase’s free plan would be enough for storage. I underestimated how much space photos and videos would take up as more people joined, and they filled it.</p>
-          <p>I wanted to keep everything free, so I moved photo and video storage to Cloudflare R2. Verification and user storage stayed in Supabase. By mid-December, students at Penn and other schools were using the beta.</p>
-        </section>
         <section class="dc-part dc-copy dc-reflection" id="dc-reflection">
           <h3>Reflection</h3>
           <p>It’s okay to ship for testing before a product is fully perfected. Friends, classmates, peers and strangers told me what they liked, what they didn’t and which features they wanted. I couldn’t have learned that from testing it alone, and their feedback let me keep iterating. With Claude Code, I could take a design decision all the way into a working app.</p>

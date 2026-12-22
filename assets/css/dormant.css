@@ -244,7 +244,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-lost svg { display: block; width: 52px; height: 52px; margin: 0 auto var(--space-2); fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .dc-lost .chip { fill: currentColor; stroke: none; }
 .dc-lost .lens { fill: #e8ece3; stroke: #e8ece3; stroke-width: 1; }
-.dc-reflection { margin-top: calc(var(--dc-gap) * .6); }
+.dc-reflection { margin-top: var(--dc-gap); }  /* a chapter of its own, like Product flow and Design decisions */
 
 /* Week, month and all as a little table on the grid: the label on the first two columns, its text on the rest */
 .dc-times { display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: var(--space-4) var(--grid-gap); }
@@ -285,15 +285,18 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-hero .word { font-size: 1em; letter-spacing: -.034em; }
 /* Reserve the final width so the words never rewrap during the entrance. */
 .dc-identity-title {
-  --house: clamp(54px, 8vw, 72px);
-  --space: clamp(12px, 2vw, 18px);
-  display: flex; align-items: center; gap: var(--space);
-  padding-block: 4px; margin-bottom: 14px; overflow: clip;
+  --house: 56px;  /* as tall as the label and title beside it */
+  /* on the grid: the logo in the first column, the label and title from the second */
+  container-type: inline-size;
+  --step: calc((100cqw - (var(--content-cols) - 1) * var(--grid-gap)) / var(--content-cols) + var(--grid-gap));  /* one column and gutter */
+  display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: center;
+  padding-block: var(--space-1); margin-bottom: var(--space-2); overflow: clip;
 }
 .dc-logo { --ink: #183c30; display: flex; color: var(--ink); }
+.dc-identity-title > :last-child { grid-column: 2 / -1; }
 .dc-logo .mark { width: var(--house); height: var(--house); flex: none; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .dc-identity-title.ready > * { transform: translateX(calc(-1 * (var(--house) + var(--space)))); }
+  .dc-identity-title.ready > * { transform: translateX(calc(-1 * var(--step))); }  /* the words start where the logo will be */
   .dc-identity-title.ready.go > * { transform: none; transition: transform .72s cubic-bezier(.22,.72,.24,1); }
 }
 .dc-logo .house { fill: var(--ink); }
