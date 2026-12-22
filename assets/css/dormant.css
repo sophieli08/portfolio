@@ -270,7 +270,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 }
 .dc-boot {
   --ink: #183c30; --win: #536f40; --moon: #fff;
-  place-items: center; height: clamp(220px, 44vw, 380px); overflow: hidden;
+  place-items: center; height: clamp(180px, 28vw, 260px); overflow: hidden;
   background: #e8ece3; color: var(--ink);
 }
 .dc-boot .lock { display: flex; align-items: center; gap: 16px; scale: 1.5; }
