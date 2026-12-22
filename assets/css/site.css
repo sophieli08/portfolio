@@ -110,6 +110,8 @@ main {
   min-height: 150vh;           /* room for content: the page scrolls, with the footer at the very end */
   padding: 48px 28px;          /* same side margin as the header and footer */
 }
+main.not-found { min-height: 0; display: flex; flex-direction: column; gap: 24px; }  /* 404.html: one short message, no scroll */
+main.not-found h1 { font-weight: inherit; }
 /* read by screen readers, not shown: e.g. the homepage's "Work" heading */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

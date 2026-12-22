@@ -34,10 +34,6 @@
     {
       "source": "/piano/:path+",
       "destination": "https://piano-six-omega.vercel.app/piano/:path+"
-    },
-    {
-      "source": "/project/:slug",
-      "destination": "/"
     }
   ],
   "headers": [
