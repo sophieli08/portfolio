@@ -11,12 +11,17 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
   --font-body: "Figtree", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --text: 16px;
-  --text-lh: 23px;
-  /* all the site's words are blue: --blue for text, labels and icons; --blue-deep for titles, facts, hover and
-     whatever is current. Small screens use a darker pair (see max-width: 940px) */
-  --blue: #93abe3;
-  --blue-deep: #6f8fd6;
+  /* Text colors, tinted toward the blue so they belong together (contrast on white in brackets; WCAG AA asks
+     4.5:1 for text, 3:1 for icons and marks):
+     --dark headings and facts (12.7:1); --gray everything else you read, labels included (5.4:1).
+     Blue means you can interact with it: links, hover, whatever is selected or current, dots, icons, symbols and
+     focus rings. It is the blue of the hand-lettered name (#91afe7, 2.2:1): softer than AA asks for text, chosen
+     to match the lettering. */
+  --dark: #2b3247;
+  --gray: #646a7c;
+  --gray-label: #868a96;  /* small uppercase labels, a step lighter so the values under them lead (3.5:1) */
+  --accent: #91afe7;
+  --accent-deep: #91afe7;  /* the same blue; kept as a name so blue text can be darkened again in one place */
   /* The layout grid every page sits on: equal columns with one gutter between them, inside the page margins.
      12 columns on desktop, 16 on very wide screens, 8 on tablets, 4 on phones (see the media queries below). */
   --grid-cols: 12;
@@ -26,8 +31,8 @@
   /* The type scale: four sizes for the whole site (the Dormant wordmark is a logo, not text).
      Labels are uppercase and tracked; body is everything you read; titles name a card, fact or subsection;
      headings open a section or a page. */
-  --fs-label: 13px;
-  --fs-body: 16px;
+  --fs-label: 13px;   --lh-label: 18px;    /* small text that wraps; a one-line label sits on --lh-body to line up with body text */
+  --fs-body: 16px;    --lh-body: 23px;
   --fs-title: 18px;   --lh-title: 24px;
   --fs-heading: 24px; --lh-heading: 30px;
   /* Spacing only ever steps through these */
@@ -42,7 +47,7 @@ body {
   flex-direction: column;
   background: #fff;
   font-family: var(--font-body);
-  color: var(--blue);
+  color: var(--gray);
 }
 /* a faint, still grain over the whole site: above pages and sheets, below the cursor, never in the way of clicks */
 body::after {
@@ -53,14 +58,14 @@ body::after {
 @media (prefers-contrast: more), print { body::after { content: none; } }
 button { font-family: inherit; }
 /* highlighted text: deep navy on a clear, light blue, so it reads the same on body text, italics and links */
-::selection { background: #cbdafc; color: #172a5e; }
+::selection { background: #cbdafc; color: var(--accent-deep); }  /* highlighted text turns blue, like everything you interact with */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;         /* a header bar: the name and the nav on one line */
   gap: 16px;
   padding: 18px 28px 18px;     /* even above and below, so the bar is balanced */
-  color: var(--blue);
+  color: var(--gray);
   position: sticky;            /* stays at the top while the page scrolls under it */
   top: 0;
   z-index: 50;                 /* above the page, below the cursor */
@@ -84,14 +89,14 @@ header::after {
   mask-image: linear-gradient(to bottom, #000 30%, transparent);
 }
 /* top right: the page links */
-.nav { display: flex; gap: 22px; font-size: var(--text); line-height: var(--text-lh); position: relative; top: -2px; }  /* same size as the bio; nudged up because lowercase reads low against the tall lettering */
+.nav { display: flex; gap: 22px; font-size: var(--fs-body); line-height: var(--lh-body); position: relative; top: -2px; }  /* same size as the bio; nudged up because lowercase reads low against the tall lettering */
 .nav a { color: inherit; text-decoration: none; transition: color 0.2s; }
-.nav a:hover { color: var(--blue-deep); }
-.nav a[aria-current="page"] { font-style: italic; color: var(--blue-deep); }  /* the page you're on: italic and darker */
+.nav a:hover { color: var(--accent-deep); }
+.nav a[aria-current="page"] { font-style: italic; color: var(--accent-deep); }  /* the page you're on: italic and darker */
 .hello img { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }  /* the lettering is art, not text to select or drag */
 .intro-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .hello img { display: block; width: 134px; height: auto; margin-left: -2px; }  /* hand-lettered name, sized to sit with the nav */
-.intro { max-width: 360px; font-size: var(--text); line-height: var(--text-lh); }
+.intro { max-width: 360px; font-size: var(--fs-body); line-height: var(--lh-body); }
 .intro-lead { white-space: nowrap; }  /* desktop: the first sentence stays on one line */
 .intro + .intro { margin-top: -6px; }  /* cancel the column gap so the intro lines are evenly spaced */
 .intro em { font-style: italic; }
@@ -104,7 +109,7 @@ header::after {
   text-underline-offset: 3px;
   transition: color 0.2s, text-decoration-color 0.2s;
 }
-.intro a:hover { color: var(--blue-deep); text-decoration-color: currentColor; }
+.intro a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
 main {
   flex: 1;                     /* fills the space between the header and footer */
   min-height: 150vh;           /* room for content: the page scrolls, with the footer at the very end */
@@ -141,10 +146,10 @@ main.not-found h1 { font-weight: inherit; }
 footer {
   display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
   padding: 24px 28px;          /* same side margin as the header, so the edges line up */
-  font-size: var(--text);
-  line-height: var(--text-lh);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   text-align: right;
-  color: var(--blue);
+  color: var(--gray);
 }
 .place { margin-right: -.105em; }  /* cancels the spacing after the last letter, so both lines end together */
 .clock { font-variant-numeric: lining-nums tabular-nums; }  /* the digits keep their width, so the line stays still as it ticks */
@@ -169,17 +174,17 @@ footer {
   height: calc(36px * var(--s, 1));
   margin: calc(-4.5px * var(--s, 1));
   fill: none;
-  stroke: var(--blue);
+  stroke: var(--gray);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 0.2s;
 }
 .socials a { display: block; }
-.socials a:hover .logo { stroke: var(--blue-deep); }
+.socials a:hover .logo { stroke: var(--accent); }
 /* cosign's mark is made of dots, and the "in" reads better filled, so both stay solid instead of outlined */
-.logo.cosign, .logo.linkedin { fill: var(--blue); stroke: none; transition: fill 0.2s; }
-.socials a:hover .logo.cosign, .socials a:hover .logo.linkedin { fill: var(--blue-deep); stroke: none; }  /* no outline on hover, which would thicken them */
+.logo.cosign, .logo.linkedin { fill: var(--gray); stroke: none; transition: fill 0.2s; }
+.socials a:hover .logo.cosign, .socials a:hover .logo.linkedin { fill: var(--accent); stroke: none; }  /* no outline on hover, which would thicken them */
 /* optical sizing: --s scales an icon so they all look about the same size (the big github cat and the
    wide envelope come down a bit); the gaps between drawings stay even because the margins scale too */
 .logo.github { --s: 0.9; }
@@ -195,8 +200,8 @@ footer {
 header { padding-left: max(28px, calc((100% - 920px) / 2)); padding-right: max(28px, calc((100% - 920px) / 2)); }
 main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 /* home: the intro and the projects share the header's left edge, under the name */
-.home .intro-wrap { margin-bottom: 44px; color: var(--blue); }
-.selected { color: var(--blue); font-size: var(--text); line-height: var(--text-lh); }
+.home .intro-wrap { margin-bottom: 44px; color: var(--gray); }
+.selected { color: var(--gray); font-size: var(--fs-body); line-height: var(--lh-body); }
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--grid-gap); }
 .project { display: flex; flex-direction: column; gap: 14px; }
 .cover {
@@ -217,7 +222,8 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 @media (prefers-reduced-motion: no-preference) {
   .piano-preview { transition: translate .3s, clip-path .3s; transition-timing-function: cubic-bezier(.22,.75,.25,1); }
 }
-.project-title, .sheet-body :is(h3, h4, .sheet-subhead) { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; color: var(--blue-deep); }
+.project-title, .sheet-body :is(h3, h4, .sheet-subhead) { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; color: var(--dark); }
+.project-title { color: var(--gray); }  /* gray like the rest of the card, blue on hover */
 @media (max-width: 640px) {
   main.home { padding-top: 0; }
   header { padding-left: 16px; padding-right: 16px; }
@@ -294,21 +300,21 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   .cover:hover { transform: scale(1.01); }
 }
 /* hovering a card turns its title blue; the little dot is kept for "you are here" in the lists */
-.project-title { transition: color 0.2s; }
+.project-title, .project-meta { transition: color 0.2s; }
 .project[href="/piano"] .project-title::after { content: " ♪" / ""; }
-.project:is(:hover, :focus-visible) .project-title { color: var(--blue-deep); }
-.project:focus-visible .cover { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
+.project:is(:hover, :focus-visible) :is(.project-title, .project-meta) { color: var(--accent-deep); }  /* the whole label turns blue */
+.project:focus-visible .cover { outline: 2px solid var(--accent); outline-offset: 3px; }
 .project.quiet-focus:focus-visible .cover { outline: none; }  /* back from a sheet opened by a click (site.js) */
 .project-info {
   container-type: inline-size;
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px;
 }
-.project-meta { color: var(--blue); }
+.project-meta { color: var(--gray-label); }
 
 /* Same behavior as the section rail on the Dormant page: the current filter is always bold and darker. The dot marks
    it at rest, slides over to whichever other one is hovered or focused, then comes back. */
-.filters { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: var(--text); line-height: var(--text-lh); }
-.filters button { all: unset; position: relative; cursor: pointer; color: var(--blue); transition: color 0.2s; }
+.filters { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: var(--fs-body); line-height: var(--lh-body); }
+.filters button { all: unset; position: relative; cursor: pointer; color: var(--gray-label); transition: color 0.2s; }
 /* Preview one choice without changing the selected button or moving keyboard focus.
    As on the Dormant rail, hover takes priority over focus, then selection. */
 :is(.filters, .gallery-modes, .artworks) button {
@@ -319,7 +325,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   --indicator: 1;
 }
 @media (hover: hover) {
-  :is(.filters, .gallery-modes, .artworks) button:hover { --indicator: 1; color: var(--blue-deep); font-weight: 600; }  /* the dot comes in and the words turn bold */
+  :is(.filters, .gallery-modes, .artworks) button:hover { --indicator: 1; color: var(--accent-deep); font-weight: 600; }  /* the dot comes in and the words turn bold */
   :is(.filters, .gallery-modes, .artworks):has(button:hover) button:not(:hover) { --indicator: 0; }
 }
 .filters button::before, .filters button .f::after, .gallery-modes button::after,
@@ -335,15 +341,15 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 .filters button::before {
   content: ""; position: absolute; left: 0; top: 50%;
   width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
-  background: var(--blue-deep);
+  background: var(--accent);
 }
-.filters button[aria-pressed="true"] { color: var(--blue-deep); font-weight: 600; }
+.filters button[aria-pressed="true"] { color: var(--accent-deep); font-weight: 600; }
 .filters button { padding-right: 14px; }  /* room for the words after they step right */
 @media (prefers-reduced-motion: reduce) {
   .filters button .f, .filters button::before, .filters button .f::after, .gallery-modes button::after,
   [data-view="index"] .artworks button span::before { transition: none; }
 }
-.filters button:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; border-radius: var(--radius); }
+.filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
 
 /* the name writes itself on: each mask path draws from start to end (pathLength 1 via dasharray),
    timed one after another like a pen; the full image fades in at the end to fill any edges */
@@ -383,41 +389,41 @@ body.sheet-open { overflow: hidden; }
 .sheet-backdrop.open { opacity: 1; }
 .sheet.open { opacity: 1; transform: translate(-50%, 0); }
 .sheet-bar { flex: none; padding: 18px 22px; }
-.sheet-close { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; color: var(--blue); }
+.sheet-close { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; color: var(--gray); }
 .sheet-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-.sheet-close:hover { color: var(--blue-deep); }
-.sheet-close:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; }
+.sheet-close:hover { color: var(--accent); }
+.sheet-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sheet-body {
   flex: 1; overflow-y: auto; overscroll-behavior: contain;
   /* the content takes the middle 8 grid columns (columns 3-10 of 12, 5-12 of 16), like the Dormant write-up */
   --side-cols: calc((var(--grid-cols) - var(--content-cols)) / 2);
   padding: var(--space-7) calc((100% - (var(--grid-cols) - 1) * var(--grid-gap)) / var(--grid-cols) * var(--side-cols) + var(--side-cols) * var(--grid-gap)) var(--space-8);
-  color: var(--blue); font-size: var(--text); line-height: var(--text-lh);
+  color: var(--gray); font-size: var(--fs-body); line-height: var(--lh-body);
 }
 .sheet-icon {
   width: 64px; height: 64px; margin-bottom: var(--space-5);
   background: linear-gradient(135deg, rgba(204, 208, 248, 0.9), rgba(240, 221, 242, 0.9));
 }
-.sheet-body h2 { font-weight: 600; font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; color: var(--blue-deep); margin: 0 0 var(--space-6); }
+.sheet-body h2 { font-weight: 600; font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; color: var(--dark); margin: 0 0 var(--space-6); }
 .sheet-body h2:has(+ .sheet-lede), .sheet-body h2:has(+ .sheet-link) { margin-bottom: var(--space-2); }
-.sheet-lede { margin: 0 0 var(--space-6); color: var(--blue); }
+.sheet-lede { margin: 0 0 var(--space-6); color: var(--gray); }
 .sheet-lede:has(+ :is(.sheet-link, .sheet-links)) { margin-bottom: var(--space-1); }
 /* the live site, under the title: underlined like the links in the bio */
 .sheet-link, .sheet-links { margin: 0 0 var(--space-6); }
 .sheet-links .sheet-link { margin: 0; }
 .sheet-link {
-  display: inline-block; color: var(--blue-deep);
+  display: inline-block; color: var(--accent-deep);
   text-decoration: underline; text-decoration-color: var(--cursor); text-decoration-thickness: 1px; text-underline-offset: 3px;
   transition: color 0.2s, text-decoration-color 0.2s;
 }
-.sheet-link:hover { color: var(--blue-deep); text-decoration-color: currentColor; }
+.sheet-link:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
 .sheet-facts {
   display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: var(--space-4) var(--grid-gap);
   margin: 0 0 var(--space-6);
 }
 .sheet-facts > div { grid-column: span 2; }  /* each fact takes two grid columns: four across, two on phones */
-.sheet-facts dt { color: var(--blue); margin-bottom: var(--space-2); }
-.sheet-facts dd { margin: 0; color: var(--blue-deep); }
+.sheet-facts dt { color: var(--gray-label); margin-bottom: var(--space-2); }
+.sheet-facts dd { margin: 0; color: var(--dark); }
 @media (max-width: 640px) {
   .sheet { top: 24px; width: 100%; }
   .sheet-body { padding-top: var(--space-6); }
@@ -440,15 +446,15 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   border: 0; padding: 0; background: none; cursor: pointer;
 }
 .name-replay:disabled { opacity: 1; pointer-events: none; }
-.name-replay:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; border-radius: var(--radius); }
+.name-replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
 
 /* skills on a project page: one per line, each with the little dot */
 .skills { list-style: none; margin: 0; padding: 0; }
 .skills li { position: relative; padding-left: 14px; }
 .skills li::before {
-  content: ""; position: absolute; left: 0; top: calc(var(--text-lh) / 2);
+  content: ""; position: absolute; left: 0; top: calc(var(--lh-body) / 2);
   width: 6px; height: 6px; margin-top: -1px;  /* centered on the lowercase letters, which sit low in the line */ border-radius: 50%;
-  background: var(--blue-deep);
+  background: var(--accent);
 }
 
 /* Each cover has a still composition. Only animate the visible ones. */
@@ -603,7 +609,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .gallery[data-view="layered"] .artworks button { outline: none; }
 .gallery button:focus-visible,
 .gallery[data-view="layered"] .artworks button:focus-visible:not(.dragging) img {
-  outline: 2px solid var(--blue-deep); outline-offset: 4px;
+  outline: 2px solid var(--accent); outline-offset: 4px;
 }
 .gallery svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .gallery-modes, .gallery-nav { display: flex; align-items: center; justify-content: center; gap: 20px; }
@@ -611,13 +617,13 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
   transition: color 180ms;
 }
-.gallery button:hover, .gallery button[aria-pressed="true"] { color: var(--blue-deep); }
+.gallery button:hover, .gallery button[aria-pressed="true"] { color: var(--accent-deep); }
 /* like the work filter on a phone: the current view is bold, with the little dot underneath */
 .gallery-modes button { position: relative; }
 .gallery-modes button[aria-pressed="true"] { font-weight: 600; }
 .gallery-modes button::after {
   content: ""; position: absolute; bottom: 2px; left: calc(50% - 2.5px);
-  width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
 }
 .gallery-nav { grid-column: 1 / -1; }
 .gallery-nav button { width: 44px; }
@@ -687,10 +693,10 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 [data-view="index"] .artworks button { text-align: left; animation: card-in 280ms ease both; }
 [data-view="index"] .artworks img { margin-bottom: 10px; transition: transform 220ms; }
 [data-view="index"] .artworks button:hover img { transform: translateY(-3px); }
-[data-view="index"] button[aria-current="true"] span { font-style: italic; color: var(--blue-deep); }
+[data-view="index"] button[aria-current="true"] span { font-style: italic; color: var(--accent-deep); }
 [data-view="index"] .artworks button span::before {
   content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0;
-  width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
 }
 @media (max-width: 690px) {
   .gallery { text-align: center; row-gap: var(--space-2); }
@@ -711,8 +717,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
     --gutter: max(clamp(16px, 5vw, 32px), env(safe-area-inset-left), env(safe-area-inset-right));
     --grid-cols: 8;            /* tablets: two cards of 4 */
     --grid-margin: var(--gutter);
-    --blue: #718ac3;
-    --blue-deep: #526fb6;
   }
   .side { display: contents; }
   /* one column, except the last row: the socials on the left, the footer on the right */
@@ -746,7 +750,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   }
   .socials {
     grid-column: 1; align-self: end; gap: 6px;
-    margin: 0 0 calc(18px + env(safe-area-inset-bottom) - (44px - var(--text-lh)) / 2) calc(var(--gutter) - 11px);  /* the first icon lines up with the words above; the icons sit level with the place line */
+    margin: 0 0 calc(18px + env(safe-area-inset-bottom) - (44px - var(--lh-body)) / 2) calc(var(--gutter) - 11px);  /* the first icon lines up with the words above; the icons sit level with the place line */
   }
   .split > footer { grid-column: 2; }
   .socials a { display: grid; place-items: center; width: 44px; height: 44px; }
@@ -773,8 +777,9 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 /* Share the label treatment while retaining each context's color and weight. */
 .filters button, .gallery-modes button, .project-meta, .sheet-facts dt,
 .dc-label, .sheet-body .dc-times dt, .place {
+  color: var(--gray-label);
   font-size: var(--fs-label);
-  line-height: 23px;
+  line-height: var(--lh-body);
   letter-spacing: .105em;
   text-transform: uppercase;
 }
@@ -795,7 +800,7 @@ button.ink {
   position: relative; display: inline-block; padding: 0; border: none; background: none;
   font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; touch-action: manipulation;
 }
-button.ink:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 3px; border-radius: var(--radius); }
+button.ink:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius); }
 .ink canvas {
   position: absolute; left: -2px; top: 0; pointer-events: none;
   width: calc(var(--w) * var(--ink)); height: calc(var(--h) * var(--ink));

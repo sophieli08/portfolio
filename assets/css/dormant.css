@@ -19,48 +19,48 @@
 }
 @media (min-width: 2100px) { .dc-layout { --grid-cols: 12; } }  /* it's capped at 1440px, so it keeps 12 */
 .dormant-case.sheet-body { min-height: 0; padding: var(--space-5) 0 var(--space-7); overflow: visible; }
-.dormant-case h1 { margin: 0 0 var(--space-2); color: var(--blue-deep); font-weight: 600; font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; }
+.dormant-case h1 { margin: 0 0 var(--space-2); color: var(--dark); font-weight: 600; font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; }
 .dormant-case [id^="dc-"] { scroll-margin-top: 32px; }
 /* :where keeps this below each element's own corners, so a rounded panel keeps its radius and the ring follows it */
-.dc-layout :where(:focus-visible) { outline: 2px solid var(--blue-deep); outline-offset: 2px; border-radius: 2px; }
+.dc-layout :where(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
-.dc-side { position: sticky; top: 0; align-self: start; padding-top: 28px; font-size: var(--fs-body); line-height: var(--text-lh); }
-.dc-side a { color: var(--blue); text-decoration: none; transition: color 0.2s; }
+.dc-side { position: sticky; top: 0; align-self: start; padding-top: 28px; font-size: var(--fs-body); line-height: var(--lh-body); }
+.dc-side a { color: var(--gray); text-decoration: none; transition: color 0.2s; }
 .dc-home-link { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding-right: 14px; }
 /* Home works like the section list below it: on hover the dot appears, the word steps over and turns bold */
 .dc-home-link span { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
 .dc-home-link::before {
   content: ""; position: absolute; left: 0; top: 50%;
   width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
-  background: var(--blue-deep);
+  background: var(--accent);
   opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
 .dc-home-link:focus-visible { & span { transform: translateX(14px); } &::before { opacity: 1; transform: none; } }
 @media (hover: hover) {
-  .dc-side .dc-home-link:hover { color: var(--blue-deep); font-weight: 600;
+  .dc-side .dc-home-link:hover { color: var(--accent-deep); font-weight: 600;
     & span { transform: translateX(14px); }
     &::before { opacity: 1; transform: none; }
   }
 }
 /* The current section is always bold and blue. The dot marks it at rest, and slides over to whichever other
    item is hovered or focused, then comes back. */
-.dc-rail { margin-top: var(--space-5); font-size: var(--fs-body); line-height: var(--text-lh); }
+.dc-rail { margin-top: var(--space-5); font-size: var(--fs-body); line-height: var(--lh-body); }
 .dc-rail ul { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; list-style: none; }
 .dc-rail li a { position: relative; display: block; padding-right: 14px; }
 .dc-rail li span { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
 .dc-rail li a::before {
   content: ""; position: absolute; left: 0; top: 50%;
   width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
-  background: var(--blue-deep);
+  background: var(--accent);
   opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
 }
-.dc-rail li a[aria-current] { color: var(--blue-deep); font-weight: 600; }
+.dc-rail li a[aria-current] { color: var(--accent-deep); font-weight: 600; }
 .dc-rail:not(:has(li a:focus-visible)) [aria-current], .dc-rail li a:focus-visible {
   & span { transform: translateX(14px); }
   &::before { opacity: 1; transform: none; }
 }
 @media (hover: hover) {
-  .dc-rail li a:not([aria-current]):hover { color: var(--blue-deep); font-weight: 600; }
+  .dc-rail li a:not([aria-current]):hover { color: var(--accent-deep); font-weight: 600; }
   .dc-rail li a:hover {
     & span { transform: translateX(14px); }
     &::before { opacity: 1; transform: none; }
@@ -79,7 +79,7 @@
   position: fixed; z-index: 9;
   right: calc(18px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom));
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  color: var(--blue-deep); transition: color 0.2s;
+  color: var(--accent-deep); transition: color 0.2s;
 }
 .dc-top svg { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
@@ -133,12 +133,12 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* Prose shares the panel edges, in the body size like everything you read. */
 .dc-copy p + p { margin-top: var(--space-3); }
 .dc-copy :is(h2, h3) + p { margin-top: var(--space-2); }
-.dormant-case .dc-page :is(h2, h3) { margin: 0; font-weight: 600; text-wrap: balance; }
+.dormant-case .dc-page :is(h2, h3) { margin: 0; font-weight: 600; text-wrap: balance; color: var(--dark); }
 .dormant-case .dc-page h2 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; }
 .dormant-case .dc-page h3 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
-.dormant-case figcaption { font-style: italic; color: var(--blue); }
-.dc-label { margin-bottom: var(--space-2); color: var(--blue); }
-.dc-num { font-variant-numeric: tabular-nums; color: var(--blue-deep); }
+.dormant-case figcaption { font-style: italic; color: var(--gray); }
+.dc-label { margin-bottom: var(--space-2); color: var(--gray-label); }
+.dc-num { font-variant-numeric: tabular-nums; color: var(--gray); }
 .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
 .dc-solution { margin-top: var(--dc-part-gap); }  /* part of the intro, so closer to the brief than a chapter is */
 .dc-chapter > .dc-part + .dc-part, .dc-identity { margin-top: var(--dc-part-gap); }
@@ -156,7 +156,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-page .dc-panel > figcaption {
   z-index: 1; grid-area: 1 / 1 / 2 / -1; place-self: start;
   box-sizing: border-box; max-width: 29%; margin: 0; padding: var(--inset) 8px 0 var(--inset);
-  color: inherit; font-size: var(--fs-body); line-height: var(--text-lh); text-wrap: balance;
+  color: inherit; font-size: var(--fs-body); line-height: var(--lh-body); text-wrap: balance;
 }
 /* Keep comparison titles in one line with clearance above the phones. */
 .dc-page .dc-panel:has(> .dc-pair) > figcaption { max-width: none; }
@@ -184,7 +184,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-song-caption {
   grid-area: 1 / 1 / 2 / -1; place-self: end; z-index: 1;
   max-width: 29%; padding: 0 var(--inset) var(--inset) 8px;
-  font-size: var(--fs-body); line-height: var(--text-lh); font-style: italic; text-align: right; text-wrap: balance;
+  font-size: var(--fs-body); line-height: var(--lh-body); font-style: italic; text-align: right; text-wrap: balance;
 }
 .dc-zoom .dc-demo { transform-origin: 50% 100%; }
 
@@ -240,7 +240,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-lost p { font-weight: 600; font-style: italic; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
 .dc-lost p span { display: block; }
 .dc-lost ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); list-style: none; }
-.dc-lost li { text-align: center; font-size: var(--fs-label); line-height: 18px; text-wrap: balance; }
+.dc-lost li { text-align: center; font-size: var(--fs-label); line-height: var(--lh-label); text-wrap: balance; }
 @media (min-width: 801px) { .dc-lost { grid-template-columns: auto auto; } .dc-lost ul { grid-template-columns: repeat(3, auto); gap: var(--space-5); } .dc-lost li { white-space: nowrap; } }
 .dc-lost svg { display: block; width: 52px; height: 52px; margin: 0 auto var(--space-2); fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .dc-lost .chip { fill: currentColor; stroke: none; }
@@ -334,7 +334,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dc-page .dc-panel > figcaption, .dc-page .dc-panel:has(> .dc-pair) > figcaption { grid-column: 1; max-width: none; }
   .dc-pair { --p: 38; --g: 7; }
   .dc-steps.dc-phones { --phone: 38%; grid-template-columns: repeat(2, var(--phone)); gap: var(--space-4) 6%; padding-block: var(--space-4); }
-  .dc-steps { font-size: var(--fs-label); line-height: 18px; }
+  .dc-steps { font-size: var(--fs-label); line-height: var(--lh-label); }
   .dc-lost { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-5) var(--space-3) var(--space-4); text-align: center; }
   .dc-lost ul { gap: var(--space-2); }
   .dc-boot .lock { scale: .85; }
