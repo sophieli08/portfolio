@@ -3,7 +3,6 @@
   const stars = [...document.querySelectorAll('.interests .peek > button')];
   const albums = {
     'peek-stargazing': [
-      ['night-sky', 'Stars over a dark night sky'],
       ['dock', 'Stargazing on a dock by a blue lake'],
       ['lake-lights', 'Lights reflected on a lake at night'],
     ],
