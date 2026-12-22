@@ -313,7 +313,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   --indicator: 1;
 }
 @media (hover: hover) {
-  :is(.filters, .gallery-modes, .artworks) button:hover { --indicator: 1; color: var(--blue-deep); }
+  :is(.filters, .gallery-modes, .artworks) button:hover { --indicator: 1; color: var(--blue-deep); font-weight: 600; }  /* the dot comes in and the words turn bold */
   :is(.filters, .gallery-modes, .artworks):has(button:hover) button:not(:hover) { --indicator: 0; }
 }
 .filters button::before, .filters button .f::after, .gallery-modes button::after,

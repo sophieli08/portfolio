@@ -26,9 +26,22 @@
 
 .dc-side { position: sticky; top: 0; align-self: start; padding-top: 28px; font-size: var(--fs-body); line-height: var(--text-lh); }
 .dc-side a { color: var(--blue); text-decoration: none; transition: color 0.2s; }
-.dc-side .dc-home-link:hover { color: var(--blue-deep); }
-.dc-home-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; }
-.dc-home-link svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dc-home-link { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding-right: 14px; }
+/* Home works like the section list below it: on hover the dot appears, the word steps over and turns bold */
+.dc-home-link span { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
+.dc-home-link::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+  background: var(--blue-deep);
+  opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.dc-home-link:focus-visible { & span { transform: translateX(14px); } &::before { opacity: 1; transform: none; } }
+@media (hover: hover) {
+  .dc-side .dc-home-link:hover { color: var(--blue-deep); font-weight: 600;
+    & span { transform: translateX(14px); }
+    &::before { opacity: 1; transform: none; }
+  }
+}
 /* The current section is always bold and blue. The dot marks it at rest, and slides over to whichever other
    item is hovered or focused, then comes back. */
 .dc-rail { margin-top: var(--space-5); font-size: var(--fs-body); line-height: var(--text-lh); }
@@ -47,7 +60,7 @@
   &::before { opacity: 1; transform: none; }
 }
 @media (hover: hover) {
-  .dc-rail li a:not([aria-current]):hover { color: var(--blue-deep); }
+  .dc-rail li a:not([aria-current]):hover { color: var(--blue-deep); font-weight: 600; }
   .dc-rail li a:hover {
     & span { transform: translateX(14px); }
     &::before { opacity: 1; transform: none; }
@@ -324,7 +337,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) { html:has(.dormant-case) { scroll-behavior: smooth; } }
-@media (prefers-reduced-motion: reduce) { .dc-rail li span, .dc-rail li a::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dc-rail li span, .dc-rail li a::before, .dc-home-link span, .dc-home-link::before { transition: none; } }
 /* Phones and small tablets: the rail turns sideways and stays at the top. */
 @media (max-width: 940px) {
   .dc-layout { display: block; padding-inline: var(--gutter); }
