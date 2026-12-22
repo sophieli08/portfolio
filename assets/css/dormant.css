@@ -1,14 +1,23 @@
-/* Dormant's own page: a section rail on the left, and the write-up in the same type as the project sheets. */
+/* Dormant's own page: a section rail on the left, and the write-up in the same type as the project sheets.
+   It sits on the same 12-column grid as the home page (capped at 1440px wide). The write-up is eight columns, so
+   the facts under the hero get two each: centered on columns 3-10, with the rail in 1-2. On small laptops the rail
+   needs three columns, so the write-up moves over to 4-11. */
 .dc-layout {
   display: grid;
-  grid-template-columns: 172px minmax(0, 820px) minmax(0, 172px);
-  justify-content: space-between;
-  gap: 28px;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding-inline: 32px;
+  padding-inline: var(--grid-margin);
 }
+.dc-side { grid-column: 1 / span 2; }
+.dc-layout > main { grid-column: 3 / span 8; }
+@media (max-width: 1180px) {
+  .dc-side { grid-column: 1 / span 3; }
+  .dc-layout > main { grid-column: 4 / span 8; }
+}
+@media (min-width: 2100px) { .dc-layout { --grid-cols: 12; } }  /* it's capped at 1440px, so it keeps 12 */
 .dormant-case.sheet-body { min-height: 0; padding: 32px 0 clamp(36px, 5vw, 64px); overflow: visible; }
 .dormant-case h1 { margin: 0 0 8px; color: var(--blue-deep); font-weight: 600; font-size: 40px; line-height: 46px; letter-spacing: -0.03em; }
 .dormant-case [id^="dc-"] { scroll-margin-top: 32px; }
@@ -70,10 +79,9 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-hero .dc-boot { margin-bottom: 20px; container-type: inline-size; }
 .dc-hero .dc-tools { grid-column: 1 / -1; }
 @media (min-width: 941px) {
-  /* top row: timeline, role, skills, with; second row: tools under the first two, then organization, then status */
-  .dc-hero .sheet-facts { grid-template-columns: repeat(4, auto); justify-content: space-between; }
-  .dc-hero .dc-tools { grid-column: 1 / 3; }
-  .dc-hero .dc-org { grid-column: 3; }
+  /* On the write-up's 8 grid columns, two each. Top row: timeline, role, skills, with;
+     second row: tools under the first two, then organization under skills, then status under with. */
+  .dc-hero .sheet-facts > .dc-tools { grid-column: 1 / span 4; }
 }
 .dc-stage {
   --phone: 27.5%;
@@ -227,8 +235,12 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-lost .lens { fill: #e8ece3; stroke: #e8ece3; stroke-width: 1; }
 .dc-reflection { margin-top: calc(var(--dc-gap) * .6); }
 
-.dc-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.dc-times dt { margin-bottom: 8px; }
+/* Week, month and all as a little table on the grid: the label on the first two columns, its text on the rest */
+.dc-times { display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: 24px var(--grid-gap); }
+.dc-times > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+.dc-times dt { grid-column: 1 / span 2; }
+.dc-times dd { grid-column: 3 / -1; }
+@media (max-width: 640px) { .dc-times dt { grid-column: 1; } .dc-times dd { grid-column: 2 / -1; } }
 
 /* Dormant's real loading screen, from public/index.html in the app ("locking in"): the window is traced,
    the moon swings into place, the sill clicks shut, then the wordmark slides out. The plain styles are the
@@ -298,8 +310,6 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   img.spark-sheet-icon { margin-inline: auto; }
   .dormant-case .dc-page h3 { font-size: 26px; line-height: 32px; }
   .dormant-case .dc-page h4 { font-size: 20px; line-height: 26px; }
-  .dc-times { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .dc-times div { display: grid; grid-template-columns: 65px 1fr; gap: 12px; }
   .dc-phones { --phone: 40%; aspect-ratio: 11 / 10; }
   /* the caption is above the phone here, so the phone grows in place and stays whole instead of being cut off under it */
   .dc-zoom { --zoom: 1.5; }
@@ -320,11 +330,9 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 
 @media (prefers-reduced-motion: no-preference) { html:has(.dormant-case) { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { .dc-rail li span, .dc-rail li a::before { transition: none; } }
-@media (max-width: 1180px) { .dc-layout { grid-template-columns: 150px minmax(0, 820px); justify-content: start; } }
 /* Phones and small tablets: the rail turns sideways and stays at the top. */
 @media (max-width: 940px) {
   .dc-layout { display: block; padding-inline: var(--gutter); }
-  .dc-hero .dc-org { grid-area: 3 / 2; }
   .dc-side { display: contents; }
   .dc-home-link { min-height: 44px; margin-top: calc(6px + env(safe-area-inset-top)); font-size: 14px; }
   .dc-rail {
@@ -343,6 +351,12 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dc-rail li a[href] span { transform: none !important; }  /* the dot sits under the words here, so they stay put */
   .dormant-case.sheet-body { padding: 28px 0 32px; }
   .dormant-case [id^="dc-"] { scroll-margin-top: 84px; }
+}
+/* Tablets: each section tab takes two grid columns. (Phones are too narrow for four equal tabs, so there they
+   stay sized to their words.) */
+@media (min-width: 641px) and (max-width: 940px) {
+  .dc-rail { padding-inline: var(--gutter); }
+  .dc-rail ul { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gap); max-width: none; }
 }
 @media (max-width: 640px) { .dormant-case h1 { font-size: 30px; line-height: 36px; } }
 @media (max-width: 359px) { .dc-rail { font-size: 12px; } .dc-rail ul { gap: 0; } .dc-rail li a { padding-inline: 2px; } }

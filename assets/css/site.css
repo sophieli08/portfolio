@@ -17,7 +17,14 @@
      whatever is current. Small screens use a darker pair (see max-width: 940px) */
   --blue: #93abe3;
   --blue-deep: #6f8fd6;
+  /* The layout grid every page sits on: equal columns with one gutter between them, inside the page margins.
+     12 columns on desktop, 16 on very wide screens, 8 on tablets, 4 on phones (see the media queries below). */
+  --grid-cols: 12;
+  --grid-gap: 20px;
+  --grid-margin: 28px;
+  --content-cols: 8;  /* a write-up or pop-up's text column: 8 grid columns (4 on phones) */
 }
+@media (min-width: 2100px) { :root { --grid-cols: 16; } }
 html, body { overscroll-behavior-y: none; }  /* no rubber-band pull past the top or bottom, which tore the pinned header away */
 body {
   min-height: 100vh;
@@ -176,7 +183,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 /* home: the intro and the projects share the header's left edge, under the name */
 .home .intro-wrap { margin-bottom: 44px; color: var(--blue); }
 .selected { color: var(--blue); font-size: var(--text); line-height: var(--text-lh); }
-.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--grid-gap); }
 .project { display: flex; flex-direction: column; gap: 14px; }
 .cover {
   position: relative;
@@ -206,12 +213,27 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 .split {
   flex: 1;
   display: grid;
-  /* Reserve two 280px cards plus the grid and sidebar gaps on small laptops. */
-  grid-template-columns: min(340px, 100% - 608px) minmax(0, 1fr);
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
   grid-template-rows: 1fr auto;  /* the footer sits under the projects, at the very bottom */
-  column-gap: 28px;
+  column-gap: var(--grid-gap);
   width: 100%;              /* edge to edge */
-  padding: 0 28px;
+  padding: 0 var(--grid-margin);
+}
+/* On the grid: the sidebar takes the first columns and the projects the rest, and the cards split the rest
+   evenly with the same gutter, so every card edge lands on a column edge.
+   Small laptops: sidebar 4 of 12, two cards of 4. MacBook Pros: sidebar 3 of 12, three cards of 3.
+   Big monitors: sidebar 4 of 16, four cards of 3. */
+@media (min-width: 941px) {
+  .side { grid-column: 1 / span 4; }
+  .split > main.home, .split > footer { grid-column: 5 / -1; }
+}
+@media (min-width: 1500px) {
+  .side { grid-column: 1 / span 3; }
+  .split > main.home, .split > footer { grid-column: 4 / -1; }
+}
+@media (min-width: 2100px) {
+  .side { grid-column: 1 / span 4; }
+  .split > main.home, .split > footer { grid-column: 5 / -1; }
 }
 .side {
   grid-row: 1 / span 2;
@@ -223,7 +245,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 .side .intro-wrap { margin: 0; }
 .side .nav { top: 0; }
 .split main.home { padding: 36px 0 24px; }
-@media (min-width: 941px) { .split > footer { grid-column: 2; padding: 24px 0 22px; } }  /* its last line rests level with the social icons */
+@media (min-width: 941px) { .split > footer { padding: 24px 0 22px; } }  /* its last line rests level with the social icons */
 .masthead { display: contents; }
 .side .filters { order: 1; }
 
@@ -336,7 +358,7 @@ body.sheet-open { overflow: hidden; }
 .sheet {
   position: fixed; z-index: 901;
   top: 48px; bottom: 0; left: 50%;
-  width: min(1100px, calc(100% - 56px));
+  width: calc(100% - 2 * var(--grid-margin));  /* its edges on the page margins, like the grid */
   background: #fff;
   display: flex; flex-direction: column;
   opacity: 0; transform: translate(-50%, 40px);
@@ -351,7 +373,9 @@ body.sheet-open { overflow: hidden; }
 .sheet-close:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; }
 .sheet-body {
   flex: 1; overflow-y: auto; overscroll-behavior: contain;
-  padding: 64px max(28px, calc((100% - 760px) / 2)) 96px;
+  /* the content takes the middle 8 grid columns (columns 3-10 of 12, 5-12 of 16), like the Dormant write-up */
+  --side-cols: calc((var(--grid-cols) - var(--content-cols)) / 2);
+  padding: 64px calc((100% - (var(--grid-cols) - 1) * var(--grid-gap)) / var(--grid-cols) * var(--side-cols) + var(--side-cols) * var(--grid-gap)) 96px;
   color: var(--blue); font-size: var(--text); line-height: var(--text-lh);
 }
 .sheet-icon {
@@ -372,9 +396,10 @@ body.sheet-open { overflow: hidden; }
 }
 .sheet-link:hover { color: var(--blue-deep); text-decoration-color: currentColor; }
 .sheet-facts {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 32px;
+  display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: 20px var(--grid-gap);
   margin: 0 0 48px;
 }
+.sheet-facts > div { grid-column: span 2; }  /* each fact takes two grid columns: four across, two on phones */
 .sheet-facts dt { color: var(--blue); margin-bottom: 8px; }
 .sheet-facts dd { margin: 0; color: var(--blue-deep); }
 @media (max-width: 640px) {
@@ -534,11 +559,19 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 }
 .sheet-body > .spark-sheet-icon { margin-bottom: 16px; }
 .gallery {
-  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  /* on the grid: the title and facts on the first six columns, the view switcher on the last two */
+  display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: center;
   user-select: none; -webkit-user-select: none;
 }
+.gallery > * { grid-column: 1 / -1; }
+.gallery > div:first-child { grid-column: 1 / span 6; }
 .gallery h2 { margin: 0; }
-.gallery .sheet-facts + .gallery-modes { grid-area: 1 / 2; }
+.gallery .sheet-facts + .gallery-modes { grid-area: 1 / 7 / 2 / -1; }
+@media (min-width: 691px) {
+  /* each view on its own column: Layered on the seventh, Index on the eighth, each starting at its column's edge */
+  .gallery-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gap); justify-items: start; }
+  .gallery-modes button { white-space: nowrap; }
+}
 .gallery .sheet-facts {
   grid-column: 1 / -1; margin: 20px 0 0; text-align: left;
 }
@@ -626,19 +659,15 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 .site-clips h3 { margin: 0; }
 
 [data-view="index"] .gallery-nav, [data-view="index"] .outgoing { display: none; }
+/* The index is on the grid: posters take two columns (four across, two on phones), wide boards four (two across,
+   one on phones), and the wide boards start a row of their own after the posters. */
 [data-view="index"] .artworks {
-  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px;
+  grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: 28px var(--grid-gap);
   align-items: start; margin-top: 32px;
 }
-.landscape[data-view="index"] .artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 691px) {
-  /* Three event designs, three board introductions, then two branding boards. */
-  .spark-boards[data-view="index"] .artworks { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .spark-boards[data-view="index"] .artworks button { grid-column: span 4; }
-  .spark-boards[data-view="index"] .artworks button:nth-child(2) { grid-column: span 5; }
-  .spark-boards[data-view="index"] .artworks button:nth-child(3) { grid-column: span 3; }
-  .spark-boards[data-view="index"] .artworks button:not(:has(.poster)) { grid-column: span 6; }
-}
+[data-view="index"] .artworks button { grid-column: span 2; }
+:is(.landscape[data-view="index"] .artworks, [data-view="index"] .artworks:has(.poster)) button:not(:has(.poster)) { grid-column: span 4; }
+[data-view="index"] .artworks button:has(.poster) + button:not(:has(.poster)) { grid-column: 1 / span 4; }
 [data-view="index"] .artworks button { text-align: left; animation: card-in 280ms ease both; }
 [data-view="index"] .artworks img { margin-bottom: 10px; transition: transform 220ms; }
 [data-view="index"] .artworks button:hover img { transform: translateY(-3px); }
@@ -648,14 +677,14 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   width: 6px; height: 6px; border-radius: 50%; background: currentColor;
 }
 @media (max-width: 690px) {
-  .gallery { grid-template-columns: 1fr; text-align: center; row-gap: 6px; }
+  .gallery { text-align: center; row-gap: 6px; }
+  .gallery > div:first-child { grid-column: 1 / -1; }
   .gallery[data-view="layered"] .artworks { height: min(100vw, 52svh); margin: 28px 0; width: 94%; }
   .gallery.landscape[data-view="layered"] .artworks { height: 56vw; width: 94%; }
   .gallery-nav { gap: 6px; }
   .gallery .sheet-facts + .gallery-modes { grid-area: auto; }
-  .gallery .sheet-facts { grid-template-columns: 1fr 1fr; gap: 20px; margin: 12px 0; }
-  [data-view="index"] .artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin-top: 18px; }
-  .landscape[data-view="index"] .artworks { grid-template-columns: 1fr; }
+  .gallery .sheet-facts { margin: 12px 0; }
+  [data-view="index"] .artworks { gap: 22px var(--grid-gap); margin-top: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery[data-view] .artworks button, .gallery .artworks img { transition: none; animation: none; }
@@ -665,6 +694,8 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 @media (max-width: 940px) {
   :root {
     --gutter: max(clamp(16px, 5vw, 32px), env(safe-area-inset-left), env(safe-area-inset-right));
+    --grid-cols: 8;            /* tablets: two cards of 4 */
+    --grid-margin: var(--gutter);
     --blue: #718ac3;
     --blue-deep: #526fb6;
   }
@@ -693,7 +724,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .side .intro-wrap { padding: 22px var(--gutter) 26px; gap: 10px; }
   .side .intro { max-width: 32em; text-wrap: pretty; }
   .split main.home { flex: 1; padding: 0 var(--gutter) 44px; scroll-margin-top: 88px; }
-  .projects { gap: 26px 18px; }
+  .projects { gap: 26px var(--grid-gap); }
   .project { gap: 10px; }
   .sheet-body :is(h3, h4, .sheet-subhead) { font-size: 18px; }
   footer {
@@ -710,10 +741,10 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .sheet-bar { padding: 4px 8px; }
   .sheet-close { width: 44px; height: 44px; }
   .sheet-body { padding: 12px var(--gutter) calc(40px + env(safe-area-inset-bottom)); }
-  .sheet-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
   .sheet-facts dt { margin-bottom: 4px; }
 }
 @media (max-width: 640px) {
+  :root { --grid-cols: 4; --grid-gap: 16px; --content-cols: 4; }  /* phones: one card across all 4 */
   .projects { grid-template-columns: minmax(0, 1fr); }
   .filters button .count { display: none; }
   footer { align-items: center; text-align: center; }
