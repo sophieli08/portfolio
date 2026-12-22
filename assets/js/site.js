@@ -28,9 +28,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.body.classList.add('has-cursor');
 
   const DOT = 12;         // dot size
-  const LINK = 22;        // dot size over a link or button
   const CORNER = 0.25;    // the small dot is the site's little rounded square (6px with 1.5px corners), not a circle;
-                          // the bigger shapes (link square, label pill, highlight) round like the previews, at --radius
+                          // the bigger shapes (label pill, highlight) round like the previews, at --radius
   const surfaceRadius = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius'));
   const PAD = 8;          // space around a snapped element
   const PULL = 0.12;      // how much the highlight leans toward the pointer
@@ -150,8 +149,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       if (textStale) { text = link ? null : textLineAt(mouseX, mouseY); textStale = false; }
       // text: a slim bar that follows the pointer sideways but sits centered on the line
       goal = text ? { cx: mouseX, cy: text.cy, w: 2.5, h: text.h, r: 1.25 }
-                  : link ? { cx: mouseX, cy: mouseY, w: LINK, h: LINK, r: surfaceRadius }
-                  : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT * CORNER };
+                  : { cx: mouseX, cy: mouseY, w: DOT, h: DOT, r: DOT * CORNER };  // links and buttons too: it never grows
     }
     if (pressed) {
       const scale = label ? 0.9 : 2 / 3;  // a label pill only dips a little, so its text still fits

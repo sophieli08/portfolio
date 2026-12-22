@@ -429,7 +429,7 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   width: 6px; height: 6px; margin-top: -1px;  /* centered on the lowercase letters, which sit low in the line */ border-radius: 1.5px;
   background: var(--blue-deep);
 }
-.cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: a bigger, softer square */
+.cursor.link { background: rgba(147, 171, 227, 0.35); }  /* over a link: the same square, softer */
 
 /* Each cover has a still composition. Only animate the visible ones. */
 .cover.dormant { background: #e8ece3; container-type: size; }
