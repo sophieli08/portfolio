@@ -37,6 +37,7 @@
           <li><a href="#dc-overview"><span>Overview</span></a></li>
           <li><a href="#dc-flow"><span>Product flow</span></a></li>
           <li><a href="#dc-decisions"><span>Design decisions</span></a></li>
+          <li><a href="#dc-build"><span>How it’s built</span></a></li>
           <li><a href="#dc-reflection"><span>Reflection</span></a></li>
         </ul>
       </nav>
@@ -59,7 +60,7 @@
           <div><dt>Role</dt><dd>Design engineer</dd></div>
           <div><dt>Skills</dt><dd><ul class="skills"><li>Product design</li><li>Full-stack development</li><li>Branding</li></ul></dd></div>
           <div><dt>With</dt><dd>Ryan Saito<br>Kevin Chen</dd></div>
-          <div class="dc-tools"><dt>Tools</dt><dd>Figma, Claude Code, Supabase, Cloudflare R2, Vercel</dd></div>
+          <div class="dc-tools"><dt>Tools</dt><dd>Figma, Claude Code, Expo, Supabase, Cloudflare R2, Vercel</dd></div>
           <div class="dc-org"><dt>Organization</dt><dd>Penn Spark</dd></div>
           <div><dt>Status</dt><dd>Beta, 70+ users</dd></div>
         </dl>
@@ -300,6 +301,35 @@
               <p>I later opened sign-up to students at other universities, adding their email domains one by one.</p>
               <p>At first, I thought Supabase’s free plan would be enough for storage. I underestimated how much space photos and videos would take up as more people joined, and they filled it.</p>
               <p>I wanted to keep everything free, so I moved photo and video storage to Cloudflare R2. Verification and user storage stayed in Supabase. By mid-December, students at Penn and other schools were using the beta.</p>
+            </div>
+          </section>
+        </section>
+
+        <section id="dc-build" class="dc-chapter" aria-labelledby="dc-build-title">
+          <h2 id="dc-build-title">How it’s built</h2>
+          <section class="dc-part">
+            <div class="dc-copy">
+              <p class="dc-label"><span class="dc-num">01</span> <span aria-hidden="true">/</span> Stack</p>
+              <h3>One app for the web and iPhone</h3>
+              <p>Dormant is one Expo (React Native) codebase. The same screens run on the web through Vercel and on iPhone through TestFlight, with iPhone-only code in separate files where the two differ.</p>
+              <p>There is no server of our own. Supabase handles sign-in, the database and live updates, and most of the rules live in the database. Every table has row-level security, and only database functions using the server’s clock can change when a session started, paused or ended, so study time can’t be faked from a phone.</p>
+            </div>
+          </section>
+          <section class="dc-part">
+            <div class="dc-copy">
+              <p class="dc-label"><span class="dc-num">02</span> <span aria-hidden="true">/</span> Timelapse</p>
+              <h3>A five-hour session has to fit in thirty seconds</h3>
+              <p>The web app takes 10 photos a second and the iPhone app takes one, saved on the device as the session goes. To keep a five-hour session as small as a short one, Dormant keeps at most 1,800 photos. When it fills up, it drops every other photo and starts taking them half as often. A finished timelapse runs from about 9 seconds for a 5-minute session to 30 seconds for three hours or more.</p>
+              <p>Videos are made on the device, not on a server. The web app encodes an MP4 with the browser’s own video encoder and uploads it in pieces while it is still encoding. The iPhone app uses a small native module I wrote on top of Apple’s AVFoundation.</p>
+            </div>
+          </section>
+          <section class="dc-part">
+            <div class="dc-copy">
+              <p class="dc-label"><span class="dc-num">03</span> <span aria-hidden="true">/</span> Handoff</p>
+              <h3>The timer was easy. The photos weren’t.</h3>
+              <p>The timer lives in the database, so every device works it out from the same session and follows a pause or an end as it happens. The photos are harder, because they live on the device that took them.</p>
+              <p>Each of your devices joins a private live channel that only you can join. When a second device has Dormant open, the recording one uploads its new photos in bundles every 10 seconds. Tapping Continue on a laptop starts its camera first, so there’s no gap. The phone sends its last photos, and the laptop merges both sets in time order, dropping any overlap.</p>
+              <p>If the phone doesn’t answer within 12 seconds because its battery died, the laptop carries on from what was already uploaded, losing at most the last 10 seconds.</p>
             </div>
           </section>
         </section>
