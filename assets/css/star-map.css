@@ -15,10 +15,12 @@
   .side { position: static; gap: 14px; } /* let short windows scroll to the stars */
   .star-map { height: 124px; --offset: 0px; --frame: 96px; }
 }
+/* Phones and small tablets: the stars, interests and socials move below the projects, just above the footer */
 @media (max-width: 940px) {
+  .star-map, .interests, .socials { order: 1; }
+  .split > footer { order: 2; }
   .star-map { margin: 0 var(--gutter) 8px; --frame: min(96px, 100% - 200px); }
   .interests { margin: 0 var(--gutter) 28px; }
-  .side .intro-wrap { padding-bottom: 10px; }
 }
 .star-lines {
   position: absolute; top: var(--offset, 0px); left: 0; width: 184px; height: 124px; pointer-events: none;
