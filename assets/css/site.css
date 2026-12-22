@@ -23,6 +23,16 @@
   --grid-gap: 20px;
   --grid-margin: 28px;
   --content-cols: 8;  /* a write-up or pop-up's text column: 8 grid columns (4 on phones) */
+  /* The type scale: four sizes for the whole site (the Dormant wordmark is a logo, not text).
+     Labels are uppercase and tracked; body is everything you read; titles name a card, fact or subsection;
+     headings open a section or a page. */
+  --fs-label: 13px;
+  --fs-body: 16px;
+  --fs-title: 18px;   --lh-title: 24px;
+  --fs-heading: 24px; --lh-heading: 30px;
+  /* Spacing only ever steps through these */
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px;
+  --space-5: 32px; --space-6: 48px; --space-7: 64px; --space-8: 96px;
 }
 @media (min-width: 2100px) { :root { --grid-cols: 16; } }
 html, body { overscroll-behavior-y: none; }  /* no rubber-band pull past the top or bottom, which tore the pinned header away */
@@ -203,7 +213,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 @media (prefers-reduced-motion: no-preference) {
   .piano-preview { transition: translate .3s, clip-path .3s; transition-timing-function: cubic-bezier(.22,.75,.25,1); }
 }
-.project-title, .sheet-body :is(h3, h4, .sheet-subhead) { font-weight: 600; font-size: 17px; line-height: 24px; letter-spacing: -0.01em; color: var(--blue-deep); }
+.project-title, .sheet-body :is(h3, h4, .sheet-subhead) { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; color: var(--blue-deep); }
 @media (max-width: 640px) {
   main.home { padding-top: 0; }
   header { padding-left: 16px; padding-right: 16px; }
@@ -279,8 +289,8 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
   .cover:hover { transform: scale(1.01); }
 }
 /* hovering a card turns its title blue; the little dot is kept for "you are here" in the lists */
-.project-title { font-size: 18px; transition: color 0.2s; }
-.project[href="/piano"] .project-title::after { content: " ♪" / ""; font-size: 17px; }
+.project-title { transition: color 0.2s; }
+.project[href="/piano"] .project-title::after { content: " ♪" / ""; }
 .project:is(:hover, :focus-visible) .project-title { color: var(--blue-deep); }
 .project:focus-visible .cover { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
 .project-info {
@@ -375,19 +385,19 @@ body.sheet-open { overflow: hidden; }
   flex: 1; overflow-y: auto; overscroll-behavior: contain;
   /* the content takes the middle 8 grid columns (columns 3-10 of 12, 5-12 of 16), like the Dormant write-up */
   --side-cols: calc((var(--grid-cols) - var(--content-cols)) / 2);
-  padding: 64px calc((100% - (var(--grid-cols) - 1) * var(--grid-gap)) / var(--grid-cols) * var(--side-cols) + var(--side-cols) * var(--grid-gap)) 96px;
+  padding: var(--space-7) calc((100% - (var(--grid-cols) - 1) * var(--grid-gap)) / var(--grid-cols) * var(--side-cols) + var(--side-cols) * var(--grid-gap)) var(--space-8);
   color: var(--blue); font-size: var(--text); line-height: var(--text-lh);
 }
 .sheet-icon {
-  width: 64px; height: 64px; margin-bottom: 28px;
+  width: 64px; height: 64px; margin-bottom: var(--space-5);
   background: linear-gradient(135deg, rgba(204, 208, 248, 0.9), rgba(240, 221, 242, 0.9));
 }
-.sheet-body h2 { font-weight: 600; font-size: 36px; line-height: 42px; letter-spacing: -0.03em; color: var(--blue-deep); margin: 0 0 40px; }
-.sheet-body h2:has(+ .sheet-lede), .sheet-body h2:has(+ .sheet-link) { margin-bottom: 8px; }
-.sheet-lede { margin: 0 0 40px; color: var(--blue); }
-.sheet-lede:has(+ :is(.sheet-link, .sheet-links)) { margin-bottom: 4px; }
+.sheet-body h2 { font-weight: 600; font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; color: var(--blue-deep); margin: 0 0 var(--space-6); }
+.sheet-body h2:has(+ .sheet-lede), .sheet-body h2:has(+ .sheet-link) { margin-bottom: var(--space-2); }
+.sheet-lede { margin: 0 0 var(--space-6); color: var(--blue); }
+.sheet-lede:has(+ :is(.sheet-link, .sheet-links)) { margin-bottom: var(--space-1); }
 /* the live site, under the title: underlined like the links in the bio */
-.sheet-link, .sheet-links { margin: 0 0 40px; }
+.sheet-link, .sheet-links { margin: 0 0 var(--space-6); }
 .sheet-links .sheet-link { margin: 0; }
 .sheet-link {
   display: inline-block; color: var(--blue-deep);
@@ -396,16 +406,16 @@ body.sheet-open { overflow: hidden; }
 }
 .sheet-link:hover { color: var(--blue-deep); text-decoration-color: currentColor; }
 .sheet-facts {
-  display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: 20px var(--grid-gap);
-  margin: 0 0 48px;
+  display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: var(--space-4) var(--grid-gap);
+  margin: 0 0 var(--space-6);
 }
 .sheet-facts > div { grid-column: span 2; }  /* each fact takes two grid columns: four across, two on phones */
-.sheet-facts dt { color: var(--blue); margin-bottom: 8px; }
+.sheet-facts dt { color: var(--blue); margin-bottom: var(--space-2); }
 .sheet-facts dd { margin: 0; color: var(--blue-deep); }
 @media (max-width: 640px) {
   .sheet { top: 24px; width: 100%; }
-  .sheet-body { padding-top: 40px; }
-  .sheet-body h2 { font-size: 30px; line-height: 36px; margin-bottom: 28px; }
+  .sheet-body { padding-top: var(--space-6); }
+  .sheet-body h2 { margin-bottom: var(--space-5); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sheet { transform: translate(-50%, 0); transition: opacity 0.2s ease; }
@@ -573,9 +583,9 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .gallery-modes button { white-space: nowrap; }
 }
 .gallery .sheet-facts {
-  grid-column: 1 / -1; margin: 20px 0 0; text-align: left;
+  grid-column: 1 / -1; margin: var(--space-4) 0 0; text-align: left;
 }
-.gallery .sheet-lede + .sheet-link { margin-top: 4px; }
+.gallery .sheet-lede + .sheet-link { margin-top: var(--space-1); }
 .gallery .sheet-link {
   display: inline-flex; align-items: center; min-height: 44px; margin: 0;
 }
@@ -648,22 +658,22 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 [data-view="layered"] .artworks button.outgoing { z-index: 4; pointer-events: none; }
 
 /* The Signal: short recordings of the site being used, each with its page name */
-.site-clips { grid-column: 1 / -1; display: grid; gap: 44px; margin: 40px 0 8px; }
+.site-clips { grid-column: 1 / -1; display: grid; gap: var(--space-6); margin: var(--space-6) 0 var(--space-2); }
 .site-clips figure { margin: 0; }
 .site-clips button {
   display: block; width: 100%; padding: 0; overflow: hidden;
   box-shadow: 0 2px 6px #3548810a, 0 10px 28px #35488115;
 }
 .site-clips video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
-.site-clips figcaption { margin-top: 14px; text-align: left; }
+.site-clips figcaption { margin-top: var(--space-3); text-align: left; }
 .site-clips h3 { margin: 0; }
 
 [data-view="index"] .gallery-nav, [data-view="index"] .outgoing { display: none; }
 /* The index is on the grid: posters take two columns (four across, two on phones), wide boards four (two across,
    one on phones), and the wide boards start a row of their own after the posters. */
 [data-view="index"] .artworks {
-  grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: 28px var(--grid-gap);
-  align-items: start; margin-top: 32px;
+  grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: var(--space-5) var(--grid-gap);
+  align-items: start; margin-top: var(--space-5);
 }
 [data-view="index"] .artworks button { grid-column: span 2; }
 :is(.landscape[data-view="index"] .artworks, [data-view="index"] .artworks:has(.poster)) button:not(:has(.poster)) { grid-column: span 4; }
@@ -677,14 +687,14 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   width: 6px; height: 6px; border-radius: 50%; background: currentColor;
 }
 @media (max-width: 690px) {
-  .gallery { text-align: center; row-gap: 6px; }
+  .gallery { text-align: center; row-gap: var(--space-2); }
   .gallery > div:first-child { grid-column: 1 / -1; }
   .gallery[data-view="layered"] .artworks { height: min(100vw, 52svh); margin: 28px 0; width: 94%; }
   .gallery.landscape[data-view="layered"] .artworks { height: 56vw; width: 94%; }
   .gallery-nav { gap: 6px; }
   .gallery .sheet-facts + .gallery-modes { grid-area: auto; }
-  .gallery .sheet-facts { margin: 12px 0; }
-  [data-view="index"] .artworks { gap: 22px var(--grid-gap); margin-top: 18px; }
+  .gallery .sheet-facts { margin: var(--space-3) 0; }
+  [data-view="index"] .artworks { gap: var(--space-4) var(--grid-gap); margin-top: var(--space-4); }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery[data-view] .artworks button, .gallery .artworks img { transition: none; animation: none; }
@@ -726,7 +736,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .split main.home { flex: 1; padding: 0 var(--gutter) 44px; scroll-margin-top: 88px; }
   .projects { gap: 26px var(--grid-gap); }
   .project { gap: 10px; }
-  .sheet-body :is(h3, h4, .sheet-subhead) { font-size: 18px; }
   footer {
     padding: 16px var(--gutter) calc(18px + env(safe-area-inset-bottom));
   }
@@ -741,7 +750,6 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
   .sheet-bar { padding: 4px 8px; }
   .sheet-close { width: 44px; height: 44px; }
   .sheet-body { padding: 12px var(--gutter) calc(40px + env(safe-area-inset-bottom)); }
-  .sheet-facts dt { margin-bottom: 4px; }
 }
 @media (max-width: 640px) {
   :root { --grid-cols: 4; --grid-gap: 16px; --content-cols: 4; }  /* phones: one card across all 4 */
@@ -760,19 +768,19 @@ img.sheet-icon { display: block; object-fit: cover; background: none; }
 /* Share the label treatment while retaining each context's color and weight. */
 .filters button, .gallery-modes button, .project-meta, .sheet-facts dt,
 .dc-label, .sheet-body .dc-times dt, .place {
-  font-size: 13px;
+  font-size: var(--fs-label);
   line-height: 23px;
   letter-spacing: .105em;
   text-transform: uppercase;
 }
+/* the same size on small screens, just tracked tighter to fit */
 @media (max-width: 480px) {
-  .filters button, .place { font-size: 12px; letter-spacing: .065em; }
+  .filters button, .place { letter-spacing: .05em; }
 }
 @container (max-width: 400px) {
-  .project-meta { font-size: 12px; letter-spacing: .065em; }
+  .project-meta { letter-spacing: .05em; }
 }
 @container (max-width: 287px) {
-  .project-title { font-size: 17px; }
   .project-meta { letter-spacing: .055em; }
 }
 

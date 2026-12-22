@@ -18,20 +18,20 @@
   .dc-layout > main { grid-column: 4 / span 8; }
 }
 @media (min-width: 2100px) { .dc-layout { --grid-cols: 12; } }  /* it's capped at 1440px, so it keeps 12 */
-.dormant-case.sheet-body { min-height: 0; padding: 32px 0 clamp(36px, 5vw, 64px); overflow: visible; }
-.dormant-case h1 { margin: 0 0 8px; color: var(--blue-deep); font-weight: 600; font-size: 40px; line-height: 46px; letter-spacing: -0.03em; }
+.dormant-case.sheet-body { min-height: 0; padding: var(--space-5) 0 var(--space-7); overflow: visible; }
+.dormant-case h1 { margin: 0 0 var(--space-2); color: var(--blue-deep); font-weight: 600; font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; }
 .dormant-case [id^="dc-"] { scroll-margin-top: 32px; }
 /* :where keeps this below each element's own corners, so a rounded panel keeps its radius and the ring follows it */
 .dc-layout :where(:focus-visible) { outline: 2px solid var(--blue-deep); outline-offset: 2px; border-radius: 2px; }
 
-.dc-side { position: sticky; top: 0; align-self: start; padding-top: 28px; font-size: 14px; line-height: 20px; }
+.dc-side { position: sticky; top: 0; align-self: start; padding-top: 28px; font-size: var(--fs-body); line-height: var(--text-lh); }
 .dc-side a { color: var(--blue); text-decoration: none; transition: color 0.2s; }
 .dc-side .dc-home-link:hover { color: var(--blue-deep); }
 .dc-home-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; }
 .dc-home-link svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 /* The current section is always bold and blue. The dot marks it at rest, and slides over to whichever other
    item is hovered or focused, then comes back. */
-.dc-rail { margin-top: 28px; font-size: var(--text); line-height: var(--text-lh); }
+.dc-rail { margin-top: var(--space-5); font-size: var(--fs-body); line-height: var(--text-lh); }
 .dc-rail ul { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; list-style: none; }
 .dc-rail li a { position: relative; display: block; padding-right: 14px; }
 .dc-rail li span { display: inline-block; transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1); }
@@ -76,7 +76,7 @@
 
 img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* Whole phones, small, on a wide panel with plenty of room around them */
-.dc-hero .dc-boot { margin-bottom: 20px; container-type: inline-size; }
+.dc-hero .dc-boot { margin-bottom: var(--space-4); container-type: inline-size; }
 .dc-hero .dc-tools { grid-column: 1 / -1; }
 @media (min-width: 941px) {
   /* On the write-up's 8 grid columns, two each. Top row: timeline, role, skills, with;
@@ -116,22 +116,20 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 }
 
 /* One column: a heading, a few lines, then a full-width panel */
-.dc-page { --dc-gap: clamp(48px, 6vw, 76px); }
-/* Let prose share the panel edges, with larger type on wider screens. */
-@media (min-width: 691px) {
-  .dc-copy p:not(.dc-label) { font-size: 18px; line-height: 27px; }
-}
-.dc-copy p + p, .dc-copy :is(h3, h4) + p { margin-top: 14px; }
+.dc-page { --dc-gap: clamp(64px, 7vw, 96px); --dc-part-gap: clamp(48px, 5vw, 64px); }  /* between chapters, and between parts of one */
+/* Prose shares the panel edges, in the body size like everything you read. */
+.dc-copy p + p { margin-top: var(--space-3); }
+.dc-copy :is(h3, h4) + p { margin-top: var(--space-2); }
 .dormant-case .dc-page :is(h3, h4) { font-weight: 600; text-wrap: balance; }
-.dormant-case .dc-page h3 { font-size: 30px; line-height: 36px; letter-spacing: -0.025em; }
-.dormant-case .dc-page h4 { font-size: 22px; line-height: 28px; letter-spacing: -0.015em; }
+.dormant-case .dc-page h3 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; }
+.dormant-case .dc-page h4 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
 .dormant-case figcaption { font-style: italic; color: var(--blue); }
-.dc-label { margin-bottom: 8px; color: var(--blue); }
+.dc-label { margin-bottom: var(--space-2); color: var(--blue); }
 .dc-num { font-variant-numeric: tabular-nums; color: var(--blue-deep); }
 .dc-solution, .dc-chapter, .dc-part { margin-top: var(--dc-gap); }
-.dc-chapter > .dc-part + .dc-part, .dc-identity { margin-top: clamp(40px, 5vw, 60px); }
-.dc-chapter > h3 + .dc-part { margin-top: 32px; }
-.dormant-case figcaption { margin-top: 10px; }
+.dc-chapter > .dc-part + .dc-part, .dc-identity { margin-top: var(--dc-part-gap); }
+.dc-chapter > h3 + .dc-part { margin-top: var(--space-5); }
+.dormant-case figcaption { margin-top: var(--space-2); }
 /* Every demo and comparison sits on the same flat pale green, lighter than the greens on the phones' own screens.
    Its caption is in the upper left corner and a demo's buttons are level with it in the upper right, both beside the phones. */
 .dc-panel {
@@ -144,12 +142,12 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-page .dc-panel > figcaption {
   z-index: 1; grid-area: 1 / 1 / 2 / -1; place-self: start;
   box-sizing: border-box; max-width: 29%; margin: 0; padding: var(--inset) 8px 0 var(--inset);
-  color: inherit; font-size: 15px; line-height: 21px; text-wrap: balance;
+  color: inherit; font-size: var(--fs-body); line-height: var(--text-lh); text-wrap: balance;
 }
 /* Keep comparison titles in one line with clearance above the phones. */
 .dc-page .dc-panel:has(> .dc-pair) > figcaption { max-width: none; }
 @media (min-width: 691px) {
-  .dc-pair { padding-block: 48px 24px; }
+  .dc-pair { padding-block: var(--space-6) var(--space-4); }
 }
 .dc-panel > figcaption > span:not(.dc-sr) { display: block; }
 .dc-caption { font-weight: 400; }
@@ -162,9 +160,9 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 /* No room beside the phones: the caption and buttons get a row of their own above */
 .dc-panel:has(> .dc-steps) > .dc-stage { grid-row: 2; }
 .dc-page .dc-panel:has(> .dc-steps) > figcaption { max-width: none; }
-:is(.dc-brief, .dc-part) > * + * { margin-top: 28px; }
-.dc-part > .dc-copy:not(:first-child) { margin-top: 44px; }
-.dc-part.dc-copy > * + * { margin-top: 14px; }
+:is(.dc-brief, .dc-part) > * + * { margin-top: var(--space-5); }
+.dc-part > .dc-copy:not(:first-child) { margin-top: var(--space-6); }
+.dc-part.dc-copy > * + * { margin-top: var(--space-3); }
 
 /* Timelapse to song: as the panel scrolls by, the phone grows a little from its bottom edge, where the song card is
    (dormant.js). --zoom is how much. */
@@ -172,7 +170,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-song-caption {
   grid-area: 1 / 1 / 2 / -1; place-self: end; z-index: 1;
   max-width: 29%; padding: 0 var(--inset) var(--inset) 8px;
-  font-size: 15px; line-height: 21px; font-style: italic; text-align: right; text-wrap: balance;
+  font-size: var(--fs-body); line-height: var(--text-lh); font-style: italic; text-align: right; text-wrap: balance;
 }
 .dc-zoom .dc-demo { transform-origin: 50% 100%; }
 
@@ -206,7 +204,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 }
 
 /* Onboarding: four steps in a row (two by two on phones) */
-.dc-steps.dc-phones { --phone: 20.5%; grid-template-columns: repeat(4, var(--phone)); column-gap: 2.6%; aspect-ratio: auto; padding-block: 24px 32px; }
+.dc-steps.dc-phones { --phone: 20.5%; grid-template-columns: repeat(4, var(--phone)); column-gap: 2.6%; aspect-ratio: auto; padding-block: var(--space-4) var(--space-5); }
 .dc-steps figure { align-self: start; width: 100%; min-width: 0; text-align: center; }
 .dc-steps img { display: block; width: 100%; height: auto; }
 .dc-page .dc-steps figcaption { margin-top: 0; color: inherit; }
@@ -214,29 +212,29 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 .dc-statement {
   display: grid; align-content: center; justify-items: center;
   min-height: clamp(220px, 40vw, 340px);
-  padding: 32px clamp(20px, 8vw, 88px);
+  padding: var(--space-5) clamp(var(--space-4), 8vw, var(--space-8));
   border-radius: var(--radius);
   background: #e8ece3; color: #183c30; text-align: center;
 }
-.dormant-case .dc-page .dc-statement h3 { font-size: clamp(24px, 4vw, 34px); line-height: 1.25; letter-spacing: -0.025em; font-weight: 500; color: inherit; }
-.dc-statement .dc-label { margin-bottom: 14px; color: inherit; }
+.dormant-case .dc-page .dc-statement h3 { font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; font-weight: 500; color: inherit; }
+.dc-statement .dc-label { margin-bottom: var(--space-2); color: inherit; }
 /* What a new user couldn't find: the sentence starts on the left and finishes in the app's own onboarding symbols */
 .dc-lost {
-  display: grid; grid-template-columns: auto minmax(0, 420px); align-items: center; justify-content: space-between; gap: 32px;
-  padding: 36px 40px; border-radius: var(--radius); background: #e8ece3; color: #183c30;
+  display: grid; grid-template-columns: auto minmax(0, 420px); align-items: center; justify-content: space-between; gap: var(--space-5);
+  padding: var(--space-5) var(--space-6); border-radius: var(--radius); background: #e8ece3; color: #183c30;
 }
-.dc-lost p { font-weight: 600; font-style: italic; font-size: 20px; line-height: 29px; letter-spacing: -0.01em; }
+.dc-lost p { font-weight: 600; font-style: italic; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
 .dc-lost p span { display: block; }
-.dc-lost ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; }
-.dc-lost li { text-align: center; font-size: 15px; line-height: 20px; text-wrap: balance; }
-@media (min-width: 801px) { .dc-lost { grid-template-columns: auto auto; } .dc-lost ul { grid-template-columns: repeat(3, auto); gap: 30px; } .dc-lost li { white-space: nowrap; } }
-.dc-lost svg { display: block; width: 52px; height: 52px; margin: 0 auto 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dc-lost ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); list-style: none; }
+.dc-lost li { text-align: center; font-size: var(--fs-label); line-height: 18px; text-wrap: balance; }
+@media (min-width: 801px) { .dc-lost { grid-template-columns: auto auto; } .dc-lost ul { grid-template-columns: repeat(3, auto); gap: var(--space-5); } .dc-lost li { white-space: nowrap; } }
+.dc-lost svg { display: block; width: 52px; height: 52px; margin: 0 auto var(--space-2); fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .dc-lost .chip { fill: currentColor; stroke: none; }
 .dc-lost .lens { fill: #e8ece3; stroke: #e8ece3; stroke-width: 1; }
 .dc-reflection { margin-top: calc(var(--dc-gap) * .6); }
 
 /* Week, month and all as a little table on the grid: the label on the first two columns, its text on the rest */
-.dc-times { display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: 24px var(--grid-gap); }
+.dc-times { display: grid; grid-template-columns: repeat(var(--content-cols), minmax(0, 1fr)); gap: var(--space-4) var(--grid-gap); }
 .dc-times > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
 .dc-times dt { grid-column: 1 / span 2; }
 .dc-times dd { grid-column: 3 / -1; }
@@ -308,23 +306,20 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 }
 @media (max-width: 690px) {
   img.spark-sheet-icon { margin-inline: auto; }
-  .dormant-case .dc-page h3 { font-size: 26px; line-height: 32px; }
-  .dormant-case .dc-page h4 { font-size: 20px; line-height: 26px; }
   .dc-phones { --phone: 40%; aspect-ratio: 11 / 10; }
   /* the caption is above the phone here, so the phone grows in place and stays whole instead of being cut off under it */
   .dc-zoom { --zoom: 1.5; }
   .dc-song-caption { grid-row: 3; max-width: none; }
   .dc-zoom .dc-stage { aspect-ratio: 4 / 5; }
   .dc-zoom .dc-demo { transform-origin: 50% 50%; }
-  .dc-panel { --inset: 16px; }
+  .dc-panel { --inset: var(--space-3); }
   .dc-panel > .dc-stage { grid-row: 2; }
   .dc-page .dc-panel > figcaption, .dc-page .dc-panel:has(> .dc-pair) > figcaption { grid-column: 1; max-width: none; }
   .dc-pair { --p: 38; --g: 7; }
-  .dc-steps.dc-phones { --phone: 38%; grid-template-columns: repeat(2, var(--phone)); gap: 20px 6%; padding-block: 20px; }
-  .dc-steps { font-size: 13px; line-height: 17px; }
-  .dc-lost { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 16px 24px; text-align: center; }
-  .dc-lost ul { gap: 8px; }
-  .dc-lost li { font-size: 14px; line-height: 19px; }
+  .dc-steps.dc-phones { --phone: 38%; grid-template-columns: repeat(2, var(--phone)); gap: var(--space-4) 6%; padding-block: var(--space-4); }
+  .dc-steps { font-size: var(--fs-label); line-height: 18px; }
+  .dc-lost { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-5) var(--space-3) var(--space-4); text-align: center; }
+  .dc-lost ul { gap: var(--space-2); }
   .dc-boot .lock { scale: .85; }
 }
 
@@ -334,13 +329,13 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
 @media (max-width: 940px) {
   .dc-layout { display: block; padding-inline: var(--gutter); }
   .dc-side { display: contents; }
-  .dc-home-link { min-height: 44px; margin-top: calc(6px + env(safe-area-inset-top)); font-size: 14px; }
+  .dc-home-link { min-height: 44px; margin-top: calc(6px + env(safe-area-inset-top)); }
   .dc-rail {
     position: sticky; top: 0; z-index: 10;
     margin: 0 calc(-1 * var(--gutter)); padding: env(safe-area-inset-top) 8px 0;
     background: rgb(255 255 255 / 93%);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    font-size: 13px; line-height: 16px;
+    font-size: var(--fs-label); line-height: 16px;
   }
   .dc-rail ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; max-width: 620px; margin-inline: auto; }
   /* it sits over the page here, so it gets a little paper behind it */
@@ -349,7 +344,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dc-rail li a { padding: 14px 4px 22px; text-align: center; white-space: nowrap; }
   .dc-rail li a::before { left: calc(50% - 3px); top: 39px; }
   .dc-rail li a[href] span { transform: none !important; }  /* the dot sits under the words here, so they stay put */
-  .dormant-case.sheet-body { padding: 28px 0 32px; }
+  .dormant-case.sheet-body { padding: var(--space-5) 0; }
   .dormant-case [id^="dc-"] { scroll-margin-top: 84px; }
 }
 /* Tablets: each section tab takes two grid columns. (Phones are too narrow for four equal tabs, so there they
@@ -358,8 +353,7 @@ img.spark-sheet-icon { object-fit: contain; border-radius: 0; }
   .dc-rail { padding-inline: var(--gutter); }
   .dc-rail ul { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gap); max-width: none; }
 }
-@media (max-width: 640px) { .dormant-case h1 { font-size: 30px; line-height: 36px; } }
-@media (max-width: 359px) { .dc-rail { font-size: 12px; } .dc-rail ul { gap: 0; } .dc-rail li a { padding-inline: 2px; } }
+@media (max-width: 359px) { .dc-rail { letter-spacing: -0.01em; } .dc-rail ul { gap: 0; } .dc-rail li a { padding-inline: 2px; } }
 
 /* Keep the last link clear of the fixed back-to-top button. */
 @media (min-width: 641px) {
