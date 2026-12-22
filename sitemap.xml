@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.sophieli.dev/</loc></url>
+  <url><loc>https://www.sophieli.dev/play</loc></url>
+  <url><loc>https://www.sophieli.dev/about</loc></url>
   <url><loc>https://www.sophieli.dev/project/dormant</loc></url>
   <url><loc>https://www.sophieli.dev/project/penn-spark</loc></url>
   <url><loc>https://www.sophieli.dev/project/csa-cultural-show-t-shirt</loc></url>

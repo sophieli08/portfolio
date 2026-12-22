@@ -83,7 +83,7 @@ def main():
         out = ROOT / "project" / f"{slug}.html"
         out.write_text(page(index, slug, tpl))
         print("wrote", out.relative_to(ROOT))
-    urls = [f"{SITE}/", f"{SITE}/project/dormant"] + [f"{SITE}/project/{slug}" for slug, _ in templates]
+    urls = [f"{SITE}/", f"{SITE}/play", f"{SITE}/about", f"{SITE}/project/dormant"] + [f"{SITE}/project/{slug}" for slug, _ in templates]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")

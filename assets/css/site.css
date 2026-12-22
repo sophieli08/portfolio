@@ -333,45 +333,46 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: var(--space-8); }
 }
 .project-meta { color: var(--gray-label); }
 
-/* Same behavior as the section rail on the Dormant page: the current filter is always bold and darker. The dot marks
+/* The page links (Work, Play, About) behave like the section rail on the Dormant page: the current page is always bold and blue. The dot marks
    it at rest, slides over to whichever other one is hovered or focused, then comes back. */
 .filters { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); font-size: var(--fs-body); line-height: var(--lh-body); }
-.filters button { all: unset; position: relative; cursor: pointer; color: var(--gray-label); transition: color 0.2s; }
+.filters a { position: relative; color: var(--gray-label); text-decoration: none; transition: color 0.2s; }
 /* Preview one choice without changing the selected button or moving keyboard focus.
    As on the Dormant rail, hover takes priority over focus, then selection. */
-:is(.filters, .gallery-modes, .artworks) button {
+:is(.filters a, .gallery-modes button, .artworks button) {
   --indicator: 0;
 }
-:is(.filters, .gallery-modes, .artworks):not(:has(button:focus-visible)) button:is([aria-pressed="true"], [aria-current="true"]),
-:is(.filters, .gallery-modes, .artworks) button:focus-visible {
+.filters:not(:has(a:focus-visible)) a[aria-current="page"],
+:is(.gallery-modes, .artworks):not(:has(button:focus-visible)) button:is([aria-pressed="true"], [aria-current="true"]),
+:is(.filters a, .gallery-modes button, .artworks button):focus-visible {
   --indicator: 1;
 }
 @media (hover: hover) {
-  :is(.filters, .gallery-modes, .artworks) button:hover { --indicator: 1; color: var(--accent-deep); font-weight: 600; }  /* the dot comes in and the words turn bold */
-  :is(.filters, .gallery-modes, .artworks):has(button:hover) button:not(:hover) { --indicator: 0; }
+  :is(.filters a, .gallery-modes button, .artworks button):hover { --indicator: 1; color: var(--accent-deep); font-weight: 600; }  /* the dot comes in and the words turn bold */
+  .filters:has(a:hover) a:not(:hover), :is(.gallery-modes, .artworks):has(button:hover) button:not(:hover) { --indicator: 0; }
 }
-.filters button::before, .filters button .f::after, .gallery-modes button::after,
+.filters a::before, .filters a .f::after, .gallery-modes button::after,
 [data-view="index"] .artworks button span::before {
   opacity: var(--indicator);
   transform: scale(calc(.4 + .6 * var(--indicator)));
   transition: opacity 0.2s ease, transform 0.25s ease;
 }
-.filters button .f {
+.filters a .f {
   display: inline-block; transform: translateX(calc(var(--indent) * var(--indicator)));
   transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.3, 1);
 }
-.filters button::before {
+.filters a::before {
   content: ""; position: absolute; left: 0; top: 50%;
   width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
   background: var(--accent);
 }
-.filters button[aria-pressed="true"] { color: var(--accent-deep); font-weight: 600; }
-.filters button { padding-right: var(--indent); }  /* room for the words after they step right */
+.filters a[aria-current="page"] { color: var(--accent-deep); font-weight: 600; }
+.filters a { padding-right: var(--indent); }  /* room for the words after they step right */
 @media (prefers-reduced-motion: reduce) {
-  .filters button .f, .filters button::before, .filters button .f::after, .gallery-modes button::after,
+  .filters a .f, .filters a::before, .filters a .f::after, .gallery-modes button::after,
   [data-view="index"] .artworks button span::before { transition: none; }
 }
-.filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
+.filters a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
 
 /* the name writes itself on: each mask path draws from start to end (pathLength 1 via dasharray),
    timed one after another like a pen; the full image fades in at the end to fill any edges */
@@ -738,7 +739,7 @@ img.sheet-logo { object-fit: contain; border-radius: 0; }
   .gallery[data-view] .artworks button, .gallery .artworks img { transition: none; animation: none; }
 }
 
-/* The signature and filters share one pinned row on phones and small tablets. */
+/* The signature and page links share one pinned row on phones and small tablets. */
 @media (max-width: 940px) {
   :root {
     --gutter: max(clamp(16px, 5vw, 32px), env(safe-area-inset-left), env(safe-area-inset-right));
@@ -759,11 +760,11 @@ img.sheet-logo { object-fit: contain; border-radius: 0; }
   }
   .hello .name { width: clamp(108px, 32vw, 160px); }
   .filters { flex-direction: row; gap: 0; align-items: center; margin-right: calc(-1 * var(--space-2)); }
-  .filters button { padding: 0 var(--space-2); min-height: 44px; min-width: 28px; text-align: center; display: grid; place-items: center; }
-  .filters button .f { position: relative; }
-  .filters button[data-filter] .f { transform: none !important; }  /* the dot sits under the words here, so they stay put */
-  .filters button::before { display: none; }
-  .filters button .f::after {
+  .filters a { padding: 0 var(--space-2); min-height: 44px; min-width: 28px; text-align: center; display: grid; place-items: center; }
+  .filters a .f { position: relative; }
+  .filters a .f { transform: none !important; }  /* the dot sits under the words here, so they stay put */
+  .filters a::before { display: none; }
+  .filters a .f::after {
     content: ""; position: absolute; bottom: -7px; left: calc(50% - 2.5px);
     width: 5px; height: 5px; border-radius: 50%; background: currentColor;
   }
@@ -790,7 +791,6 @@ img.sheet-logo { object-fit: contain; border-radius: 0; }
 @media (max-width: 640px) {
   :root { --grid-cols: 4; --grid-gap: 16px; --content-cols: 4; }  /* phones: one card across all 4 */
   .projects { grid-template-columns: minmax(0, 1fr); }
-  .filters button .count { display: none; }
   footer { align-items: center; text-align: center; }
   /* too narrow for both side by side: the icons sit centered just above the time */
   .socials { grid-column: 1 / -1; justify-content: center; margin: 0 var(--gutter); }
@@ -798,11 +798,11 @@ img.sheet-logo { object-fit: contain; border-radius: 0; }
   .place { margin-right: 0; }
 }
 @media (max-width: 359px) {
-  .filters button { padding-inline: var(--space-2); }
+  .filters a { padding-inline: var(--space-2); }
 }
 
 /* Share the label treatment while retaining each context's color and weight. */
-.filters button, .gallery-modes button, .project-meta, .sheet-facts dt,
+.filters a, .gallery-modes button, .project-meta, .sheet-facts dt,
 .dc-label, .sheet-body .dc-times dt, .place,
 figcaption, .dc-song-caption {  /* captions too; on Dormant's panels they keep the panel's green */
   color: var(--gray-label);
@@ -813,7 +813,7 @@ figcaption, .dc-song-caption {  /* captions too; on Dormant's panels they keep t
 }
 /* the same size on small screens, just tracked tighter to fit */
 @media (max-width: 480px) {
-  .filters button, .place { letter-spacing: .05em; }
+  .filters a, .place { letter-spacing: .05em; }
 }
 @container (max-width: 310px) {  /* only Rising Star Fund's label would wrap, below about 300px */
   .project-meta { letter-spacing: .05em; }

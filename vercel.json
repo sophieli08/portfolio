@@ -10,16 +10,6 @@
       "source": "/work",
       "destination": "/",
       "permanent": false
-    },
-    {
-      "source": "/play",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/about",
-      "destination": "/",
-      "permanent": false
     }
   ],
   "rewrites": [

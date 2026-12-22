@@ -18,7 +18,7 @@ The site uses four sizes and nothing else.
 
 | Role | Size / line height | Look | Used for |
 |---|---|---|---|
-| Label | `--fs-label` 13 / `--lh-body` 23px (`--lh-label` 18px when it wraps) | Regular, **uppercase**, letter spacing `.105em`, label gray | Fact names, card meta, filters, view switches, project links, captions, footer place |
+| Label | `--fs-label` 13 / `--lh-body` 23px (`--lh-label` 18px when it wraps) | Regular, **uppercase**, letter spacing `.105em`, label gray | Fact names, card meta, page links (Work, Play, About), view switches, project links, captions, footer place |
 | Body | `--fs-body` 16 / `--lh-body` 23px | Regular, gray | Everything you read |
 | Title | `--fs-title` 18 / `--lh-title` 24px | Semibold, letter spacing `-0.01em`, dark | Card titles, subsection headings (h3) |
 | Heading | `--fs-heading` 24 / `--lh-heading` 30px | Semibold, letter spacing `-0.02em`, dark | Section and page headings (h2) |
@@ -30,7 +30,7 @@ Card labels may tighten their letter spacing only when a card is too narrow to f
 ### Weight
 
 - **Two weights only:** regular (400) and semibold (600).
-- **Semibold** is for headings, titles, and whatever is **selected, current or hovered** in a list: the current filter, the current section in the Dormant menu, and a hovered list item.
+- **Semibold** is for headings, titles, and whatever is **selected, current or hovered** in a list: the current page (Work, Play or About), the current section in the Dormant menu, and a hovered list item.
 - **Nothing else is bold**, including words inside a sentence.
 
 ### Italics
@@ -59,7 +59,7 @@ Text uses only these four colors, each tinted toward the blue so they belong tog
 Blue is the color of the hand-lettered name. It is used for:
 - links
 - hover
-- the selected filter and current section
+- the current page and current section
 - indicator dots, icons and symbols
 - focus rings
 - highlighted text
@@ -114,6 +114,13 @@ Project pages may use their own product's colors inside their own panels, the wa
 6. The work
 
 On the homepage, each project's sheet in `index.html` follows the same order. Dormant has its own page, `project/dormant.html`, and starts the same way.
+
+## Work, Play and About
+
+- **Three pages, in this order, in the sidebar:** Work (the homepage, `index.html`, every project), Play (`play.html`) and About (`about.html`). The current one is marked like a selected item: blue, semibold, with the dot.
+- **Play and About use the homepage's layout:** the same sidebar (the name, which links home, then the page links, with the socials at the bottom), and the page's writing and photos in 8 columns where the cards would be. Their styles are in `assets/css/page.css`.
+- **Photos** there are four across, two columns each (two across on phones), with label captions.
+- **While a page is a draft** it opens with the hand-lettered "under construction" (`assets/under-construction.png`, or the stacked version on phones), and `.page-todo` boxes say what is still to write. Remove both before it goes live.
 
 ## Motion
 

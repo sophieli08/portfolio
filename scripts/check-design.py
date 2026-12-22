@@ -15,7 +15,7 @@ import re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS = sorted((ROOT / 'assets/css').glob('*.css'))
-HTML = [ROOT / 'index.html', ROOT / '404.html', *sorted((ROOT / 'project').glob('*.html'))]
+HTML = [ROOT / 'index.html', ROOT / '404.html', ROOT / 'about.html', ROOT / 'play.html', *sorted((ROOT / 'project').glob('*.html'))]
 
 COLOR = re.compile(r'#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab|lch)\(')
 DECL = re.compile(r'(?<![\w-])(--[\w-]+|[a-z-]+)\s*:\s*([^;{}]*)')

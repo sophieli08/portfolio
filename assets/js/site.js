@@ -213,30 +213,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   reduced.addEventListener('change', sync);
 })();
 
-// Work filter: show only the cards tagged with the chosen category ("all" shows everything)
-(() => {
-  const buttons = document.querySelectorAll('.filters button');
-  if (!buttons.length) return;
-  const cards = document.querySelectorAll('.project[data-tags]');
-  buttons.forEach(btn => {  // how many cards each option shows, e.g. "design (4)"
-    const f = btn.dataset.filter;
-    const n = [...cards].filter(c => f === 'all' || c.dataset.tags.split(' ').includes(f)).length;
-    const count = btn.querySelector('.count');
-    if (count) count.textContent = '(' + n + ')';
-  });
-  buttons.forEach(btn => btn.addEventListener('click', () => {
-    const f = btn.dataset.filter;
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    cards.forEach(c => { c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f); });
-    const bar = btn.closest('.masthead');
-    if (getComputedStyle(bar).position === 'sticky') {
-      const offset = document.querySelector('main.home').getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 16;
-      if (offset < 0) window.scrollBy(0, offset);
-    }
-  }));
-})();
-
-
 // Play sheet: clicking a card opens its write-up over the page at its own address
 // (/project/penn-spark), so it can be linked to directly; back, esc, the x, or clicking outside close it
 (() => {
@@ -473,7 +449,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     history.replaceState(null, '', '/');
     hide();
   }
-  document.querySelectorAll('a.project[data-tags~="play"][href^="/project/"]').forEach(card => card.addEventListener('click', e => {
+  document.querySelectorAll('a.project[href^="/project/"]').forEach(card => card.addEventListener('click', e => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const slug = slugOf(card.pathname);
     if (!slug || !show(slug)) return;

@@ -1,0 +1,65 @@
+/* Play and About: the homepage's layout (the sidebar with the name and page links, from site.css), with a page of
+   writing and photos where the project cards would be. The writing takes 8 grid columns, as on project pages. */
+.split > main.page { padding: var(--space-5) 0 var(--space-7); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--gray); }
+@media (min-width: 941px) { .split > main.page { grid-column: 5 / span 8; } }
+@media (min-width: 1400px) { .split > main.page { grid-column: 4 / span 8; } }
+@media (min-width: 2100px) { .split > main.page { grid-column: 5 / span 8; } }
+.side .hello img { margin-left: -2px; }
+.side .masthead .hello { display: block; }  /* the name links home */
+/* the socials sit at the bottom of the sidebar, as on the homepage (there under the interests, in interests.css) */
+@media (min-width: 941px) {
+  .side { min-height: 100svh; padding-bottom: var(--grid-margin); }
+  .socials { order: 4; margin-top: auto; }
+}
+@media (max-width: 940px) {
+  .socials { order: 1; }  /* phones and small tablets: below the page, sharing the footer row */
+  .split > footer { order: 2; }
+}
+
+/* "under construction", hand-lettered and animated (an APNG), above everything while the page is a draft */
+.uc img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.uc { display: block; margin-bottom: var(--space-6); }
+
+.page h1, .page h2 { margin: 0; font-weight: 600; font-size: var(--fs-heading); line-height: var(--lh-heading); letter-spacing: -0.02em; color: var(--dark); }
+.page h3 { margin: var(--space-6) 0 var(--space-2); font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; color: var(--dark); }
+.page h1 { margin-bottom: var(--space-2); }
+.page h2 + h3 { margin-top: 0; }
+.page .sheet-lede { max-width: 25em; margin-bottom: var(--space-4); }
+
+/* each section opens with its heading, then text, then photos */
+.page-part { margin-top: var(--space-8); }
+.page-part > h2 { margin-bottom: var(--space-4); }
+.page-copy { max-width: 36em; }
+.page-copy p + p { margin-top: var(--space-3); }
+.page-copy a, .page-links a {
+  color: inherit; text-decoration: underline; text-decoration-color: var(--cursor);
+  text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.2s, text-decoration-color 0.2s;
+}
+.page-copy a:hover, .page-links a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
+
+/* small, uppercase and spaced, like the fact labels */
+.page-label, .page-photos figcaption {
+  font-size: var(--fs-label); line-height: var(--lh-body); letter-spacing: .105em; text-transform: uppercase; color: var(--gray-label);
+}
+/* notes on what to write: only while the page is a draft. Delete each one once its part is written. */
+.page-todo { max-width: 36em; margin-top: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--lavender); color: var(--gray); }
+.page-todo::before { content: "To write: "; font-weight: 600; color: var(--dark); }
+
+/* photos, four across: each takes two of the eight columns (two across on phones) */
+.page-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4) var(--grid-gap); margin-top: var(--space-4); }
+.page-photos figure { margin: 0; }
+.page-photos img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); background: var(--lavender); }
+.page-photos figcaption { margin-top: var(--space-2); }
+.page-photos .wide { grid-column: span 2; }
+.page-photos .wide img { aspect-ratio: 3 / 2; }
+
+.page-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); list-style: none; margin-top: var(--space-3); }
+
+@media (max-width: 940px) {
+  .side .hello img { width: clamp(108px, 32vw, 160px); }  /* the same size as the homepage's name in the pinned bar */
+  .split > main.page { padding: var(--space-4) var(--gutter) var(--space-6); }
+}
+@media (max-width: 640px) {
+  .page-part { margin-top: var(--space-7); }
+  .page-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
