@@ -40,8 +40,8 @@
   --dc-sage: #e8ece3;                                                                           /* Dormant: panels and cover */
   --dc-sage-light: #eef2e9;                                                                     /* Dormant: lighter panels */
   --dc-dawn: linear-gradient(160deg, #c6d3b9, #e9eee3 55%, #fbfcfa);                            /* Dormant: behind the logo animation */
-  --grid-show: rgba(255, 80, 80, 0.07);  /* the grid overlay's columns */
-  --grid-show-edge: rgba(255, 80, 80, 0.35);  /* and their edges */
+  --grid-show: rgba(145, 175, 231, 0.12);  /* the grid overlay's columns, in the accent blue */
+  --grid-show-edge: rgba(145, 175, 231, 0.6);  /* their edges */
   /* The layout grid every page sits on: equal columns with one gutter between them, inside the page margins.
      12 columns on desktop, 16 on very wide screens, 8 on tablets, 4 on phones (see the media queries below). */
   --grid-cols: 12;
