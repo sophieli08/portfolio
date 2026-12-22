@@ -264,6 +264,7 @@ main.home { min-height: 0; padding-top: 0; padding-bottom: 120px; }
 /* "interested in…" starts its own line, except where the sidebar or phone is too narrow for the first part to
    fit on one line, which would leave "design," alone */
 @media (min-width: 941px) and (max-width: 1119px), (min-width: 1400px) and (max-width: 1499px), (max-width: 420px) { .intro-lead br { display: none; } }
+@media (min-width: 941px) and (max-width: 1119px), (max-width: 420px) { .interests-break { display: none; } }  /* too narrow for "…sunsets," to fit on one line, so let it wrap naturally */
 .side .intro-wrap { display: flex; flex-direction: column; gap: 22px; }  /* same space between the two lines as above the nav */
 .side .intro + .intro { margin-top: 0; }
 
