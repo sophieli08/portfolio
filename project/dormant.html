@@ -126,14 +126,14 @@
             <span class="dc-song-caption">Choosing a song excerpt</span>
           </figure>
             <div class="dc-copy">
-              <p>At the end of a session, students can choose a song to sum it up. Users said they enjoyed seeing others study and found it motivating. They also liked choosing a song as a reward for finishing.</p>
+              <p>At the end of a session, students can choose a song to sum it up. Users said they enjoyed seeing others study and found it motivating. They also liked choosing a song as a reward for finishing!</p>
             </div>
           </section>
           <section class="dc-part">
             <div class="dc-copy">
               <p class="dc-label"><span class="dc-num">03</span> <span aria-hidden="true">/</span> Friends</p>
               <h3>Studying with friends and groups</h3>
-              <p>I added groups to make studying feel collaborative and fun. A group can see who is studying now, follow a streak, chat and compare activity on a leaderboard. A notifications view makes reactions, comments and tags visible.</p>
+              <p>I added groups to make studying feel collaborative and fun. A group can see who’s studying now, follow a streak, chat and compare activity on a leaderboard. A notifications view makes reactions, comments and tags visible.</p>
             </div>
             <figure class="dc-panel">
             <figcaption><span class="dc-caption">Friends and groups</span></figcaption>
@@ -168,7 +168,7 @@
             <div class="dc-copy">
               <p class="dc-label"><span class="dc-num">01</span> <span aria-hidden="true">/</span> Places</p>
               <h3>I couldn’t list every place people study on campus</h3>
-              <p>Originally, students chose where they were studying. I made setup location-based and added more study places. Dormant can suggest the building, but it cannot know which room someone is in, so it asks them to choose when there are multiple spots inside.</p>
+              <p>Originally, students chose where they were studying. I made setup location-based and added more study places. Dormant can suggest the building, but it can’t know which room someone is in, so it asks them to choose when there are multiple spots inside.</p>
             </div>
           <figure class="dc-panel dc-player">
             <figcaption><span class="dc-caption">Pick a room</span><span class="dc-sr" id="dc-spot-description">. The suggested building opens a list of rooms. The chosen room appears on Home.</span></figcaption>
@@ -296,7 +296,7 @@
               <p>Kevin created the initial Supabase setup. I built on it, working on email code verification and initially restricting sign-up to Penn emails to avoid accounts made with arbitrary addresses.</p>
               <p>I later opened sign-up to students at other universities, adding their email domains one by one.</p>
               <p>At first, I thought Supabase’s free plan would be enough for storage. I underestimated how much space photos and videos would take up as more people joined, and they filled it.</p>
-              <p>I wanted to keep everything free, so I moved photo and video storage to Cloudflare R2. Verification and user storage stayed in Supabase. By mid-December, students at Penn and other schools were using the beta.</p>
+              <p>I wanted to keep everything free, so I moved photo and video storage to Cloudflare R2. Verification and user storage stayed in Supabase. By mid-December, students at Penn and other schools were using the beta!</p>
             </div>
           </section>
         </section>
@@ -308,7 +308,7 @@
               <p class="dc-label"><span class="dc-num">01</span> <span aria-hidden="true">/</span> Stack</p>
               <h3>One app for the web and iPhone</h3>
               <p>Dormant is one Expo (React Native) codebase. The same screens run on the web through Vercel and on iPhone through TestFlight, with iPhone-only code in separate files where the two differ.</p>
-              <p>There is no server of our own. Supabase handles sign-in, the database and live updates, and most of the rules live in the database. Every table has row-level security, and only database functions using the server’s clock can change when a session started, paused or ended, so study time can’t be faked from a phone.</p>
+              <p>There’s no server of our own. Supabase handles sign-in, the database and live updates, and most of the rules live in the database. Every table has row-level security, and only database functions using the server’s clock can change when a session started, paused or ended, so study time can’t be faked from a phone.</p>
             </div>
           </section>
           <section class="dc-part">
@@ -316,7 +316,7 @@
               <p class="dc-label"><span class="dc-num">02</span> <span aria-hidden="true">/</span> Timelapse</p>
               <h3>Keeping long timelapses short</h3>
               <p>The web app takes 10 photos a second and the iPhone app takes one, saved on the device as the session goes. To keep a five-hour session as small as a short one, Dormant keeps at most 1,800 photos. When it fills up, it drops every other photo and starts taking them half as often. A finished timelapse runs from about 9 seconds for a 5-minute session to 30 seconds for three hours or more.</p>
-              <p>Videos are made on the device, not on a server. The web app encodes an MP4 with the browser’s own video encoder and uploads it in pieces while it is still encoding. The iPhone app uses a small native module I wrote on top of Apple’s AVFoundation.</p>
+              <p>Videos are made on the device, not on a server. The web app encodes an MP4 with the browser’s own video encoder and uploads it in pieces while it’s still encoding. The iPhone app uses a small native module I wrote on top of Apple’s AVFoundation.</p>
             </div>
           </section>
           <section class="dc-part">
