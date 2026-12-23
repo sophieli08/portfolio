@@ -24,7 +24,6 @@
   --lavender: #eeeefb;                                                                          /* an empty cover */
   --backdrop: rgba(238, 238, 251, 0.45);                                                        /* dims the page behind a sheet */
   --frost: rgba(255, 255, 255, 0.5);                                                            /* the blurred header */
-  --frost-strong: rgb(255 255 255 / 93%);                                                       /* the Dormant section bar on phones */
   --frost-button: rgb(255 255 255 / 82%);                                                       /* the Dormant back-to-top button on phones */
   --wash-light: linear-gradient(135deg, rgba(204, 208, 248, 0.55), rgba(240, 221, 242, 0.55));  /* lavender to pink, behind covers */
   --wash: linear-gradient(135deg, rgba(204, 208, 248, 0.9), rgba(240, 221, 242, 0.9));          /* lavender to pink, behind sheet icons */
@@ -69,10 +68,13 @@ body {
   background: var(--white);
   font-family: var(--font-body);
   color: var(--gray);
+  position: relative;          /* holds the grain below */
 }
-/* a faint, still grain over the whole site: above pages and sheets, below the cursor, never in the way of clicks */
+/* a faint, still grain over the whole site: above pages and sheets, below the cursor, never in the way of clicks.
+   It scrolls with the page rather than being fixed: iOS Safari colors the status bar from a fixed layer at the
+   top, and a see-through one let the page show through above the pinned header. */
 body::after {
-  content: ""; position: fixed; inset: 0; z-index: 950; pointer-events: none;
+  content: ""; position: absolute; inset: 0; z-index: 950; pointer-events: none;
   opacity: 0.036;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 4 0 0 -1.5 0 4 0 0 -1.5 0 4 0 0 -1.5 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 220px;
 }
