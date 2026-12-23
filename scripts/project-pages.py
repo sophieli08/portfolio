@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.sophieli.dev"
-HOME_IMAGE = "/assets/sophie-li-portfolio-2dd423a343.jpg"
+HOME_IMAGE = "/assets/sophie-li-portfolio-cebf33996e.jpg"
 
 # What each link preview shows (assets/og/<slug>.jpg, 1200 x 630).
 IMAGE_ALT = {
