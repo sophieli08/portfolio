@@ -5,7 +5,8 @@ Each sheet (a <template data-project="...">) opens over the homepage at /project
 these pages existed, those URLs were rewritten to /, so a shared link got the homepage's title and
 preview image. Each generated page is index.html with its own title, description, canonical URL and
 link preview (assets/og/<slug>.jpg); site.js then opens the sheet as it would for any direct visit.
-It also rewrites sitemap.xml: the homepage, Dormant's case study and every sheet.
+It also rewrites sitemap.xml: the homepage, Dormant's case study and every sheet, and copies the
+homepage's sidebar (intro, interests, socials) and footer into play.html and about.html.
 
 Run after any change to index.html:  python3 scripts/project-pages.py
 """
@@ -74,8 +75,27 @@ def page(index, slug, tpl):
                     " edit index.html, then rerun. -->\n", s)
 
 
+def sync_shell(index, name):
+    """Copy the homepage's sidebar (everything under the name and page links) and footer into a page,
+    so Work, Play and About share them. Each page keeps its own name link and current page."""
+    sidebar = re.search(r"(?s)</nav>\n      </div>\n(.*?)    </aside>", index).group(1)
+    footer = re.search(r"(?s)<footer>.*?</footer>", index).group(0)
+    path = ROOT / name
+    s = path.read_text()
+    s, n = re.subn(r"(?s)(</nav>\n      </div>\n).*?(    </aside>)", lambda m: m.group(1) + sidebar + m.group(2), s, count=1)
+    if n != 1:
+        raise SystemExit(f"{name}: no sidebar")
+    s, n = re.subn(r"(?s)<footer>.*?</footer>", lambda m: footer, s, count=1)
+    if n != 1:
+        raise SystemExit(f"{name}: no footer")
+    path.write_text(s)
+    print("synced sidebar and footer in", name)
+
+
 def main():
     index = (ROOT / "index.html").read_text()
+    for name in ("play.html", "about.html"):
+        sync_shell(index, name)
     templates = re.findall(r'<template data-project="([\w-]+)">(.*?)</template>', index, re.S)
     for slug, tpl in templates:
         if not (ROOT / "assets/og" / f"{slug}.jpg").exists():

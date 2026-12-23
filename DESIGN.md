@@ -118,7 +118,7 @@ On the homepage, each project's sheet in `index.html` follows the same order. Do
 ## Work, Play and About
 
 - **Three pages, in this order, in the sidebar:** Work (the homepage, `index.html`, every project), Play (`play.html`) and About (`about.html`). The current one is marked like a selected item: blue, semibold, with the dot.
-- **Play and About use the homepage's layout:** the same sidebar (the name, which links home, then the page links, with the socials at the bottom), and the page's writing and photos in 8 columns where the cards would be. Their styles are in `assets/css/page.css`.
+- **Play and About use the homepage's layout:** the same sidebar and footer (the name, which links home, the page links, the intro, the interests and socials at the bottom, and the clock and place), copied from `index.html` by `scripts/project-pages.py`, and the page's writing and photos in 8 columns where the cards would be. Their styles are in `assets/css/page.css`.
 - **Photos** there are four across, two columns each (two across on phones), with label captions.
 - **While a page is a draft** it opens with the hand-lettered "under construction" (`assets/under-construction.png`, or the stacked version on phones), and `.page-todo` boxes say what is still to write. Remove both before it goes live.
 
