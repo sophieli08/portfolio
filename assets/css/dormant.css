@@ -344,12 +344,10 @@
   .dc-rail {
     position: sticky; top: 0; z-index: 10;
     margin: 0 calc(-1 * var(--gutter)); padding: env(safe-area-inset-top) var(--space-2) 0;
-    background: var(--frost-strong);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    background: var(--white);  /* solid, like the home masthead: Safari colors the status bar from it, and a blur breaks that */
     font-size: var(--fs-label); line-height: var(--lh-label);
   }
   .dc-rail ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; max-width: 620px; margin-inline: auto; }
-  /* it sits over the page here, so it gets a little paper behind it */
   .dc-top::after { content: ""; position: absolute; inset: -4px; }  /* 44px tap target */
   .dc-top { width: 36px; height: 36px; right: calc(4px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); background: var(--frost-button); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .dc-rail li a { padding: var(--indent) var(--space-1) var(--space-4); text-align: center; white-space: nowrap; }
