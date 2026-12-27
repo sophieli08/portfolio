@@ -20,6 +20,7 @@
   --accent-deep: #91afe7;  /* the same blue; kept as a name so blue text can be darkened again in one place */
   /* Surfaces, tints and shadows: every other color the site uses, by name. Text only ever uses the four above. */
   --white: #fff;                                                                                /* page and sheet background */
+  --underline: rgba(147, 171, 227, 0.45);                                                       /* the faint line under links */
   --selection: #cbdafc;                                                                         /* behind highlighted text */
   --lavender: #eeeefb;                                                                          /* an empty cover */
   --backdrop: rgba(238, 238, 251, 0.45);                                                        /* dims the page behind a sheet */
@@ -70,7 +71,7 @@ body {
   color: var(--gray);
   position: relative;          /* holds the grain below */
 }
-/* a faint, still grain over the whole site: above pages and sheets, below the cursor, never in the way of clicks.
+/* a faint, still grain over the whole site: above pages and sheets, never in the way of clicks.
    It scrolls with the page rather than being fixed: iOS Safari colors the status bar from a fixed layer at the
    top, and a see-through one let the page show through above the pinned header. */
 body::after {
@@ -92,7 +93,7 @@ header {
   color: var(--gray);
   position: sticky;            /* stays at the top while the page scrolls under it */
   top: 0;
-  z-index: 50;                 /* above the page, below the cursor */
+  z-index: 50;                 /* above the page */
 }
 /* progressive blur behind the header: no bar or edge, things just get softer toward the top.
    Two layers, a light blur reaching further down and a strong one near the top */
@@ -127,7 +128,7 @@ header::after {
 .intro a {  /* links in the intro: same color, with a faint underline that darkens on hover */
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--cursor);
+  text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 0.2s, text-decoration-color 0.2s;
@@ -143,28 +144,6 @@ main.not-found h1 { font-weight: inherit; }
 /* read by screen readers, not shown: e.g. the homepage's "Work" heading */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* custom cursor: a small translucent circle in the logo color; over text a slim bar the height of the line */
-:root { --cursor: rgba(147, 171, 227, 0.45); --cursor-link: rgba(147, 171, 227, 0.35); --cursor-text: rgba(147, 171, 227, 0.85); }
-.cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 12px; height: 12px;
-  border-radius: 50%;          /* a circle (the script rounds the text bar itself) */
-  background: var(--cursor);
-  pointer-events: none;
-  z-index: 1000;
-  opacity: 0;
-  transition: opacity 0.2s ease, background-color 0.2s ease;
-  will-change: transform;      /* keep it on its own layer so moving it is cheap */
-}
-.cursor.visible { opacity: 1; }
-.cursor.link { background: var(--cursor-link); }  /* over a link: a bigger, softer circle */
-.cursor.text { background: var(--cursor-text); }  /* the thin text bar needs to be stronger to show */
-
-@media (hover: hover) and (pointer: fine) {
-  body.has-cursor, body.has-cursor * { cursor: none; }
-}
 /* two right-aligned lines: the time on the east coast, then where I am */
 footer {
   display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
@@ -438,7 +417,7 @@ body.sheet-open { overflow: hidden; }
 .sheet-links .sheet-link { margin: 0; }
 .sheet-link {
   display: inline-block; color: var(--accent-deep);
-  text-decoration: underline; text-decoration-color: var(--cursor); text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration: underline; text-decoration-color: var(--underline); text-decoration-thickness: 1px; text-underline-offset: 3px;
   transition: color 0.2s, text-decoration-color 0.2s;
 }
 .sheet-link:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
