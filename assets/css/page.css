@@ -24,6 +24,7 @@
 .page-part > h2 { margin-bottom: var(--space-4); }
 .page-copy { max-width: 36em; }
 .page-copy p + p { margin-top: var(--space-3); }
+.page-quotes { margin-top: var(--space-6); }
 .page-list { list-style: none; }
 .page-list li + li { margin-top: var(--space-2); }
 .page-copy a {
