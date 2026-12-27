@@ -6,7 +6,7 @@ these pages existed, those URLs were rewritten to /, so a shared link got the ho
 preview image. Each generated page is index.html with its own title, description, canonical URL and
 link preview (assets/og/<slug>.jpg); site.js then opens the sheet as it would for any direct visit.
 It also rewrites sitemap.xml: the homepage, Dormant's case study and every sheet, and copies the
-homepage's sidebar (intro, interests, socials) and footer into play.html and about.html.
+homepage's sidebar (intro, interests, socials) and footer into play.html, about.html and play/*.html.
 
 Run after any change to index.html:  python3 scripts/project-pages.py
 """
@@ -94,7 +94,7 @@ def sync_shell(index, name):
 
 def main():
     index = (ROOT / "index.html").read_text()
-    for name in ("play.html", "about.html"):
+    for name in ("play.html", "about.html", "play/books.html", "play/writing.html"):
         sync_shell(index, name)
     templates = re.findall(r'<template data-project="([\w-]+)">(.*?)</template>', index, re.S)
     for slug, tpl in templates:
@@ -103,7 +103,7 @@ def main():
         out = ROOT / "project" / f"{slug}.html"
         out.write_text(page(index, slug, tpl))
         print("wrote", out.relative_to(ROOT))
-    urls = [f"{SITE}/", f"{SITE}/play", f"{SITE}/about", f"{SITE}/project/dormant"] + [f"{SITE}/project/{slug}" for slug, _ in templates]
+    urls = [f"{SITE}/", f"{SITE}/play", f"{SITE}/play/books", f"{SITE}/play/writing", f"{SITE}/about", f"{SITE}/project/dormant"] + [f"{SITE}/project/{slug}" for slug, _ in templates]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
