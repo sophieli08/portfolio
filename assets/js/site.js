@@ -10,15 +10,16 @@ if (clock) {
   })();
 }
 
-// The cursor: a see-through circle that shrinks a little over anything you can press, and a little more while pressed.
+// The cursor: a see-through circle that grows over anything you can press, and shrinks while pressed.
+// Over text you can't press it becomes a slim upright bar, like the iPad's.
 // It goes by what is actually moving, not by what the computer says its main input is: laptops with a touchscreen
 // often report touch, even while a trackpad is in use. The computer's own cursor is hidden only once the circle has
 // been drawn, so if anything here can't run, the normal one is still there.
 (() => {
   if (!window.PointerEvent) return;
-  const REST = 16;  // the circle's size in the stylesheet; it is only ever scaled down from it
-  const OVER = 12, PRESS = 10, PRESS_OVER = 8;
-  const EASE = 45;  // ms: how quickly it changes size. It slows into the new size and never passes it
+  const REST = 16, OVER = 24, PRESS = 10, PRESS_OVER = 12;  // the circle's sizes
+  const BAR = 2.5;  // the text bar's width; its height comes from the size of the text
+  const EASE = 45;  // ms: how quickly it changes shape. It slows into the new shape and never passes it
   const MIN_PRESS = 110;  // ms: a trackpad tap is over almost instantly, so hold the press long enough to see
   const PRESSABLE = 'a[href], button:not(:disabled), summary, label, select, [role="button"]';
   const root = document.documentElement;
@@ -32,7 +33,9 @@ if (clock) {
 
   let x = 0, y = 0, shown = false, over = false, recheck = false;
   let pressed = false, hold = 0;  // hold: how much of the shortest press is still to be shown
-  let size = 1;
+  let target = null, line = null, stale = false;  // the element and the line of text under the pointer
+  let selecting = false, barHeight = REST;  // a drag that starts on text keeps the bar until it ends
+  let width = REST, height = REST, middle = 0, lift = 0, fresh = true;
   let last = 0, running = false;
 
   // Frames are only requested while something is changing, so a still page does no work.
@@ -43,28 +46,65 @@ if (clock) {
     requestAnimationFrame(frame);
   }
   function hide() {
-    shown = pressed = false;
+    shown = pressed = selecting = false;
     hold = 0;
     root.classList.remove('has-cursor');
   }
   const isPressable = element => !!element?.closest?.(PRESSABLE);
 
+  // The line of plain text at a point, if there is one: its middle, and how tall the bar should be.
+  function lineAt(x, y) {
+    const node = document.caretPositionFromPoint ? document.caretPositionFromPoint(x, y)?.offsetNode
+      : document.caretRangeFromPoint?.(x, y)?.startContainer;
+    if (node?.nodeType !== Node.TEXT_NODE || !node.data.trim() || !target?.contains(node)) return null;
+    const style = getComputedStyle(node.parentElement);
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const box of range.getClientRects()) {
+      // reach across the space between lines, so it stays a bar from one line to the next
+      const reach = Math.max(0, ((parseFloat(style.lineHeight) || 0) - box.height) / 2) + 0.5;
+      if (x >= box.left - 2 && x <= box.right + 2 && y >= box.top - reach && y <= box.bottom + reach) {
+        return { middle: box.top + box.height / 2, height: Math.round(parseFloat(style.fontSize) * 1.15) };
+      }
+    }
+    return null;
+  }
+
   function frame(now) {
     if (!shown) { running = false; return; }
     if (recheck) {
       recheck = false;
-      over = isPressable(document.elementFromPoint(x, y));
+      target = document.elementFromPoint(x, y);
+      over = isPressable(target);
+      stale = true;
     }
     const elapsed = Math.min(Math.max(now - last, 0), 64);  // a stalled frame counts as a short one, so nothing is skipped
     last = now;
     const held = pressed || hold > 0;
     hold -= elapsed;
-    const goal = (held ? (over ? PRESS_OVER : PRESS) : (over ? OVER : REST)) / REST;
+    if (stale) {
+      stale = false;
+      line = over ? null : lineAt(x, y);
+      if (line) barHeight = line.height;
+    }
+    const bar = !!line || selecting;
+    const round = held ? (over ? PRESS_OVER : PRESS) : (over ? OVER : REST);
+    const goalWidth = bar ? BAR : round, goalHeight = bar ? barHeight : round;
     // eased by elapsed time, so it moves the same on 60Hz and 120Hz screens
-    size += (goal - size) * (reduced.matches ? 1 : 1 - Math.exp(-elapsed / EASE));
-    const settled = Math.abs(goal - size) < 0.002;
-    if (settled) size = goal;
-    dot.style.transform = `translate3d(${x - REST / 2}px, ${y - REST / 2}px, 0) scale(${size})`;
+    const step = fresh || reduced.matches ? 1 : 1 - Math.exp(-elapsed / EASE);
+    fresh = false;
+    const near = (value, goal) => Math.abs(goal - value) < 0.03 ? goal : value + (goal - value) * step;
+    width = near(width, goalWidth);
+    height = near(height, goalHeight);
+    // sideways it is always exactly on the pointer; up and down, the bar rests on the middle of its line
+    const goalLift = line ? line.middle - y : 0;
+    lift = near(line ? middle - y : lift, goalLift);
+    middle = y + lift;
+    const settled = width === goalWidth && height === goalHeight && lift === goalLift;
+    dot.style.width = width + 'px';
+    dot.style.height = height + 'px';
+    dot.style.transform = `translate3d(${x - width / 2}px, ${middle - height / 2}px, 0)`;
+    dot.classList.toggle('text', bar);
     root.classList.add('has-cursor');
     if (settled && !held) running = false;
     else requestAnimationFrame(frame);
@@ -74,11 +114,14 @@ if (clock) {
     if (e.pointerType === 'touch' || forced.matches) return hide();
     x = e.clientX;
     y = e.clientY;
-    over = isPressable(e.target);
-    if (!(e.buttons & 1)) pressed = false;  // let go outside the window, or over a menu
+    target = e.target;
+    over = isPressable(target);
+    stale = true;
+    if (!(e.buttons & 1)) pressed = selecting = false;  // let go outside the window, or over a menu
     if (!shown) {
-      shown = true;
-      size = (over ? OVER : REST) / REST;
+      shown = fresh = true;
+      middle = y;
+      lift = 0;
     }
     wake();
   }
@@ -89,10 +132,14 @@ if (clock) {
     follow(e);
     if (!shown || e.button !== 0) return;
     pressed = true;
+    selecting = !over && !!lineAt(x, y);
     hold = MIN_PRESS;
     wake();
   }, listen);
-  addEventListener('pointerup', () => { pressed = false; }, listen);
+  addEventListener('pointerup', () => {
+    pressed = selecting = false;
+    wake();
+  }, listen);
   addEventListener('scroll', () => {
     if (!shown) return;
     recheck = true;

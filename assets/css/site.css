@@ -22,6 +22,7 @@
   --white: #fff;                                                                                /* page and sheet background */
   --underline: rgba(147, 171, 227, 0.45);                                                       /* the faint line under links */
   --cursor: rgba(147, 171, 227, 0.6);                                                           /* the round cursor (site.js) */
+  --cursor-text: rgba(147, 171, 227, 0.85);                                                     /* the cursor as a slim bar over text, stronger so it shows */
   --selection: #cbdafc;                                                                         /* behind highlighted text */
   --lavender: #eeeefb;                                                                          /* an empty cover */
   --backdrop: rgba(238, 238, 251, 0.45);                                                        /* dims the page behind a sheet */
@@ -145,15 +146,16 @@ main.not-found h1 { font-weight: inherit; }
 /* read by screen readers, not shown: e.g. the homepage's "Work" heading */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* The cursor: a see-through circle that follows a mouse or trackpad (site.js). It is drawn at its largest size and
-   only ever scaled down, so it stays crisp and moving it never costs a layout. */
+/* The cursor: a see-through circle that follows a mouse or trackpad (site.js), and a slim bar over text. The script
+   sets its size and place. */
 .cursor {
   position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none;
-  width: 16px; height: 16px; border-radius: 50%;
+  width: 16px; height: 16px; border-radius: 8px;  /* a circle, and round ends on the bar */
   background: var(--cursor);
-  opacity: 0; transition: opacity 0.15s;
+  opacity: 0; transition: opacity 0.15s, background-color 0.15s;
   will-change: transform;
 }
+.cursor.text { background: var(--cursor-text); }
 .has-cursor .cursor { opacity: 1; }
 /* The computer's own cursor hides only while the circle is on screen. !important, because buttons set their own. */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
