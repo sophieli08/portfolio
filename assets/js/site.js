@@ -32,7 +32,7 @@ if (clock) {
   document.body.append(dot);
 
   let x = 0, y = 0, shown = false, over = false, recheck = false;
-  let pressed = false, pressedAt = -Infinity;
+  let pressed = false, hold = 0;  // hold: how much of the shortest press is still to be shown
   let size = REST / FULL, speed = 0;
   let last = 0, running = false;
 
@@ -45,6 +45,7 @@ if (clock) {
   }
   function hide() {
     shown = pressed = false;
+    hold = 0;
     root.classList.remove('has-cursor');
   }
   const isPressable = element => !!element?.closest?.(PRESSABLE);
@@ -55,14 +56,17 @@ if (clock) {
       recheck = false;
       over = isPressable(document.elementFromPoint(x, y));
     }
-    const held = pressed || now - pressedAt < MIN_PRESS;
+    const elapsed = Math.min(Math.max(now - last, 0), 64);  // a stalled frame counts as a short one, so nothing is skipped
+    last = now;
+    const held = pressed || hold > 0;
+    hold -= elapsed;
     const goal = (held ? (over ? PRESS_OVER : PRESS) : (over ? OVER : REST)) / FULL;
     if (reduced.matches) {
       size = goal;
       speed = 0;
     } else {
       // small fixed steps, so it moves the same on 60Hz and 120Hz screens and stays steady after a slow frame
-      let left = Math.min(Math.max(now - last, 0), 64) / 1000;
+      let left = elapsed / 1000;
       while (left > 0) {
         const dt = Math.min(left, 0.004);
         speed += ((goal - size) * STIFFNESS - speed * DAMPING) * dt;
@@ -70,7 +74,6 @@ if (clock) {
         left -= dt;
       }
     }
-    last = now;
     const settled = Math.abs(goal - size) < 0.001 && Math.abs(speed) < 0.01;
     if (settled) { size = goal; speed = 0; }
     const squish = Math.max(-MAX_SQUISH, Math.min(MAX_SQUISH, speed * SQUISH));
@@ -100,7 +103,7 @@ if (clock) {
     follow(e);
     if (!shown || e.button !== 0) return;
     pressed = true;
-    pressedAt = performance.now();
+    hold = MIN_PRESS;
     wake();
   }, listen);
   addEventListener('pointerup', () => { pressed = false; }, listen);
