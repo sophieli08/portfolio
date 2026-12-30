@@ -1,4 +1,4 @@
-// Shared scripts for the footer and project previews
+// Shared scripts for the footer, cursor and project previews
 
 // East coast clock in the footer, e.g. "3:42:07 PM"
 const clock = document.getElementById('clock');
@@ -9,6 +9,113 @@ if (clock) {
     setTimeout(tick, 1000 - Date.now() % 1000);  // update right on the second
   })();
 }
+
+// The cursor: a see-through circle that squishes bigger over anything you can press, and bigger again while pressed.
+// It goes by what is actually moving, not by what the computer says its main input is: laptops with a touchscreen
+// often report touch, even while a trackpad is in use. The computer's own cursor is hidden only once the circle has
+// been drawn, so if anything here can't run, the normal one is still there.
+(() => {
+  if (!window.PointerEvent) return;
+  const FULL = 48;  // the circle's size in the stylesheet; everything below is scaled down from it
+  const REST = 16, OVER = 28, PRESS = 26, PRESS_OVER = 40;
+  const STIFFNESS = 420, DAMPING = 22;  // the spring: it passes its new size slightly, then settles
+  const SQUISH = 0.035, MAX_SQUISH = 0.16;  // how far it widens and flattens while changing size
+  const MIN_PRESS = 110;  // ms: a trackpad tap is over almost instantly, so hold the press long enough to see
+  const PRESSABLE = 'a[href], button:not(:disabled), summary, label, select, [role="button"]';
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const forced = matchMedia('(forced-colors: active)');
+
+  const dot = document.createElement('div');
+  dot.className = 'cursor';
+  dot.setAttribute('aria-hidden', 'true');
+  document.body.append(dot);
+
+  let x = 0, y = 0, shown = false, over = false, recheck = false;
+  let pressed = false, pressedAt = -Infinity;
+  let size = REST / FULL, speed = 0;
+  let last = 0, running = false;
+
+  // Frames are only requested while something is changing, so a still page does no work.
+  function wake() {
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  function hide() {
+    shown = pressed = false;
+    root.classList.remove('has-cursor');
+  }
+  const isPressable = element => !!element?.closest?.(PRESSABLE);
+
+  function frame(now) {
+    if (!shown) { running = false; return; }
+    if (recheck) {
+      recheck = false;
+      over = isPressable(document.elementFromPoint(x, y));
+    }
+    const held = pressed || now - pressedAt < MIN_PRESS;
+    const goal = (held ? (over ? PRESS_OVER : PRESS) : (over ? OVER : REST)) / FULL;
+    if (reduced.matches) {
+      size = goal;
+      speed = 0;
+    } else {
+      // small fixed steps, so it moves the same on 60Hz and 120Hz screens and stays steady after a slow frame
+      let left = Math.min(Math.max(now - last, 0), 64) / 1000;
+      while (left > 0) {
+        const dt = Math.min(left, 0.004);
+        speed += ((goal - size) * STIFFNESS - speed * DAMPING) * dt;
+        size += speed * dt;
+        left -= dt;
+      }
+    }
+    last = now;
+    const settled = Math.abs(goal - size) < 0.001 && Math.abs(speed) < 0.01;
+    if (settled) { size = goal; speed = 0; }
+    const squish = Math.max(-MAX_SQUISH, Math.min(MAX_SQUISH, speed * SQUISH));
+    dot.style.transform = `translate3d(${x - FULL / 2}px, ${y - FULL / 2}px, 0) scale(${size * (1 + squish)}, ${size * (1 - squish)})`;
+    root.classList.add('has-cursor');
+    if (settled && !held) running = false;
+    else requestAnimationFrame(frame);
+  }
+
+  function follow(e) {
+    if (e.pointerType === 'touch' || forced.matches) return hide();
+    x = e.clientX;
+    y = e.clientY;
+    over = isPressable(e.target);
+    if (!(e.buttons & 1)) pressed = false;  // let go outside the window, or over a menu
+    if (!shown) {
+      shown = true;
+      size = (over ? OVER : REST) / FULL;
+      speed = 0;
+    }
+    wake();
+  }
+  const listen = { passive: true, capture: true };
+  addEventListener('pointermove', follow, listen);
+  addEventListener('pointerover', follow, listen);  // something new arrived under a still pointer
+  addEventListener('pointerdown', e => {
+    follow(e);
+    if (!shown || e.button !== 0) return;
+    pressed = true;
+    pressedAt = performance.now();
+    wake();
+  }, listen);
+  addEventListener('pointerup', () => { pressed = false; }, listen);
+  addEventListener('scroll', () => {
+    if (!shown) return;
+    recheck = true;
+    wake();
+  }, listen);
+  // The browser draws its own cursor while dragging a link or picture, and outside the window.
+  addEventListener('pointercancel', hide, listen);
+  addEventListener('dragstart', hide, listen);
+  root.addEventListener('pointerleave', hide);
+  addEventListener('pagehide', hide);
+  forced.addEventListener?.('change', hide);
+})();
 
 // Touch previews every visible cover. A mouse previews only the image under the
 // cursor, while keyboard users can still focus the whole project link.

@@ -118,4 +118,6 @@ On the homepage, each project's sheet in `index.html` follows the same order. Do
 ## Motion
 
 - **Respect reduced motion.** Every animation honors `prefers-reduced-motion`.
+- **The cursor** is a see-through circle in the lettering's blue (`--cursor`). It is 16px, squishes up to 28px over anything you can press, and grows again while pressed. With reduced motion it changes size without the squish.
+- **The computer's own cursor** stays for touch, high contrast modes, and whenever the circle can't be drawn. Don't decide who gets the circle with `hover` or `pointer` media queries: laptops with touchscreens often fail them.
 - **Ask before adding.** New motion or decoration gets asked about before it is added, not added and then shown.
