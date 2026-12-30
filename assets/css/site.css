@@ -150,7 +150,7 @@ main.not-found h1 { font-weight: inherit; }
    sets its size and place. */
 .cursor {
   position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none;
-  width: 16px; height: 16px; border-radius: 8px;  /* a circle, and round ends on the bar */
+  width: 16px; height: 16px; border-radius: 999px;  /* always fully round: a circle at any size, and round ends on the bar */
   background: var(--cursor);
   opacity: 0; transition: opacity 0.15s, background-color 0.15s;
   will-change: transform;
