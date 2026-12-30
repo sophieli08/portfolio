@@ -10,16 +10,15 @@ if (clock) {
   })();
 }
 
-// The cursor: a see-through circle that squishes bigger over anything you can press, and bigger again while pressed.
+// The cursor: a see-through circle that shrinks a little over anything you can press, and a little more while pressed.
 // It goes by what is actually moving, not by what the computer says its main input is: laptops with a touchscreen
 // often report touch, even while a trackpad is in use. The computer's own cursor is hidden only once the circle has
 // been drawn, so if anything here can't run, the normal one is still there.
 (() => {
   if (!window.PointerEvent) return;
-  const FULL = 48;  // the circle's size in the stylesheet; everything below is scaled down from it
-  const REST = 16, OVER = 28, PRESS = 26, PRESS_OVER = 40;
-  const STIFFNESS = 420, DAMPING = 22;  // the spring: it passes its new size slightly, then settles
-  const SQUISH = 0.035, MAX_SQUISH = 0.16;  // how far it widens and flattens while changing size
+  const REST = 16;  // the circle's size in the stylesheet; it is only ever scaled down from it
+  const OVER = 12, PRESS = 10, PRESS_OVER = 8;
+  const EASE = 45;  // ms: how quickly it changes size. It slows into the new size and never passes it
   const MIN_PRESS = 110;  // ms: a trackpad tap is over almost instantly, so hold the press long enough to see
   const PRESSABLE = 'a[href], button:not(:disabled), summary, label, select, [role="button"]';
   const root = document.documentElement;
@@ -33,7 +32,7 @@ if (clock) {
 
   let x = 0, y = 0, shown = false, over = false, recheck = false;
   let pressed = false, hold = 0;  // hold: how much of the shortest press is still to be shown
-  let size = REST / FULL, speed = 0;
+  let size = 1;
   let last = 0, running = false;
 
   // Frames are only requested while something is changing, so a still page does no work.
@@ -60,24 +59,12 @@ if (clock) {
     last = now;
     const held = pressed || hold > 0;
     hold -= elapsed;
-    const goal = (held ? (over ? PRESS_OVER : PRESS) : (over ? OVER : REST)) / FULL;
-    if (reduced.matches) {
-      size = goal;
-      speed = 0;
-    } else {
-      // small fixed steps, so it moves the same on 60Hz and 120Hz screens and stays steady after a slow frame
-      let left = elapsed / 1000;
-      while (left > 0) {
-        const dt = Math.min(left, 0.004);
-        speed += ((goal - size) * STIFFNESS - speed * DAMPING) * dt;
-        size += speed * dt;
-        left -= dt;
-      }
-    }
-    const settled = Math.abs(goal - size) < 0.001 && Math.abs(speed) < 0.01;
-    if (settled) { size = goal; speed = 0; }
-    const squish = Math.max(-MAX_SQUISH, Math.min(MAX_SQUISH, speed * SQUISH));
-    dot.style.transform = `translate3d(${x - FULL / 2}px, ${y - FULL / 2}px, 0) scale(${size * (1 + squish)}, ${size * (1 - squish)})`;
+    const goal = (held ? (over ? PRESS_OVER : PRESS) : (over ? OVER : REST)) / REST;
+    // eased by elapsed time, so it moves the same on 60Hz and 120Hz screens
+    size += (goal - size) * (reduced.matches ? 1 : 1 - Math.exp(-elapsed / EASE));
+    const settled = Math.abs(goal - size) < 0.002;
+    if (settled) size = goal;
+    dot.style.transform = `translate3d(${x - REST / 2}px, ${y - REST / 2}px, 0) scale(${size})`;
     root.classList.add('has-cursor');
     if (settled && !held) running = false;
     else requestAnimationFrame(frame);
@@ -91,8 +78,7 @@ if (clock) {
     if (!(e.buttons & 1)) pressed = false;  // let go outside the window, or over a menu
     if (!shown) {
       shown = true;
-      size = (over ? OVER : REST) / FULL;
-      speed = 0;
+      size = (over ? OVER : REST) / REST;
     }
     wake();
   }
