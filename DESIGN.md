@@ -118,6 +118,6 @@ On the homepage, each project's sheet in `index.html` follows the same order. Do
 ## Motion
 
 - **Respect reduced motion.** Every animation honors `prefers-reduced-motion`.
-- **The cursor** is a see-through circle in the lettering's blue (`--cursor`). It is 16px, eases down to 12px over anything you can press, and smaller again while pressed. It never bounces or stretches. With reduced motion it changes size at once.
+- **The cursor** is a see-through circle in the lettering's blue (`--cursor`). It is 16px, eases up to 24px over anything you can press, and shrinks to 12px or less while pressed. Over text that can't be pressed it becomes a slim upright bar (`--cursor-text`) the height of the text, like the iPad's. It never bounces. With reduced motion it changes size at once.
 - **The computer's own cursor** stays for touch, high contrast modes, and whenever the circle can't be drawn. Don't decide who gets the circle with `hover` or `pointer` media queries: laptops with touchscreens often fail them.
 - **Ask before adding.** New motion or decoration gets asked about before it is added, not added and then shown.
