@@ -149,7 +149,7 @@ main.not-found h1 { font-weight: inherit; }
    only ever scaled down, so it stays crisp and moving it never costs a layout. */
 .cursor {
   position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none;
-  width: 48px; height: 48px; border-radius: 50%;
+  width: 16px; height: 16px; border-radius: 50%;
   background: var(--cursor);
   opacity: 0; transition: opacity 0.15s;
   will-change: transform;
